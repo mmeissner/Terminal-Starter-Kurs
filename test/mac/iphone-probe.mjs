@@ -36,11 +36,8 @@ const doppelt = async (css) => {
 const tasten = (t) => ruf('POST', S + '/actions', { actions: [{ type: 'key', id: 'k', actions: [...t].flatMap((value) => [{ type: 'keyDown', value }, { type: 'keyUp', value }]) }] });
 const fertig = () => js(() => [...Kurs.P.fertig].join(' ') + ' | ' + Kurs.jetzt.term.k.ausgabe.map((x) => x.text).join('').slice(-200));
 try {
-  await lade(url.replace('index.html', 'kontrolle.html')); await schritt('Kontrolle doppelt', () => doppelt('button')); await schritt('Kontrolle doppelt 2', () => doppelt('button'));
-  await lade(url + '#lektion/start'); await schritt('Zum Terminal', () => doppelt('.zum-terminal')); await bild('offen');
-  await schritt('Tasten', () => tasten('echo Hallo')); await bild('getippt'); await schritt('Return', () => tasten('\uE007')); sag('Stand', await fertig());
-  await schritt('Wert', () => text('echo Moin')); await schritt('Return 2', () => text('\uE007')); sag('Stand', await fertig());
-  await schritt('Pfeil hoch', () => doppelt('.t-tasten button[aria-label^="Pfeil nach oben"]')); await bild('hoch');
-  await schritt('Zum Text', () => doppelt('.pult-zu')); await bild('text');
+  await lade(url.replace('index.html', 'kontrolle.html')); await schritt('Kontrolle: Feld antippen', () => doppelt('textarea'));
+  await schritt('Kontrolle: Tasten', () => tasten('abc')); sag('leeres Textfeld enthält', JSON.stringify(await js(() => document.querySelector('textarea').value)));
+  await schritt('Kontrolle: Wert', async () => ruf('POST', `${S}/element/${await el('textarea')}/value`, { text: 'def' })); sag('leeres Textfeld enthält', JSON.stringify(await js(() => document.querySelector('textarea').value))); await bild('textfeld');
 } catch (e) { sag('Abbruch', e.message); }
 await ruf('DELETE', S).catch(() => {}); dienst.kill(); process.exit(0);

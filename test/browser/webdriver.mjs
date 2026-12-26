@@ -24,17 +24,32 @@ const T = { 'ctrl+c': ['\uE009', 'c'], 'shift+tab': ['\uE008', '\uE004'], esc: [
 const LEISTE = { 'ctrl+c': 'Control C', 'shift+tab': 'Umschalttaste und Tab', esc: 'Escape', down: 'Pfeil nach unten', up: 'Pfeil nach oben', tab: 'Tab' };
 const elem = async (css) => (await ruf('POST', S + '/element', { using: 'css selector', value: css }))[ID];
 const tasten = (folge) => ruf('POST', S + '/actions', { actions: [{ type: 'key', id: 'k', actions: folge }] });
+// Im Simulator hebt der Treiber den Finger erst bei der nächsten Berührung ab, sonst wird aus jedem Tippen ein langer Druck. Darum folgt sofort eine zweite am Rand.
+const finger = (x, y) => ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions: [{ type: 'pointerMove', duration: 0, x, y }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 50 }, { type: 'pointerUp', button: 0 }] }] });
+const js = (f, ...w) => ruf('POST', S + '/execute/sync', { script: `return (${f}).apply(null, arguments)`, args: w });
+const tipp = async (css) => {
+  const p = await js((c) => {
+    const e = document.querySelector(c); if (!e) return 'fehlt'; let r = e.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > innerHeight - 60) { e.scrollIntoView({ block: 'center', behavior: 'instant' }); r = e.getBoundingClientRect(); }
+    const x = Math.round(r.left + r.width / 2), y = Math.round(r.top + r.height / 2), da = document.elementFromPoint(x, y);
+    return da && (e === da || e.contains(da)) ? [x, y] : 'verdeckt von ' + (da ? da.className || da.nodeName : 'nichts');
+  }, css);
+  if (typeof p === 'string') throw new Error(`${css}: ${p}`);
+  await finger(...p); await finger(2, 300); await schlaf(250);
+};
+// Die Tastendrücke des Treibers erzeugen im Simulator keinen Text (auch nicht in einem leeren Textfeld ohne Kurs). Darum kommt der Text wie von der Bildschirmtastatur ins aktive Feld.
+const schreibe = async (x) => { if (!(await js((v) => document.activeElement.className === 't-feld' && document.execCommand('insertText', false, v), x))) throw new Error('Das Eingabefeld ist nicht aktiv'); };
 const t = {
   handy, warte: schlaf,
-  js: (f, ...w) => ruf('POST', S + '/execute/sync', { script: `return (${f}).apply(null, arguments)`, args: w }),
+  js,
   oeffne: async (u) => { await ruf('POST', S + '/url', { url: 'about:blank' }).catch(() => {}); await ruf('POST', S + '/url', { url: u }); },
-  tippe: async (x) => handy ? ruf('POST', `${S}/element/${await elem('.t-feld')}/value`, { text: x }) : tasten([...x].flatMap((c) => [{ type: 'keyDown', value: c }, { type: 'keyUp', value: c }])),
+  tippe: async (x) => handy ? schreibe(x) : tasten([...x].flatMap((c) => [{ type: 'keyDown', value: c }, { type: 'keyUp', value: c }])),
   taste: async (k) => {
     if (!handy) return tasten([...T[k].map((value) => ({ type: 'keyDown', value })), ...[...T[k]].reverse().map((value) => ({ type: 'keyUp', value }))]);
     if (LEISTE[k]) return t.klick(`.t-tasten button[aria-label^="${LEISTE[k]}"]`);
-    return ruf('POST', `${S}/element/${await elem('.t-feld')}/value`, { text: '\uE007' });
+    return tasten([{ type: 'keyDown', value: '\uE007' }, { type: 'keyUp', value: '\uE007' }]);
   },
-  klick: async (css) => ruf('POST', `${S}/element/${await elem(css)}/click`),
+  klick: async (css) => handy ? tipp(css) : ruf('POST', `${S}/element/${await elem(css)}/click`),
   // Safari zeichnet auf den virtuellen Macs von GitHub keinen Seiteninhalt ins Fenster (auch nicht bei einer einfachen Testseite). Bilder einzelner Elemente klappen.
   bild: async (n) => { try { writeFileSync(`${bilder}/${n}.png`, Buffer.from(await ruf('GET', was === 'safari' ? `${S}/element/${await elem(await t.js(() => document.querySelector('dialog[open]') ? 'dialog[open]' : 'body'))}/screenshot` : S + '/screenshot'), 'base64')); } catch (e) { console.log('Bild', n, e.message); } },
 };
