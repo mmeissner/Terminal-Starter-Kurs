@@ -9,7 +9,7 @@ const ruf = async (m, p, b) => {
   const r = await fetch(`http://127.0.0.1:${port}${p}`, { method: m, headers: { 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : m === 'POST' ? '{}' : undefined });
   const j = await r.json(); if (j.value && j.value.error) throw new Error(`${p.split('/').slice(3).join('/')}: ${j.value.error}: ${j.value.message}`); return j.value;
 };
-for (let i = 0; i < 50; i++) { try { await ruf('GET', '/status'); break; } catch (e) { await schlaf(200); } }
+for (const bis = Date.now() + 150000; Date.now() < bis;) { try { await ruf('GET', '/status'); break; } catch (e) { await schlaf(500); } } // neben dem Simulator startet der Dienst langsam
 const caps = {
   safari: { browserName: 'safari' },
   chrome: { browserName: 'chrome', 'goog:chromeOptions': { args: ['--headless=new', '--window-size=1440,900'] } },
