@@ -15,7 +15,8 @@ const caps = {
   chrome: { browserName: 'chrome', 'goog:chromeOptions': { args: ['--headless=new', '--window-size=1440,900'] } },
   iphone: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' },
 }[was];
-const s = await ruf('POST', '/session', { capabilities: { alwaysMatch: caps } });
+let s; // Safari im Simulator ist nach dem Start manchmal noch nicht erreichbar
+for (let i = 1; !s; i++) { try { s = await ruf('POST', '/session', { capabilities: { alwaysMatch: caps } }); } catch (e) { console.log(`Versuch ${i}: ${e.message}`); if (i === 4) { dienst.kill(); process.exit(1); } await schlaf(5000); } }
 console.log(was, s.capabilities.browserVersion, s.capabilities.platformName, s.capabilities['safari:platformVersion'] || '', s.capabilities['safari:deviceName'] || '');
 const S = `/session/${s.sessionId}`, ID = 'element-6066-11e4-a52e-4f735466cecf';
 if (was === 'safari') await ruf('POST', S + '/window/rect', { width: 1440, height: 900 }).catch((e) => console.log(e.message));
