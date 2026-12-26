@@ -20,6 +20,8 @@
     claude: K.HOME + '/.local/bin/claude',
   };
   K.EINGEBAUT = ['cd', 'pwd', 'echo', 'exit', 'which'];
+  /* Diese gibt es zusätzlich als Programm. Darum klappt auf dem Mac auch „Echo“ oder „Pwd“: Bei Dateinamen zählt groß und klein nicht. */
+  K.DOPPELT = { pwd: '/bin/pwd', echo: '/bin/echo', which: '/usr/bin/which' };
 
   K.istEchterBefehl = (n) => K.ECHTE_BEFEHLE.includes(n) || K.ZSH_EINGEBAUT.includes(n);
 
@@ -36,8 +38,8 @@
     cp: 'usage: cp [-R [-H | -L | -P]] [-fi | -n] [-aclpSsvXx] source_file target_file\n       cp [-R [-H | -L | -P]] [-fi | -n] [-aclpSsvXx] source_file ... target_directory\n',
     mv: 'usage: mv [-f | -i | -n] [-hv] source target\n       mv [-f | -i | -n] [-v] source ... directory\n',
     rm: 'usage: rm [-f | -i] [-dIPRrvWx] file ...\n       unlink [--] file\n',
-    open: '',
-    sudo: '',
+    get open() { return K.HILFE_OPEN || ''; },
+    get sudo() { return K.HILFE_SUDO || ''; },
   };
   K.FALSCHE_OPTION = { ls: 'invalid option' };
   K.LANGOPTION = {
@@ -104,7 +106,7 @@
 
     // Programme
     for (const n of K.INHALT_BIN || []) sys('/bin/' + n, '-', { groesse: 252512 });
-    for (const [n, p] of Object.entries(K.PROGRAMME)) if (n !== 'claude' && !fs.suche(p, fs.wurzel).k) sys(p, '-', { groesse: 135000 });
+    for (const [n, p] of Object.entries({ ...K.PROGRAMME, ...K.DOPPELT })) if (n !== 'claude' && !fs.suche(p, fs.wurzel).k) sys(p, '-', { groesse: 135000 });
     for (const n of ['bin', 'lib', 'libexec', 'local', 'sbin', 'share', 'standalone']) sys('/usr/' + n, 'd');
     dat('/usr/local/bin', 'd');
     for (const n of ['Applications', 'Developer', 'DriverKit', 'iOSSupport', 'Library', 'Volumes']) sys('/System/' + n, 'd');

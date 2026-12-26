@@ -220,7 +220,7 @@
   };
 
   befehle.man = (sh, args, raus, fehler) => {
-    if (!args.length) { raus('What manual page do you want?\nFor example, try \'man man\'.\n'.slice(0, K.MAN_LEER ? undefined : 0) || K.MAN_OHNE); return 1; }
+    if (!args.length) { fehler("What manual page do you want?\nFor example, try 'man man'.\n"); return 1; }
     if (args[0][0] === '-') { sh.kurs(K.TEXT.option('man', args[0].replace(/^-+/, ''))); return 1; }
     const n = args[args.length - 1];
     const s = K.HANDBUCH[n];
@@ -382,13 +382,13 @@
     const rest = liste.filter((p) => letzterTeil(p) !== '.' && letzterTeil(p) !== '..');
     const frage = (text, ja, dann) => {
       fehler(text); sh.modus = 'eingabe';
-      sh.warte = (z) => { if (/^[yYjJ]/.test(z) && !/^[jJ]/.test(z)) ja(); dann(); };
+      sh.warte = (z) => { if (/^[yY]/.test(z)) ja(); dann(); };
     };
     const loesche = (k, p) => {
+      if (fs.pfad(k) === K.HOME || (k.typ === 'd' && istIn(k, fs.suche(K.HOME, fs.wurzel).k))) { sh.kurs(K.TEXT.homeSchutz); s = 1; return; }
       const f = fs.entfernbar(k, sh.root);
       if (f) { fehler(`rm: ${p}: ${FEHLER[f]}\n`); s = 1; return; }
       const wichtig = istIn(k, sh.cwd);
-      if (fs.pfad(k) === K.HOME || (k.typ === 'd' && istIn(k, fs.suche(K.HOME, fs.wurzel).k))) { sh.kurs(K.TEXT.homeSchutz); s = 1; return; }
       fs.loese(k);
       if (wichtig) { sh.verwaist = true; }
     };

@@ -1,0 +1,44 @@
+name: Tests
+on:
+  push:
+    paths-ignore: ['test/mac/**', '.github/workflows/mac-referenz.yml', '**.md']
+  workflow_dispatch:
+    inputs:
+      adresse:
+        description: 'Veröffentlichte Seite prüfen (leer = Datei aus dem Repository)'
+        default: ''
+permissions:
+  contents: read
+jobs:
+  kern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test 'test/*.test.mjs'
+      - run: node build.mjs && git diff --exit-code docs
+  mac:
+    runs-on: xcode-27
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [safari, chrome, iphone]
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.browser != 'chrome'
+        run: sudo safaridriver --enable
+      - if: matrix.browser == 'iphone'
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+      - run: |
+          python3 -m http.server 8123 --directory docs >/dev/null 2>&1 &
+          sleep 1
+          node test/browser/webdriver.mjs ${{ matrix.browser }} "${ADRESSE:-http://127.0.0.1:8123/index.html}" bilder
+        env:
+          ADRESSE: ${{ inputs.adresse }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilder-${{ matrix.browser }}
+          path: bilder

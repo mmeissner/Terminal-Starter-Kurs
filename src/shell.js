@@ -241,7 +241,7 @@
       this.melde(name, args, b, schreiber && schreiber.pfad);
     }
     melde(name, args, b, ziel) {
-      this.ereignis('befehl', { zeile: this.zeile, name, args, status: this.status, umleitung: b.umleitung && b.umleitung.art, ziel, gewartet: this.modus !== 'bereit' });
+      this.ereignis('befehl', { zeile: this.zeile, name: name.toLowerCase(), args, status: this.status, umleitung: b.umleitung && b.umleitung.art, ziel, gewartet: this.modus !== 'bereit' });
     }
 
     oeffne(pfad, art) {
@@ -274,7 +274,7 @@
         const r = this.suche(name);
         if (r.fehler) { fehler(`zsh: ${{ ENOENT: 'no such file or directory', ENOTDIR: 'not a directory', EACCES: 'permission denied' }[r.fehler]}: ${name}\n`); return r.fehler === 'EACCES' ? 126 : 127; }
         const p = this.fs.pfad(r.k), kurz = p.split('/').pop();
-        if (K.PROGRAMME[kurz] === p && K.befehle[kurz]) return K.befehle[kurz](this, args, raus, fehler);
+        if ((K.PROGRAMME[kurz] === p || K.DOPPELT[kurz] === p) && K.befehle[kurz]) return K.befehle[kurz](this, args, raus, fehler);
         if (r.k.typ === '-' && this.fs.darf(r.k, 'x', this.root)) { this.kurs(K.unbekannt(kurz)); return 126; }
         fehler(`zsh: permission denied: ${name}\n`); return 126;
       }
@@ -284,11 +284,12 @@
       }
       const klein = name.toLowerCase();
       const eingebaut = K.EINGEBAUT.includes(name);
-      const treffer = eingebaut ? name : K.PROGRAMME[klein] ? klein : null;
+      const treffer = eingebaut ? name : K.PROGRAMME[klein] || K.DOPPELT[klein] ? klein : null;
       if (treffer && K.befehle[treffer]) {
         if (klein === 'whoami' && name !== 'whoami') { this.kurs(K.TEXT.grossklein(name, 'whoami')); return 1; }
         return K.befehle[treffer](this, args, raus, fehler);
       }
+      if (klein === 'cd' || klein === 'exit') { this.kurs(K.TEXT.grossklein(name, klein)); return 1; }
       if (K.istEchterBefehl(name)) { this.kurs(K.unbekannt(name)); return 1; }
       fehler(`zsh: command not found: ${name}\n`);
       return 127;
