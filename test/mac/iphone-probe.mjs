@@ -1,9 +1,9 @@
 // Untersucht das Tippen im iPhone-Simulator: node test/mac/iphone-probe.mjs <adresse> <ordner>
 import { spawn } from 'node:child_process'; import { mkdirSync, writeFileSync } from 'node:fs';
-const [url, ziel] = process.argv.slice(2); mkdirSync(ziel, { recursive: true });
+const [url, ziel, art = 'getrennt'] = process.argv.slice(2); mkdirSync(ziel, { recursive: true });
 const schlaf = (ms) => new Promise((r) => setTimeout(r, ms)), B = 'http://127.0.0.1:4705', ID = 'element-6066-11e4-a52e-4f735466cecf';
 const dienst = spawn('/usr/bin/safaridriver', ['-p', '4705'], { stdio: 'inherit' });
-const ruf = async (m, p, b) => { const j = await (await fetch(B + p, { method: m, headers: { 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : m === 'POST' ? '{}' : undefined })).json(); if (j.value && j.value.error) throw new Error(j.value.error + ': ' + j.value.message); return j.value; };
+const ruf = async (m, p, b) => { const j = await (await fetch(B + p, { method: m, headers: { 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : m === 'POST' ? '{}' : undefined, signal: AbortSignal.timeout(p === '/session' ? 200000 : 25000) })).json(); if (j.value && j.value.error) throw new Error(j.value.error + ': ' + j.value.message); return j.value; };
 for (const bis = Date.now() + 150000; Date.now() < bis;) { try { await ruf('GET', '/status'); break; } catch (e) { await schlaf(500); } }
 let s; for (let i = 1; !s; i++) { try { s = await ruf('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } }); } catch (e) { console.log(`Versuch ${i}: ${e.message}`); if (i === 4) { dienst.kill(); process.exit(1); } await schlaf(5000); } }
 const S = '/session/' + s.sessionId;
@@ -26,7 +26,13 @@ const lade = async (u) => { await ruf('POST', S + '/url', { url: u }); await sch
 const mitte = async (css) => js((c) => { const b = document.querySelector(c).getBoundingClientRect(); return [Math.round(b.left + b.width / 2), Math.round(b.top + b.height / 2)]; }, css);
 // Der Treiber hebt den Finger erst bei der nächsten Berührung wieder ab. Darum folgt sofort eine zweite am leeren Rand.
 const punkt = (x, y) => [{ type: 'pointerMove', duration: 0, x, y }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 50 }, { type: 'pointerUp', button: 0 }];
-const doppelt = async (css) => { const [x, y] = await mitte(css); await ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions: [...punkt(x, y), ...punkt(2, 300)] }] }); };
+const folge = (actions) => ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions }] });
+const doppelt = async (css) => {
+  const [x, y] = await mitte(css);
+  if (art === 'getrennt') { await folge(punkt(x, y)); await folge(punkt(2, 300)); }       // zwei Anfragen direkt nacheinander
+  else if (art === 'klick') { await klick(css); await folge(punkt(2, 300)); }               // Klick des Treibers, dann der Rand
+  else { await folge(punkt(x, y)); await ruf('DELETE', S + '/actions'); }                  // Finger ausdrücklich freigeben
+};
 const tasten = (t) => ruf('POST', S + '/actions', { actions: [{ type: 'key', id: 'k', actions: [...t].flatMap((value) => [{ type: 'keyDown', value }, { type: 'keyUp', value }]) }] });
 const fertig = () => js(() => [...Kurs.P.fertig].join(' ') + ' | ' + Kurs.jetzt.term.k.ausgabe.map((x) => x.text).join('').slice(-200));
 try {
