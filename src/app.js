@@ -418,7 +418,7 @@
   function wechsle() {
     if (ansicht) ansicht.zu();
     document.body.className = '';
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { /* beschädigter Link: so nehmen, wie er ist */ }
     let danach = null;
     if (h.startsWith('fortschritt=')) {
       const s = K.code.lies(h.slice(12)); history.replaceState(null, '', location.pathname + location.search + '#');

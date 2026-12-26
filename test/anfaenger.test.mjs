@@ -55,7 +55,8 @@ test('Fortschritt: defekter Speicher und zwei Fenster', () => {
   const kaputt = { getItem() { throw new Error(); }, setItem() { throw new Error(); }, removeItem() {} }; const p = new K.Fortschritt(kaputt); assert.equal(p.sicher, false); p.erledige('cd', 'hinein'); assert.ok(p.fertig.has('cd/hinein'));
   const m = new Map(), s = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
   const a = new K.Fortschritt(s), b = new K.Fortschritt(s); a.erledige('cd', 'hinein'); b.erledige('cd', 'tiefer'); assert.equal(new K.Fortschritt(s).fertig.size, 2);
-  m.set('terminal-starter-kurs', 'kein json'); assert.equal(new K.Fortschritt(s).fertig.size, 0);
+  const l = K.LEKTIONEN.find((x) => x.id === 'pfade'), eine = K.aufgabenVon(l)[0].id; a.erledige('pfade', eine); b.leere(l); const r = new K.Fortschritt(s); assert.equal(r.fertig.size, 2); assert.ok(!r.fertig.has('pfade/' + eine));
+  for (const x of ['kein json', 'null', '[]', '{"fertig":5}']) { m.set('terminal-starter-kurs', x); const p = new K.Fortschritt(s); assert.equal(p.fertig.size, 0); assert.equal(p.sicher, true, x); p.erledige('cd', 'hinein'); assert.equal(new K.Fortschritt(s).fertig.size, 1); }
 });
 
 test('Wilde Eingaben bringen nichts zum Absturz', () => {
