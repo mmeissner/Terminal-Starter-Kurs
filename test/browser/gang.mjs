@@ -44,6 +44,7 @@ export async function gang(t, url, nur) {
         }
       }
       const ok = await bis((l2, id) => Kurs.P.fertig.has(l2 + '/' + id), `${l.id}/${a.id}: nicht erkannt`, l.id, a.id);
+      if (t.handy && offen) { const r = await t.js(() => { const s = document.querySelector('.streifen'), k = s.querySelector('.knopf'); return k ? Math.round(k.getBoundingClientRect().bottom - s.getBoundingClientRect().bottom) : 0; }); pruefe(r <= 0, `${l.id}/${a.id}: Knopf für den nächsten Schritt ist ${r}px abgeschnitten`); }
       if (!ok) { await t.bild(`fehler-${l.id}-${a.id}`); await t.js((id) => { const x = Kurs.jetzt; x.lauf.fertig.add(id); x.lauf.aufbauen(); x.term.zeige(); }, a.id); }
     }
     if (t.handy && offen) { await t.bild(l.id + '-terminal'); await t.klick('.pult-zu'); } else await t.bild(l.id);

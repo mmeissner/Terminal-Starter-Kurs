@@ -2869,15 +2869,15 @@ Options:
       if (!hatTerminal) return;
       const a = lauf.aktuelle(), teile = [], i = a ? l.inhalt.indexOf(a) : -1;
       const direkt = gerade && a && l.inhalt[i - 1] === gerade;
-      const lob = gerade && el('p', { class: 'streifen-lob' }, el('span', { html: SVG.haken }), el('span', { html: 'Geschafft! ' + (direkt ? '' : gerade.fertig || '') }));
+      const lob = gerade && el('p', { class: 'streifen-lob' }, el('span', { html: SVG.haken }), el('span', {}, 'Geschafft!'));
       if (lob) teile.push(lob);
       const weiter = (text, ziel) => el('button', { type: 'button', class: 'knopf klein nur-schmal', onclick: () => { terminalZu(); zeigeStelle(ziel); } }, text);
-      if (!a) teile.push(el('p', {}, 'Alle Aufgaben dieser Lektion sind erledigt.'), weiter('Zum Ende der Lektion', K.aufgabenVon(l).at(-1)));
-      else if (gerade && !direkt) teile.push(el('p', {}, schmal() ? 'Lies jetzt im Text weiter.' : 'Weiter geht es links im Text.'), weiter('Weiter lesen', gerade));
-      else if (a.art === 'wahl') teile.push(el('p', {}, 'Als Nächstes kommt eine Frage im Text.'), weiter('Zur Frage', a));
+      if (!a) teile.push(weiter('Zum Ende der Lektion', K.aufgabenVon(l).at(-1)), el('p', {}, 'Alle Aufgaben dieser Lektion sind erledigt.'));
+      else if (gerade && !direkt) teile.push(weiter('Weiter lesen', gerade), schmal() ? null : el('p', {}, 'Weiter geht es links im Text.'));
+      else if (a.art === 'wahl') teile.push(weiter('Zur Frage', a), el('p', {}, 'Als Nächstes kommt eine Frage im Text.'));
       else teile.push(el('p', { html: a.text }));
-      if (direkt && gerade.fertig) teile.push(el('p', { class: 'streifen-mehr', html: gerade.fertig })); // die nächste Aufgabe steht oben, damit sie auf dem Handy sichtbar bleibt
-      streifen.replaceChildren(...teile); streifen.scrollTop = 0;
+      if (gerade && gerade.fertig) teile.push(el('p', { class: 'streifen-mehr', html: gerade.fertig })); // was als Nächstes kommt, steht oben, damit es auf dem Handy sichtbar bleibt
+      streifen.replaceChildren(...teile.filter(Boolean)); streifen.scrollTop = 0;
     }
     const fussE = el('div', { class: 'lektion-fuss' });
     function fuss() {

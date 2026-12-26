@@ -27,15 +27,25 @@ const tasten = (folge) => ruf('POST', S + '/actions', { actions: [{ type: 'key',
 // Im Simulator hebt der Treiber den Finger erst bei der nächsten Berührung ab, sonst wird aus jedem Tippen ein langer Druck. Darum folgt sofort eine zweite am Rand.
 const finger = (x, y) => ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions: [{ type: 'pointerMove', duration: 0, x, y }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 50 }, { type: 'pointerUp', button: 0 }] }] });
 const js = (f, ...w) => ruf('POST', S + '/execute/sync', { script: `return (${f}).apply(null, arguments)`, args: w });
+let nochmal = 0;
 const tipp = async (css) => {
+  // Der wartende zweite Finger darf keinen Text markieren, sonst hebt das nächste Tippen nur die Markierung auf
+  await js(() => { if (!document.getElementById('test-stil')) { const s = document.createElement('style'); s.id = 'test-stil'; s.textContent = '*:not(textarea):not(input) { -webkit-user-select: none !important; }'; document.head.append(s); } });
+  for (let i = 1; i <= 4; i++) { if (await einmal(css)) return; nochmal++; }
+  throw new Error(`${css}: vier Mal getippt, kein Klick`);
+};
+const einmal = async (css) => {
   const p = await js((c) => {
     const e = document.querySelector(c); if (!e) return 'fehlt'; let r = e.getBoundingClientRect();
     if (r.top < 60 || r.bottom > innerHeight - 60) { e.scrollIntoView({ block: 'center', behavior: 'instant' }); r = e.getBoundingClientRect(); }
     const x = Math.round(r.left + r.width / 2), y = Math.round(r.top + r.height / 2), da = document.elementFromPoint(x, y);
+    window.__geklickt = false; e.addEventListener('click', () => { window.__geklickt = true; }, { once: true, capture: true });
     return da && (e === da || e.contains(da)) ? [x, y] : 'verdeckt von ' + (da ? da.className || da.nodeName : 'nichts');
   }, css);
   if (typeof p === 'string') throw new Error(`${css}: ${p}`);
-  await finger(...p); await finger(2, 300); await schlaf(250);
+  await finger(...p); await finger(2, 300);
+  for (let i = 0; i < 8; i++) { await schlaf(120); if (await js(() => window.__geklickt)) { await schlaf(150); return true; } }
+  return false;
 };
 // Die Tastendrücke des Treibers erzeugen im Simulator keinen Text (auch nicht in einem leeren Textfeld ohne Kurs). Darum kommt der Text wie von der Bildschirmtastatur ins aktive Feld.
 const schreibe = async (x) => { if (!(await js((v) => document.activeElement.className === 't-feld' && document.execCommand('insertText', false, v), x))) throw new Error('Das Eingabefeld ist nicht aktiv'); };
@@ -55,5 +65,5 @@ const t = {
 };
 let r; const anfang = Date.now();
 try { r = await gang(t, url); } catch (e) { r = ['Abbruch: ' + e.message]; await t.bild('abbruch'); }
-console.log(`${r.length ? 'FEHLER' : 'ok'}  ${was}  (${Math.round((Date.now() - anfang) / 1000)} s)`); r.forEach((x) => console.log('   ' + x));
+console.log(`${r.length ? 'FEHLER' : 'ok'}  ${was}  (${Math.round((Date.now() - anfang) / 1000)} s)`); r.forEach((x) => console.log('   ' + x)); if (nochmal) console.log(`   (${nochmal} Mal musste der Test ein zweites Mal tippen)`);
 await ruf('DELETE', S).catch(() => {}); dienst.kill(); process.exit(r.length ? 1 : 0);
