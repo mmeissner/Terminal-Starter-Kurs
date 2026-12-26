@@ -1,7 +1,7 @@
 name: Tests
 on:
   push:
-    paths-ignore: ['test/mac/**', '.github/workflows/safari-bild.yml', '.github/workflows/mac-referenz.yml', '**.md']
+    paths-ignore: ['test/mac/**', '.github/workflows/mac-referenz.yml', '**.md']
   workflow_dispatch:
     inputs:
       adresse:

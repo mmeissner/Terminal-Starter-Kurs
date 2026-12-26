@@ -34,7 +34,8 @@ const t = {
     return ruf('POST', `${S}/element/${await elem('.t-feld')}/value`, { text: '\uE007' });
   },
   klick: async (css) => ruf('POST', `${S}/element/${await elem(css)}/click`),
-  bild: async (n) => { try { writeFileSync(`${bilder}/${n}.png`, Buffer.from(await ruf('GET', S + '/screenshot'), 'base64')); } catch (e) { console.log('Bild', n, e.message); } },
+  // Safari zeichnet auf den virtuellen Macs von GitHub keinen Seiteninhalt ins Fenster (auch nicht bei einer einfachen Testseite). Bilder einzelner Elemente klappen.
+  bild: async (n) => { try { writeFileSync(`${bilder}/${n}.png`, Buffer.from(await ruf('GET', was === 'safari' ? `${S}/element/${await elem(await t.js(() => document.querySelector('dialog[open]') ? 'dialog[open]' : 'body'))}/screenshot` : S + '/screenshot'), 'base64')); } catch (e) { console.log('Bild', n, e.message); } },
 };
 let r; const anfang = Date.now();
 try { r = await gang(t, url); } catch (e) { r = ['Abbruch: ' + e.message]; await t.bild('abbruch'); }
