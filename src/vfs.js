@@ -113,8 +113,12 @@
       return { k, neu: true };
     }
 
+    /* Schreibtisch, Dokumente und andere Standardordner lassen sich auf dem Mac nicht löschen oder umbenennen (das + in ls -l) */
+    geschuetzt(k) { return k.plus && this.pfad(k.eltern) === K.HOME; }
+
     /* Darf man k aus seinem Ordner entfernen? (Sticky-Bit wird beachtet) */
     entfernbar(k, root) {
+      if (!root && this.geschuetzt(k)) return 'EACCES';
       const f = this.schreibschutz(k.eltern, root);
       if (f) return f;
       if (!root && k.eltern.rechte.length === 4 && k.besitzer !== USER && k.eltern.besitzer !== USER) return 'EACCES';

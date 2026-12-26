@@ -1,7 +1,7 @@
 // Erzeugt src/daten.js aus einer Mac-Aufnahme: node test/mac/daten.mjs <ordner der aufnahme>
 import { readFileSync, writeFileSync } from 'node:fs';
 const o = process.argv[2] + '/', lies = (n) => readFileSync(o + n, 'utf8');
-const bef = JSON.parse(lies('befehle.json')), aus = (c) => bef.find((x) => x.cmd === c).out;
+const bef = JSON.parse(lies('befehle.json')), frueher = JSON.parse(readFileSync(new URL('../referenz/macos-27-englisch.json', import.meta.url), 'utf8')), aus = (c) => (bef.find((x) => x.cmd === c && x.out) || frueher.find((x) => x.cmd === c)).out;
 const namen = (c) => aus(c).split(/[\t\n]+/).map((x) => x.trim()).filter(Boolean);
 const HAND = 'ls cat cp mv rm mkdir rmdir pwd echo date touch which whoami tty clear man'.split(' ');
 const buch = {};

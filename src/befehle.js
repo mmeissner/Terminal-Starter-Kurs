@@ -21,7 +21,8 @@
       if (a === '--') { i++; break; }
       if (a[0] !== '-' || a === '-') break;
       if (a.startsWith('--') && K.LANGOPTION[name]) { fehler(K.LANGOPTION[name](a)); return null; }
-      for (const c of a.slice(1)) {
+      for (const [j, c] of [...a.slice(1)].entries()) {
+        if (c === '-' && K.LANGOPTION[name] && a.length > j + 2) { fehler(K.LANGOPTION[name]('--' + a.slice(j + 2))); return null; }
         if (erlaubt.includes(c)) o[c] = true;
         else if (echt.includes(c)) { sh.kurs(K.TEXT.option(name, c)); return null; }
         else { fehler(`${name}: ${K.FALSCHE_OPTION[name] || 'illegal option'} -- ${c}\n${K.BENUTZUNG[name]}`); return null; }
@@ -209,7 +210,7 @@
     if (args[0] && args[0][0] === '-') {
       const c = args[0][1];
       if ('apmsSwx'.includes(c)) { sh.kurs(K.TEXT.option('which', c)); return 1; }
-      fehler(`which: bad option: ${args[0].startsWith('--') ? '--' : '-' + c}\n`); return 1;
+      fehler(`which: bad option: ${args[0].startsWith('--') && args[0][2] ? '-' + args[0][2] : '-' + c}\n`); return 1;
     }
     let s = 0;
     for (const n of args) {
@@ -258,6 +259,7 @@
     if (!o._.length) { fehler(K.BENUTZUNG.mkdir); return 1; }
     let s = 0;
     const eins = (p, still) => {
+      if (!p) { fehler(`mkdir: .: ${FEHLER.ENOENT}\n`); return false; }
       const da = sh.suche(p, { folge: true });
       if (da.k) { if (still && da.k.typ === 'd') return true; fehler(`mkdir: ${p}: ${FEHLER.EEXIST}\n`); return false; }
       const n = sh.fs.neu('d', p, sh.cwd, sh.root);
@@ -360,7 +362,7 @@
       const ort = fs.ort(nach, sh.cwd, sh.root);
       if (ort.fehler) { um(ort.fehler); continue; }
       if (k.typ === 'd' && istIn(k, ort.ordner)) { um('EINVAL'); continue; }
-      if (da.k === k && k.eltern === ort.ordner && k.name === ort.name) { fehler(`mv: ${q} and ${nach} are identical\n`); s = 1; continue; }
+      if (da.k === k && k.eltern === ort.ordner && k.name === ort.name) continue; // der Mac sagt dazu nichts
       const f = fs.entfernbar(k, sh.root) || fs.schreibschutz(ort.ordner, sh.root);
       if (f) { um(f); continue; }
       if (da.k && da.k !== k) {
@@ -389,6 +391,7 @@
     const loesche = (k, p) => {
       if (fs.pfad(k) === K.HOME || (k.typ === 'd' && istIn(k, fs.suche(K.HOME, fs.wurzel).k))) { sh.kurs(K.TEXT.homeSchutz); s = 1; return; }
       const f = fs.entfernbar(k, sh.root);
+      if (f === 'EACCES' && k.typ === 'd' && fs.geschuetzt(k)) for (const x of [...k.kinder.values()]) fs.loese(x); // der Inhalt ist trotzdem weg
       if (f) { fehler(`rm: ${p}: ${FEHLER[f]}\n`); s = 1; return; }
       const wichtig = istIn(k, sh.cwd);
       fs.loese(k);
@@ -402,8 +405,8 @@
         const k = r.k;
         if (k.typ === 'd' && !rek) { fehler(`rm: ${p}: is a directory\n`); s = 1; continue; }
         if (o.i) { if (k.typ === 'd') { sh.kurs(K.TEXT.rmI); s = 1; continue; } frage(`remove ${p}? `, () => loesche(k, p), einer); return; }
-        if (k.typ !== 'l' && !fs.darf(k, 'w', sh.root) && !sh.umgeleitet) {
-          frage(`override ${modus(k).slice(1, 10)} ${k.besitzer}/${k.gruppe} for ${p}? `, () => loesche(k, p), einer); return;
+        if (k.typ !== 'l' && (!fs.darf(k, 'w', sh.root) || (k.nurLesen && k.typ === '-')) && !sh.umgeleitet) {
+          frage(`override ${modus(k).slice(1, 10)} ${k.besitzer}/${k.gruppe}${k.nurLesen ? ' restricted,compressed' : ''} for ${p}? `, () => loesche(k, p), einer); return;
         }
         loesche(k, p);
       }
@@ -419,7 +422,7 @@
     let s = 0;
     for (const p of o._) {
       const r = sh.suche(p, { folge: false });
-      const f = r.fehler || (r.k.typ !== 'd' ? 'ENOTDIR' : r.k.kinder.size ? 'ENOTEMPTY' : sh.fs.entfernbar(r.k, sh.root));
+      const f = r.fehler || (r.k.typ !== 'd' ? 'ENOTDIR' : sh.fs.entfernbar(r.k, sh.root) || (r.k.kinder.size ? 'ENOTEMPTY' : null));
       if (f) { fehler(`rmdir: ${p}: ${FEHLER[f]}\n`); s = 1; } else sh.fs.loese(r.k);
     }
     return s;

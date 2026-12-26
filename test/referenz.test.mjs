@@ -1,4 +1,4 @@
-// Vergleicht das Übungs-Terminal mit der Aufnahme von einem echten Mac (macOS 27.0.1, englische Spracheinstellung).
+// Vergleicht das Übungs-Terminal mit der Aufnahme von einem echten Mac (macOS 27.0.1, je eine Aufnahme mit englischer und mit deutscher Spracheinstellung).
 // Jede Abweichung braucht hier einen Grund. Neue Abweichungen lassen den Test scheitern.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,6 +25,37 @@ test('die Aufnahme wird wirklich verglichen', () => {
 test('keine überflüssige Ausnahme in der Liste', () => {
   const anders = new Set(r.filter((x) => x.art === 'anders').map((x) => x.cmd));
   assert.deepEqual([...erlaubt].filter((c) => !anders.has(c)), []);
+});
+
+const DEUTSCH = {
+  'andere Übungsdateien, Programme oder Benutzer auf dem Testrechner': ['echo $PATH', 'ls -a', 'ls -A', 'ls -l', 'ls -la', 'ls -lh', 'ls -lah', 'ls -la Documents', 'ls -l -a -h Desktop', 'ls /', 'ls -l /', 'ls ../', 'ls ../..', 'ls -la ..', 'ls /users', 'ls -a /Users', 'ls /Users/runner', 'cd /Users/runner',
+    'ls -l /Volumes', 'ls -la /Volumes', 'ls -la /Applications/Utilities', 'ls -l /etc/hosts', 'ls -ld ~ / /Users /Applications /System /bin', 'which sudo claude'],
+  'andere Uhrzeit': ['date', 'Date'],
+  'anderes Terminalfenster': ['tty', 'tty extra', 'ls -l $(tty)', 'echo Hallo > /dev/ttys001'],
+  'lief auf dem Testrechner in einem fremden Ordner': ['cp Documents/Einkaufsliste.txt /Library', 'cp Documents/Einkaufsliste.txt /etc/liste.txt', 'sudo ls'],
+  'dort galt sudo noch vom Befehl davor': ['sudo touch root.txt'],
+  'Rückfrage, hier mit Ctrl+C beendet': ['rm /etc/hosts', 'rm /bin/ls', 'sudo rm /bin/ls'],
+  'bewusst nicht nachgebildet': ['echo =ls', 'ls -ö'],
+};
+test('keine unerklärte Abweichung von der deutschen Aufnahme', () => {
+  const d = vergleiche(JSON.parse(readFileSync(new URL('./referenz/macos-27-deutsch.json', import.meta.url), 'utf8'))), ok = new Set(Object.values(DEUTSCH).flat());
+  const anders = d.filter((x) => x.art === 'anders');
+  assert.deepEqual(anders.filter((x) => !ok.has(x.cmd)).map((x) => ({ cmd: x.cmd, mac: x.soll, kurs: x.ist, prompt: x.prompt })), []);
+  assert.deepEqual([...ok].filter((c) => !anders.some((x) => x.cmd === c)), [], 'überflüssige Ausnahme');
+  assert.ok(d.filter((x) => x.art === 'gleich').length >= 288, 'zu wenige gleiche Ausgaben');
+});
+
+test('Standardordner sind wie auf dem Mac vor Löschen und Umbenennen geschützt', () => {
+  const K = createRequire(import.meta.url)('./lade.cjs'), k = new K.Konsole({ zeitzone: 'UTC' });
+  const sag = (c) => { k.ausgabe = []; k.setze(c); k.absenden(); return k.ausgabe.filter((x) => x.art === 'fehler' || x.art === 'aus').map((x) => x.text).join(''); };
+  assert.match(sag('rmdir Documents'), /^rmdir: Documents: Permission denied/);
+  assert.match(sag('mv Desktop Neu'), /^mv: rename Desktop to Neu: Permission denied/);
+  assert.equal(sag('mkdir meins'), ''); assert.equal(sag('mv meins deins'), ''); assert.equal(sag('rmdir deins'), '');
+});
+
+test('Vorschläge mit Tab stehen wie in zsh in Spalten', () => {
+  const K = createRequire(import.meta.url)('./lade.cjs'), k = new K.Konsole({ zeitzone: 'UTC' });
+  k.setze('cd Do'); k.taste('tab'); assert.equal(k.ausgabe.at(-1).text, 'Documents/  Downloads/\n');
 });
 
 test('Datum und Größen wie auf einem deutschen Mac (aufgezeichnet auf macOS 27.0.1)', () => {

@@ -5,6 +5,13 @@
   K.glatt = (s) => s.replace(/[\u201c\u201d\u201e\u201f\u00ab\u00bb]/g, '"').replace(/[\u2018\u2019\u201a\u201b]/g, "'")
     .replace(/\u2014/g, '--').replace(/\u2013/g, '-').replace(/\u2026/g, '...').replace(/\u00a0/g, ' ');
 
+  /* zsh ordnet Vorschläge in Spalten mit zwei Leerzeichen Abstand an */
+  function vorschlaege(l, breite) {
+    const w = Math.max(...l.map((x) => [...x].length)) + 2, n = Math.max(1, Math.floor((breite + 1) / w)), zeilen = Math.ceil(l.length / n); let t = '';
+    for (let z = 0; z < zeilen; z++) { let s = ''; for (let i = z; i < l.length; i += zeilen) s += i + zeilen < l.length ? l[i].padEnd(w) : l[i]; t += s + '\n'; }
+    return t;
+  }
+
   class Konsole {
     /* o: { jetzt, zeitzone, breite(), hoehe(), melde(ereignis), neu() } */
     constructor(o) {
@@ -121,7 +128,7 @@
       if (r.text !== undefined) { this.setze(r.text, r.cursor); }
       if (r.liste) {
         this.schreib(sh.prompt() + this.zeile + '\n', 'prompt');
-        this.schreib(K.spalten(sh, r.liste), 'aus');
+        this.schreib(vorschlaege(r.liste, sh.breite()), 'aus');
         this.menue = { werte: r.werte, i: -1 };
       }
       this.o.melde({ typ: 'tab', ergaenzt: r.text !== undefined, liste: r.liste });

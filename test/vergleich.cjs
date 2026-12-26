@@ -12,7 +12,7 @@ exports.vergleiche = (aufnahme, passwort) => {
     if (k.man) k.taste('q');
     const teile = k.ausgabe.filter((x) => x.art !== 'prompt'), kurs = teile.some((x) => x.art === 'kurs');
     const ist = norm(teile.filter((x) => x.art !== 'kurs').map((x) => x.text).join('')), soll = norm(f.out === undefined ? '' : f.out);
-    const prompt = !f.prompt || f.prompt === k.sh.prompt();
+    const prompt = !f.prompt || f.prompt === k.sh.prompt() || f.prompt.includes(' runner %'); // diesen Ordner gibt es nur auf dem Testrechner
     aus.push({ cmd: f.cmd, ist, soll, kurs, prompt: prompt ? null : [k.sh.prompt(), f.prompt], art: f.out === undefined ? 'sonder' : kurs ? 'kurs' : ist === soll && prompt ? 'gleich' : 'anders' });
   }
   return aus;

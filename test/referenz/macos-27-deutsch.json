@@ -1,0 +1,1952 @@
+[
+ {
+  "cmd": "locale",
+  "out": "LANG=\"de_DE.UTF-8\"\nLC_COLLATE=\"de_DE.UTF-8\"\nLC_CTYPE=\"de_DE.UTF-8\"\nLC_MESSAGES=\"de_DE.UTF-8\"\nLC_MONETARY=\"de_DE.UTF-8\"\nLC_NUMERIC=\"de_DE.UTF-8\"\nLC_TIME=\"de_DE.UTF-8\"\nLC_ALL=\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "whoami",
+  "out": "alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "date",
+  "out": "Sa. 26 Dez. 2026 15:33:37 UTC\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "pwd",
+  "out": "/Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "hallo",
+  "out": "zsh: command not found: hallo\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "sw_vers -productVersion",
+  "out": "27.0.1\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo $PATH",
+  "out": "/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls",
+  "out": "Desktop\t\tDownloads\tMovies\t\tPictures\nDocuments\tLibrary\t\tMusic\t\tPublic\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -a",
+  "out": ".\t\t\tDocuments\t\tMusic\n..\t\t\tDownloads\t\tPictures\n.CFUserTextEncoding\tLibrary\t\t\tPublic\nDesktop\t\t\tMovies\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -A",
+  "out": ".CFUserTextEncoding\tDownloads\t\tMusic\nDesktop\t\t\tLibrary\t\t\tPictures\nDocuments\t\tMovies\t\t\tPublic\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l",
+  "out": "total 0\ndrwx------+ 4 alex  staff  128 26 Dez. 15:33 Desktop\ndrwx------+ 7 alex  staff  224 26 Dez. 15:33 Documents\ndrwx------+ 5 alex  staff  160 26 Dez. 15:33 Downloads\ndrwx------+ 8 alex  staff  256 26 Dez. 15:33 Library\ndrwx------  3 alex  staff   96 26 Dez. 15:33 Movies\ndrwx------+ 3 alex  staff   96 26 Dez. 15:33 Music\ndrwx------+ 4 alex  staff  128 26 Dez. 15:33 Pictures\ndrwxr-xr-x+ 4 alex  staff  128 26 Dez. 15:33 Public\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -la",
+  "out": "total 8\ndrwxr-x---+ 11 alex  staff  352 26 Dez. 15:33 .\ndrwxr-xr-x   6 root  admin  192 26 Dez. 15:33 ..\n-rw-------   1 alex  staff   11 26 Dez. 15:33 .CFUserTextEncoding\ndrwx------+  4 alex  staff  128 26 Dez. 15:33 Desktop\ndrwx------+  7 alex  staff  224 26 Dez. 15:33 Documents\ndrwx------+  5 alex  staff  160 26 Dez. 15:33 Downloads\ndrwx------+  8 alex  staff  256 26 Dez. 15:33 Library\ndrwx------   3 alex  staff   96 26 Dez. 15:33 Movies\ndrwx------+  3 alex  staff   96 26 Dez. 15:33 Music\ndrwx------+  4 alex  staff  128 26 Dez. 15:33 Pictures\ndrwxr-xr-x+  4 alex  staff  128 26 Dez. 15:33 Public\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -lh",
+  "out": "total 0\ndrwx------+ 4 alex  staff   128B 26 Dez. 15:33 Desktop\ndrwx------+ 7 alex  staff   224B 26 Dez. 15:33 Documents\ndrwx------+ 5 alex  staff   160B 26 Dez. 15:33 Downloads\ndrwx------+ 8 alex  staff   256B 26 Dez. 15:33 Library\ndrwx------  3 alex  staff    96B 26 Dez. 15:33 Movies\ndrwx------+ 3 alex  staff    96B 26 Dez. 15:33 Music\ndrwx------+ 4 alex  staff   128B 26 Dez. 15:33 Pictures\ndrwxr-xr-x+ 4 alex  staff   128B 26 Dez. 15:33 Public\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -lah",
+  "out": "total 8\ndrwxr-x---+ 11 alex  staff   352B 26 Dez. 15:33 .\ndrwxr-xr-x   6 root  admin   192B 26 Dez. 15:33 ..\n-rw-------   1 alex  staff    11B 26 Dez. 15:33 .CFUserTextEncoding\ndrwx------+  4 alex  staff   128B 26 Dez. 15:33 Desktop\ndrwx------+  7 alex  staff   224B 26 Dez. 15:33 Documents\ndrwx------+  5 alex  staff   160B 26 Dez. 15:33 Downloads\ndrwx------+  8 alex  staff   256B 26 Dez. 15:33 Library\ndrwx------   3 alex  staff    96B 26 Dez. 15:33 Movies\ndrwx------+  3 alex  staff    96B 26 Dez. 15:33 Music\ndrwx------+  4 alex  staff   128B 26 Dez. 15:33 Pictures\ndrwxr-xr-x+  4 alex  staff   128B 26 Dez. 15:33 Public\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -ld Documents",
+  "out": "drwx------+ 7 alex  staff  224 26 Dez. 15:33 Documents\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Documents",
+  "out": "Briefe\t\t\tEinkaufsliste.txt\tRezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -a Documents",
+  "out": ".\t\t\t.localized\t\tRezepte\n..\t\t\tBriefe\n.geheim.txt\t\tEinkaufsliste.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l Documents",
+  "out": "total 8\ndrwxr-xr-x  4 alex  staff  128 26 Dez. 15:33 Briefe\n-rw-r--r--  1 alex  staff   25 26 Dez. 15:33 Einkaufsliste.txt\ndrwxr-xr-x  4 alex  staff  128 26 Dez. 15:33 Rezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -la Documents",
+  "out": "total 16\ndrwx------+  7 alex  staff  224 26 Dez. 15:33 .\ndrwxr-x---+ 11 alex  staff  352 26 Dez. 15:33 ..\n-rw-r--r--   1 alex  staff  100 26 Dez. 15:33 .geheim.txt\n-rw-r--r--   1 alex  staff    0 26 Dez. 15:33 .localized\ndrwxr-xr-x   4 alex  staff  128 26 Dez. 15:33 Briefe\n-rw-r--r--   1 alex  staff   25 26 Dez. 15:33 Einkaufsliste.txt\ndrwxr-xr-x   4 alex  staff  128 26 Dez. 15:33 Rezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Documents/Briefe",
+  "out": "Bewerbung.txt\t\tBrief an Oma.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l Documents/Briefe",
+  "out": "total 16\n-rw-r--r--  1 alex  staff  72 26 Dez. 15:33 Bewerbung.txt\n-rw-r--r--  1 alex  staff  99 26 Dez. 15:33 Brief an Oma.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls \"Pictures/Urlaub 2026\"",
+  "out": "Berge.jpg\tHund.jpg\tStrand.jpg\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l \"Pictures/Urlaub 2026\"",
+  "out": "total 14680\n-rw-r--r--  1 alex  staff  2483110 26 Dez. 15:33 Berge.jpg\n-rw-r--r--  1 alex  staff  1920844 26 Dez. 15:33 Hund.jpg\n-rw-r--r--  1 alex  staff  3105772 26 Dez. 15:33 Strand.jpg\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -lh \"Pictures/Urlaub 2026\"",
+  "out": "total 14680\n-rw-r--r--  1 alex  staff   2,4M 26 Dez. 15:33 Berge.jpg\n-rw-r--r--  1 alex  staff   1,8M 26 Dez. 15:33 Hund.jpg\n-rw-r--r--  1 alex  staff   3,0M 26 Dez. 15:33 Strand.jpg\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l Pictures",
+  "out": "total 0\ndrwxr-xr-x  5 alex  staff  160 26 Dez. 15:33 Urlaub 2026\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l Downloads",
+  "out": "total 104\n-rw-r--r--  1 alex  staff  48213 26 Dez. 15:33 Rechnung.pdf\n-rw-r--r--  1 alex  staff     51 26 Dez. 15:33 Urlaubsplan.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Desktop Downloads",
+  "out": "Desktop:\nNotiz.txt\n\nDownloads:\nRechnung.pdf\tUrlaubsplan.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l Desktop Downloads",
+  "out": "Desktop:\ntotal 8\n-rw-r--r--  1 alex  staff  49 26 Dez. 15:33 Notiz.txt\n\nDownloads:\ntotal 104\n-rw-r--r--  1 alex  staff  48213 26 Dez. 15:33 Rechnung.pdf\n-rw-r--r--  1 alex  staff     51 26 Dez. 15:33 Urlaubsplan.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Desktop gibtsnicht Desktop/Notiz.txt",
+  "out": "ls: gibtsnicht: No such file or directory\nDesktop/Notiz.txt\n\nDesktop:\nNotiz.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -a Desktop",
+  "out": ".\t\t..\t\t.localized\tNotiz.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -a Music",
+  "out": ".\t\t..\t\t.localized\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /",
+  "out": "Applications\tetc\t\tpkg\t\ttmp\t\tVolumes\nbin\t\thome\t\tprivate\t\tUsers\ncores\t\tLibrary\t\tsbin\t\tusr\ndev\t\topt\t\tSystem\t\tvar\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /usr",
+  "out": "bin\t\tlibexec\t\tsbin\t\tstandalone\tX11R6\nlib\t\tlocal\t\tshare\t\tX11\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /usr/bin | wc -l",
+  "out": "     932\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /bin",
+  "out": "[\t\tdd\t\tlaunchctl\tpwd\t\ttcsh\nbash\t\tdf\t\tlink\t\trealpath\ttest\ncat\t\techo\t\tln\t\trm\t\tunlink\nchmod\t\ted\t\tls\t\trmdir\t\twait4path\ncp\t\texpr\t\tmkdir\t\tsh\t\tzsh\ncsh\t\thostname\tmv\t\tsleep\ndash\t\tkill\t\tpax\t\tstty\ndate\t\tksh\t\tps\t\tsync\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /Volumes",
+  "out": "total 8\nlrwxr-xr-x  1 root  wheel     1 26 Dez. 15:31 Macintosh HD -> /\ndrwx------  1 alex  staff  4096  1 Jan.  1970 USB-Stick\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /Volumes",
+  "out": "Macintosh HD\tUSB-Stick\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /Volumes/USB-Stick",
+  "out": "Info.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /Volumes/USB-Stick",
+  "out": "total 8\n-rwx------  1 alex  staff  16 26 Dez. 15:33 Info.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -ld /Volumes/USB-Stick",
+  "out": "drwx------  1 alex  staff  4096  1 Jan.  1970 /Volumes/USB-Stick\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /",
+  "out": "total 9\ndrwxrwxr-x  26 root  admin   832 16 Dez. 12:59 Applications\ndrwxr-xr-x@ 39 root  wheel  1248 24 Sep. 07:10 bin\ndrwxrwxr-t   2 root  admin    64 24 Sep. 07:10 cores\ndr-xr-xr-x   3 root  wheel  4606 26 Dez. 15:31 dev\nlrwxr-xr-x@  1 root  wheel    11 24 Sep. 07:10 etc -> private/etc\nlrwxr-xr-x   1 root  wheel    25 26 Dez. 15:32 home -> /System/Volumes/Data/home\ndrwxr-xr-x  66 root  wheel  2112 16 Dez. 12:14 Library\ndrwxr-xr-x   7 root  wheel   224 16 Dez. 13:06 opt\ndrwxr-xr-x   6 root  wheel   192  5 Okt. 04:11 pkg\ndrwxr-xr-x   6 root  wheel   192 26 Dez. 15:31 private\ndrwxr-xr-x@ 74 root  wheel  2368 24 Sep. 07:10 sbin\ndrwxr-xr-x@ 12 root  wheel   384 24 Sep. 07:10 System\nlrwxr-xr-x@  1 root  wheel    11 24 Sep. 07:10 tmp -> private/tmp\ndrwxr-xr-x   6 root  admin   192 26 Dez. 15:33 Users\ndrwxr-xr-x@ 11 root  wheel   352 24 Sep. 07:10 usr\nlrwxr-xr-x@  1 root  wheel    11 24 Sep. 07:10 var -> private/var\ndrwxr-xr-x   4 root  wheel   128 26 Dez. 15:33 Volumes\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /System/Volumes",
+  "out": "BaseSystem\t\tFieldServiceRepair\tRecovery\nData\t\t\tHardware\t\tUpdate\nFieldService\t\tiSCPreboot\t\tVM\nFieldServiceDiagnostic\tPreboot\t\t\txarts\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -laR Library | head -40",
+  "out": "total 0\ndrwx------+  8 alex  staff  256 26 Dez. 15:33 .\ndrwxr-x---+ 11 alex  staff  352 26 Dez. 15:33 ..\n-rw-r--r--   1 alex  staff    0 26 Dez. 15:33 .localized\ndrwx------+  3 alex  staff   96 26 Dez. 15:33 Compositions\ndrwx------+  3 alex  staff   96 26 Dez. 15:33 Favorites\ndrwx------+  8 alex  staff  256 26 Dez. 15:33 FontCollections\ndrwx------+  3 alex  staff   96 26 Dez. 15:33 Input Methods\ndrwx------+  7 alex  staff  224 26 Dez. 15:33 Preferences\n\nLibrary/Compositions:\ntotal 0\ndrwx------+ 3 alex  staff   96 26 Dez. 15:33 .\ndrwx------+ 8 alex  staff  256 26 Dez. 15:33 ..\n-rw-r--r--  1 alex  staff    0 26 Dez. 15:33 .localized\n\nLibrary/Favorites:\ntotal 0\ndrwx------+ 3 alex  staff   96 26 Dez. 15:33 .\ndrwx------+ 8 alex  staff  256 26 Dez. 15:33 ..\n-rw-r--r--  1 alex  staff    0 26 Dez. 15:33 .localized\n\nLibrary/FontCollections:\ntotal 48\ndrwx------+ 8 alex  staff   256 26 Dez. 15:33 .\ndrwx------+ 8 alex  staff   256 26 Dez. 15:33 ..\n-rw-------  1 alex  staff  2396 26 Dez. 15:33 Fixed Width.collection\n-rw-------  1 alex  staff   872 26 Dez. 15:33 Fun.collection\n-rw-------  1 alex  staff   815 26 Dez. 15:33 Modern.collection\n-rw-------  1 alex  staff   856 26 Dez. 15:33 PDF.collection\n-rw-------  1 alex  staff  1055 26 Dez. 15:33 Traditional.collection\n-rw-------  1 alex  staff  1164 26 Dez. 15:33 Web.collection\n\nLibrary/Input Methods:\ntotal 0\ndrwx------+ 3 alex  staff   96 26 Dez. 15:33 .\ndrwx------+ 8 alex  staff  256 26 Dez. 15:33 ..\n-rw-r--r--  1 alex  staff    0 26 Dez. 15:33 .localized\n\nLibrary/Preferences:\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat Documents/Einkaufsliste.txt",
+  "out": "Milch\nBrot\nÄpfel\nKaffee\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat \"Documents/Briefe/Brief an Oma.txt\"",
+  "out": "Liebe Oma,\n\nich lerne gerade, wie man das Terminal benutzt.\nEs ist gar nicht so schwer!\n\nDein Alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat Documents/Briefe/Brief\\ an\\ Oma.txt",
+  "out": "Liebe Oma,\n\nich lerne gerade, wie man das Terminal benutzt.\nEs ist gar nicht so schwer!\n\nDein Alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat Documents/Briefe/Brief an Oma.txt",
+  "out": "cat: Documents/Briefe/Brief: No such file or directory\ncat: an: No such file or directory\ncat: Oma.txt: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat Documents/.geheim.txt",
+  "out": "Glückwunsch! Du hast eine versteckte Datei gefunden.\nDer Punkt am Anfang des Namens versteckt sie.\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat Documents",
+  "out": "cat: Documents: Is a directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat Desktop/Notiz.txt Documents/Einkaufsliste.txt",
+  "out": "Nicht vergessen:\nMama anrufen\nFahrrad reparieren\nMilch\nBrot\nÄpfel\nKaffee\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mkdir uebung",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd uebung",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "touch b.txt A.txt a1.txt Ärger.txt zebra.txt 10.txt 9.txt _x.txt -n",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "touch -- -n",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls",
+  "out": "_x.txt\t\t10.txt\t\tA.txt\t\tÄrger.txt\tzebra.txt\n-n\t\t9.txt\t\ta1.txt\t\tb.txt\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls -l",
+  "out": "total 0\n-rw-r--r--  1 alex  staff  0 26 Dez. 15:33 _x.txt\n-rw-r--r--  1 alex  staff  0 26 Dez. 15:33 -n\n-rw-r--r--  1 alex  staff  0 26 Dez. 15:33 10.txt\n-rw-r--r--  1 alex  staff  0 26 Dez. 15:33 9.txt\n-rw-r--r--  1 alex  staff  0 26 Dez. 15:33 A.txt\n-rw-r--r--  1 alex  staff  0 26 Dez. 15:33 a1.txt\n-rw-r--r--  1 alex  staff  0 26 Dez. 15:33 Ärger.txt\n-rw-r--r--  1 alex  staff  0 26 Dez. 15:33 b.txt\n-rw-r--r--  1 alex  staff  0 26 Dez. 15:33 zebra.txt\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "touch b.txt A.txt a1.txt Ärger.txt zebra.txt 10.txt 9.txt _x.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls",
+  "out": "_x.txt\t\t10.txt\t\tA.txt\t\tÄrger.txt\tzebra.txt\n-n\t\t9.txt\t\ta1.txt\t\tb.txt\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls -1",
+  "out": "_x.txt\n-n\n10.txt\n9.txt\nA.txt\na1.txt\nÄrger.txt\nb.txt\nzebra.txt\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rm *.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls",
+  "out": "-n\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "mkdir -p Ordner/Unter",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cp Ordner Kopie",
+  "out": "cp: Ordner is a directory (not copied).\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cp -R Ordner Kopie",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cp -R Ordner/ Kopie2",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls -R",
+  "out": "-n\tKopie\tKopie2\tOrdner\n\n./Kopie:\nUnter\n\n./Kopie/Unter:\n\n./Kopie2:\nUnter\n\n./Kopie2/Unter:\n\n./Ordner:\nUnter\n\n./Ordner/Unter:\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "mv Ordner Kopie",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls -R",
+  "out": "-n\tKopie\tKopie2\n\n./Kopie:\nOrdner\tUnter\n\n./Kopie/Ordner:\nUnter\n\n./Kopie/Ordner/Unter:\n\n./Kopie/Unter:\n\n./Kopie2:\nUnter\n\n./Kopie2/Unter:\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "mv Kopie Kopie2/neu",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls -R",
+  "out": "-n\tKopie2\n\n./Kopie2:\nneu\tUnter\n\n./Kopie2/neu:\nOrdner\tUnter\n\n./Kopie2/neu/Ordner:\nUnter\n\n./Kopie2/neu/Ordner/Unter:\n\n./Kopie2/neu/Unter:\n\n./Kopie2/Unter:\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cp ../Documents/Einkaufsliste.txt .",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cp ../Documents/Einkaufsliste.txt liste2.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cat liste2.txt",
+  "out": "Milch\nBrot\nÄpfel\nKaffee\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "mv liste2.txt Einkaufsliste.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls",
+  "out": "-n\t\t\tEinkaufsliste.txt\tKopie2\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cp ../Documents .",
+  "out": "cp: ../Documents is a directory (not copied).\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cp -R ../Documents .",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls",
+  "out": "-n\t\t\tEinkaufsliste.txt\nDocuments\t\tKopie2\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "ls Documents",
+  "out": "Briefe\t\t\tEinkaufsliste.txt\tRezepte\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rm -r Documents",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "mkdir Kopie2",
+  "out": "mkdir: Kopie2: File exists\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "mkdir Einkaufsliste.txt",
+  "out": "mkdir: Einkaufsliste.txt: File exists\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "mkdir x/y",
+  "out": "mkdir: x: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "mkdir \"\"",
+  "out": "mkdir: .: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cat \"\"",
+  "out": "cat: : No such file or directory\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cd \"\"",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cd Einkaufsliste.txt",
+  "out": "cd: not a directory: Einkaufsliste.txt\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "touch gibtsnicht/x",
+  "out": "touch: gibtsnicht/x: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "echo a > gibtsnicht/x",
+  "out": "zsh: no such file or directory: gibtsnicht/x\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "echo a > Kopie2",
+  "out": "zsh: is a directory: Kopie2\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "echo a >",
+  "out": "zsh: parse error near `\\n'\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "> leer.txt",
+  "out": "",
+  "prompt": null,
+  "hing": true
+ },
+ {
+  "cmd": "echo eins > zahl.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "echo zwei >> zahl.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cat zahl.txt",
+  "out": "eins\nzwei\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cat zahl.txt leer.txt",
+  "out": "eins\nzwei\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rm -i zahl.txt < /dev/null",
+  "out": "remove zahl.txt? ",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rm Kopie2",
+  "out": "rm: Kopie2: is a directory\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rm zahl.txt nichtda leer.txt",
+  "out": "rm: nichtda: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rmdir nichtda",
+  "out": "rmdir: nichtda: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rmdir Kopie2",
+  "out": "rmdir: Kopie2: Directory not empty\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rm .",
+  "out": "rm: \".\" and \"..\" may not be removed\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rm -r ..",
+  "out": "rm: \".\" and \"..\" may not be removed\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "rm -r .",
+  "out": "rm: \".\" and \"..\" may not be removed\n",
+  "prompt": "alex@MacBook-Pro uebung % "
+ },
+ {
+  "cmd": "cd ..",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm -r uebung",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rmdir Documents",
+  "out": "rmdir: Documents: Permission denied\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "open Documents",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "open .",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "open -a TextEdit",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "open Documents/Einkaufsliste.txt",
+  "out": "_LSOpenURLsWithCompletionHandler() failed with error -5000 for the file /Users/alex/Documents/Einkaufsliste.txt.\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "open -a Gibtsnicht",
+  "out": "Unable to find application named 'Gibtsnicht'\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd Pictures/Urlaub\\ 2026",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Urlaub 2026 % "
+ },
+ {
+  "cmd": "pwd",
+  "out": "/Users/alex/Pictures/Urlaub 2026\n",
+  "prompt": "alex@MacBook-Pro Urlaub 2026 % "
+ },
+ {
+  "cmd": "cd -",
+  "out": "~\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd \"Pictures/Urlaub 2026\"",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Urlaub 2026 % "
+ },
+ {
+  "cmd": "cd ~/Documents/Briefe",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Briefe % "
+ },
+ {
+  "cmd": "cd ../Rezepte",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Rezepte % "
+ },
+ {
+  "cmd": "pwd",
+  "out": "/Users/alex/Documents/Rezepte\n",
+  "prompt": "alex@MacBook-Pro Rezepte % "
+ },
+ {
+  "cmd": "cd ./",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Rezepte % "
+ },
+ {
+  "cmd": "cd ../../Pictures",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Pictures % "
+ },
+ {
+  "cmd": "cd",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd ~/",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd /usr/bin",
+  "out": "",
+  "prompt": "alex@MacBook-Pro bin % "
+ },
+ {
+  "cmd": "cd ../..",
+  "out": "",
+  "prompt": "alex@MacBook-Pro / % "
+ },
+ {
+  "cmd": "cd",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls ~/Documents",
+  "out": "Briefe\t\t\tEinkaufsliste.txt\tRezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls ../",
+  "out": "alex\trunner\tShared\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls ../..",
+  "out": "Applications\tetc\t\tpkg\t\ttmp\t\tVolumes\nbin\t\thome\t\tprivate\t\tUsers\ncores\t\tLibrary\t\tsbin\t\tusr\ndev\t\topt\t\tSystem\t\tvar\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Documents/..",
+  "out": "Desktop\t\tDownloads\tMovies\t\tPictures\nDocuments\tLibrary\t\tMusic\t\tPublic\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /Users/alex/Documents",
+  "out": "Briefe\t\t\tEinkaufsliste.txt\tRezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls users",
+  "out": "ls: users: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /users",
+  "out": "alex\trunner\tShared\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd /users/alex/documents",
+  "out": "",
+  "prompt": "alex@MacBook-Pro documents % "
+ },
+ {
+  "cmd": "pwd",
+  "out": "/users/alex/documents\n",
+  "prompt": "alex@MacBook-Pro documents % "
+ },
+ {
+  "cmd": "cd",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd DOCUMENTS",
+  "out": "",
+  "prompt": "alex@MacBook-Pro DOCUMENTS % "
+ },
+ {
+  "cmd": "pwd",
+  "out": "/Users/alex/DOCUMENTS\n",
+  "prompt": "alex@MacBook-Pro DOCUMENTS % "
+ },
+ {
+  "cmd": "cd",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo; whoami",
+  "out": "Hallo\nalex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo && pwd",
+  "out": "Hallo\n/Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo $USER",
+  "out": "alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo \"Ich bin $USER\"",
+  "out": "Ich bin alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo 'Ich bin $USER'",
+  "out": "Ich bin $USER\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "LS",
+  "out": "Desktop\t\tDownloads\tMovies\t\tPictures\nDocuments\tLibrary\t\tMusic\t\tPublic\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "Whoami",
+  "out": "uid=502(alex) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),702(com.apple.sharepoint.group.2),33(_appstore),98(_lpadmin),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae),701(com.apple.sharepoint.group.1)\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "CD Documents",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "PWD",
+  "out": "/Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "Date",
+  "out": "Sa. 26 Dez. 2026 15:34:26 UTC\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -la | wc -l",
+  "out": "      12\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "which -a pwd",
+  "out": "pwd: shell built-in command\n/bin/pwd\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "which date cat cp mv rm mkdir touch tty sudo clear man file",
+  "out": "/bin/date\n/bin/cat\n/bin/cp\n/bin/mv\n/bin/rm\n/bin/mkdir\n/usr/bin/touch\n/usr/bin/tty\n/usr/bin/sudo\n/usr/bin/clear\n/usr/bin/man\n/usr/bin/file\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "which sudo claude",
+  "out": "/usr/bin/sudo\nclaude not found\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "which",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "whoami extra",
+  "out": "usage: whoami\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "pwd extra",
+  "out": "pwd: too many arguments\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "pwd -P",
+  "out": "/Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "date +%H",
+  "out": "15\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "clear --help",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "tty extra",
+  "out": "/dev/ttys001\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "tty -s",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man -k whoami | head -3",
+  "out": "",
+  "prompt": null,
+  "hing": true
+ },
+ {
+  "cmd": "man man | col -b | head -30",
+  "out": "MAN(1)\t\t\t    General Commands Manual\t\t\tMAN(1)\n\nNAME\n     man, apropos, whatis – display online manual documentation pages\n\nSYNOPSIS\n     man [-adho] [-t | -w] [-M manpath] [-P pager] [-S mansect]\n\t [-m arch[:machine]] [-p [eprtv]] [mansect] page ...\n\n     man -f [-d] [-M manpath] [-P pager] [-S mansect] keyword ...\n     whatis [-d] [-s mansect] keyword ...\n\n     man -k [-d] [-M manpath] [-P pager] [-S mansect] keyword ...\n     apropos [-d] [-s mansect] keyword ...\n\nDESCRIPTION\n     The man utility finds and displays online manual documentation pages.  If\n     mansect is provided, man restricts the search to the specific section of\n     the manual.\n\n     The sections of the manual are:\n\t   1.\tGeneral Commands Manual\n\t   2.\tSystem Calls Manual\n\t   3.\tLibrary Functions Manual\n\t   4.\tKernel Interfaces Manual\n\t   5.\tFile Formats Manual\n\t   6.\tGames Manual\n\t   7.\tMiscellaneous Information Manual\n\t   8.\tSystem Manager's Manual\n\t   9.\tKernel Developer's Manual\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man touch | col -b | head -30",
+  "out": "TOUCH(1)\t\t    General Commands Manual\t\t      TOUCH(1)\n\nNAME\n     touch – change file access and modification times\n\nSYNOPSIS\n     touch [-A [-][[hh]mm]SS] [-achm] [-r file] [-t [[CC]YY]MMDDhhmm[.SS]]\n\t   [-d YYYY-MM-DDThh:mm:SS[.frac][tz]] file ...\n\nDESCRIPTION\n     The touch utility sets the modification and access times of files.  If\n     any file does not exist, it is created with default permissions.\n\n     By default, touch changes both modification and access times.  The -a and\n     -m flags may be used to select the access time or the modification time\n     individually.  Selecting both is equivalent to the default.  By default,\n     the timestamps are set to the current time.  The -d and -t flags\n     explicitly specify a different time, and the -r flag specifies to set the\n     times those of the specified file.  The -A flag adjusts the values by a\n     specified amount.\n\n     The following options are available:\n\n     -A      Adjust the access and modification time stamps for the file by\n\t     the specified value.  This flag is intended for use in modifying\n\t     files with incorrectly set time stamps.\n\n\t     The argument is of the form “[-][[hh]mm]SS” where each pair of\n\t     letters represents the following:\n\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man cat | col -b | head -40",
+  "out": "CAT(1)\t\t\t    General Commands Manual\t\t\tCAT(1)\n\nNAME\n     cat – concatenate and print files\n\nSYNOPSIS\n     cat [-belnstuv] [file ...]\n\nDESCRIPTION\n     The cat utility reads files sequentially, writing them to the standard\n     output.  The file operands are processed in command-line order.  If file\n     is a single dash (‘-’) or absent, cat reads from the standard input.  If\n     file is a Unix domain socket, cat connects to it and then reads it until\n     EOF.  This complements the Unix domain binding capability available in\n     inetd(8).\n\n     The options are as follows:\n\n     -b      Number the non-blank output lines, starting at 1.\n\n     -e      Display non-printing characters (see the -v option), and display\n\t     a dollar sign (‘$’) at the end of each line.\n\n     -l      Set an exclusive advisory lock on the standard output file\n\t     descriptor.  This lock is set using fcntl(2) with the F_SETLKW\n\t     command.  If the output file is already locked, cat will block\n\t     until the lock is acquired.\n\n     -n      Number the output lines, starting at 1.\n\n     -s      Squeeze multiple adjacent empty lines, causing the output to be\n\t     single spaced.\n\n     -t      Display non-printing characters (see the -v option), and display\n\t     tab characters as ‘^I’.\n\n     -u      Disable output buffering.\n\n     -v      Display non-printing characters so they are visible.  Control\n\t     characters print as ‘^X’ for control-X; the delete character\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man date | col -b | head -30",
+  "out": "DATE(1) \t\t    General Commands Manual\t\t       DATE(1)\n\nNAME\n     date – display or set date and time\n\nSYNOPSIS\n     date [-nRu] [-z output_zone] [-I[FMT]] [-r filename] [-r seconds]\n\t  [-v[+|-]val[y|m|w|d|H|M|S]] [+output_fmt]\n     date [-jnRu] [-z output_zone] [-I[FMT]] [-v[+|-]val[y|m|w|d|H|M|S]]\n\t  [[[mm]dd]HH]MM[[cc]yy][.SS] [+output_fmt]\n     date [-jnRu] [-z output_zone] [-I[FMT]] [-v[+|-]val[y|m|w|d|H|M|S]]\n\t  -f input_fmt new_date [+output_fmt]\n\nDESCRIPTION\n     When invoked without arguments, the date utility displays the current\n     date and time.  Otherwise, depending on the options specified, date will\n     set the date and time or print it in a user-defined way.\n\n     The date utility displays the date and time read from the kernel clock.\n     When used to set the date and time, both the kernel clock and the\n     hardware clock are updated.\n\n     Only the superuser may set the date, and if the system securelevel (see\n     securelevel(7)) is greater than 1, the time may not be changed by more\n     than 1 second.\n\n     The options are as follows:\n\n     -f input_fmt\n\t     Use input_fmt as the format string to parse the new_date provided\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man which | col -b | head -40",
+  "out": "WHICH(1)\t\t    General Commands Manual\t\t      WHICH(1)\n\nNAME\n     which – locate a program file in the user's path\n\nSYNOPSIS\n     which [-as] program ...\n\nDESCRIPTION\n     The which utility takes a list of command names and searches the path for\n     each executable file that would be run had these commands actually been\n     invoked.\n\n     The following options are available:\n\n     -a      List all instances of executables found (instead of just the\n\t     first one of each).\n\n     -s      No output, just return 0 if all of the executables are found, or\n\t     1 if some were not found.\n\n     Some shells may provide a builtin which command which is similar or\n     identical to this utility.  Consult the builtin(1) manual page.\n\nEXAMPLES\n     Locate the ls(1) and cp(1) commands:\n\n\t   $ /usr/bin/which ls cp\n\t   /bin/ls\n\t   /bin/cp\n\n     Same as above with a specific PATH and showing all occurrences:\n\n\t   $ PATH=/bin:/rescue /usr/bin/which -a ls cp\n\t   /bin/ls\n\t   /rescue/ls\n\t   /bin/cp\n\t   /rescue/cp\n\n     which will show duplicates if the same executable is found more than\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man ls | col -b | tail -5",
+  "out": "\n     IEEE Std 1003.2 (“POSIX.2”) mandates opposite sort orders for files with\n     the same timestamp when sorting with the -t option.\n\n macOS 27.0\t\t\tAugust 31, 2020 \t\t\t LS(1)\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls --help",
+  "out": "ls: unrecognized option `--help'\nusage: ls [-@ABCFGHILOPRSTUWXabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -z",
+  "out": "ls: invalid option -- z\nusage: ls [-@ABCFGHILOPRSTUWXabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -Z",
+  "out": "ls: invalid option -- Z\nusage: ls [-@ABCFGHILOPRSTUWXabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat -z",
+  "out": "cat: illegal option -- z\nusage: cat [-belnstuv] [file ...]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat --help",
+  "out": "cat: illegal option -- -\nusage: cat [-belnstuv] [file ...]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd --help",
+  "out": "cd: no such file or directory: --help\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd -x",
+  "out": "cd: no such file or directory: -x\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mv --help",
+  "out": "mv: illegal option -- -\nusage: mv [-f | -i | -n] [-hv] source target\n       mv [-f | -i | -n] [-v] source ... directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "touch --help",
+  "out": "touch: illegal option -- -\nusage: touch [-A [-][[hh]mm]SS] [-achm] [-r file] [-t [[CC]YY]MMDDhhmm[.SS]]\n       [-d YYYY-MM-DDThh:mm:SS[.frac][tz]] file ...\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "which --help",
+  "out": "which: bad option: -h\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo --help",
+  "out": "--help\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "sudo --help | head -5",
+  "out": "sudo - execute a command as another user\n\nusage: sudo -h | -K | -k | -V\nusage: sudo -v [-ABkNnS] [-g group] [-h host] [-p prompt] [-u user]\nusage: sudo -l [-ABkNnS] [-g group] [-h host] [-p prompt] [-U user]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man --help | head -5",
+  "out": "/usr/bin/man: illegal option -- -\nUsage:\n man [-adho] [-t | -w] [-M manpath] [-P pager] [-S mansect]\n     [-m arch[:machine]] [-p [eprtv]] [mansect] page [...]\n man -f page [...] -- Emulates whatis(1)\n man -k page [...] -- Emulates apropos(1)\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "date --help",
+  "out": "date: illegal option -- -\nusage: date [-jnRu] [-I[date|hours|minutes|seconds|ns]] [-f input_fmt]\n            [ -z output_zone ] [-r filename|seconds] [-v[+|-]val[y|m|w|d|H|M|S]]\n            [[[[mm]dd]HH]MM[[cc]yy][.SS] | new_date] [+output_fmt]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "tty",
+  "out": "/dev/ttys001\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /dev/null /dev/disk0 /dev/tty",
+  "out": "brw-r-----  1 root  operator  0x1000000 26 Dez. 15:31 /dev/disk0\ncrw-rw-rw-  1 root  wheel     0x3000002 26 Dez. 15:34 /dev/null\ncrw-rw-rw-  1 root  wheel     0x2000000 26 Dez. 15:34 /dev/tty\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /dev/disk0",
+  "out": "brw-r-----  1 root  operator  0x1000000 26 Dez. 15:31 /dev/disk0\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l $(tty)",
+  "out": "crw--w----  1 alex  tty  0x10000001 26 Dez. 15:34 /dev/ttys001\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo > /dev/ttys001",
+  "out": "Hallo\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo > /dev/ttys099",
+  "out": "zsh: permission denied: /dev/ttys099\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo > /dev/neu",
+  "out": "zsh: permission denied: /dev/neu\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat /dev/null",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat Documents/Einkaufsliste.txt > /dev/null",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm /dev/null",
+  "out": "rm: /dev/null: Permission denied\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /bin/ls /etc /dev/null",
+  "out": "-rwxr-xr-x  1 root  wheel     252512 24 Sep. 07:10 /bin/ls\ncrw-rw-rw-  1 root  wheel  0x3000002 26 Dez. 15:34 /dev/null\nlrwxr-xr-x@ 1 root  wheel         11 24 Sep. 07:10 /etc -> private/etc\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /etc/hosts",
+  "out": "-rw-r--r--  1 root  wheel  357 26 Dez. 15:33 /etc/hosts\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -ld ~ / /Users /Applications /System /bin",
+  "out": "drwxr-xr-x  23 root  wheel   736 24 Sep. 07:10 /\ndrwxrwxr-x  26 root  admin   832 16 Dez. 12:59 /Applications\ndrwxr-xr-x@ 39 root  wheel  1248 24 Sep. 07:10 /bin\ndrwxr-xr-x@ 12 root  wheel   384 24 Sep. 07:10 /System\ndrwxr-xr-x   6 root  admin   192 26 Dez. 15:33 /Users\ndrwxr-x---+ 11 alex  staff   352 26 Dez. 15:34 /Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /etc/sudoers",
+  "out": "-r--r-----  1 root  wheel  1719 16 Dez. 12:16 /etc/sudoers\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat /etc/sudoers",
+  "out": "cat: /etc/sudoers: Permission denied\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /private/etc/sudoers",
+  "out": "-r--r-----  1 root  wheel  1719 16 Dez. 12:16 /private/etc/sudoers\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /Users/runner",
+  "out": "actionarchivecache\thostedtoolcache\t\tPictures\nactions-runner\t\timage-generation\tPublic\nbootstrap\t\timagedata.json\t\tsoftware-report.json\nDesktop\t\t\tLibrary\t\t\tsoftware-report.md\nDocuments\t\tMovies\t\t\twork\nDownloads\t\tMusic\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd /Users/runner",
+  "out": "",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "ls -ld /Library",
+  "out": "drwxr-xr-x  66 root  wheel  2112 16 Dez. 12:14 /Library\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "mkdir /Library/Test",
+  "out": "mkdir: /Library/Test: Permission denied\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "rm /etc/hosts",
+  "out": "override rw-r--r-- root/wheel for /etc/hosts? ",
+  "prompt": null,
+  "hing": true
+ },
+ {
+  "cmd": "rm /bin/ls",
+  "out": "override rwxr-xr-x root/wheel restricted,compressed for /bin/ls? ",
+  "prompt": null,
+  "hing": true
+ },
+ {
+  "cmd": "mv /bin/ls /bin/ls2",
+  "out": "mv: rename /bin/ls to /bin/ls2: Read-only file system\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "cp Documents/Einkaufsliste.txt /Library",
+  "out": "cp: Documents/Einkaufsliste.txt: Permission denied\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "cp Documents/Einkaufsliste.txt /etc/liste.txt",
+  "out": "cp: Documents/Einkaufsliste.txt: Permission denied\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "echo a > /etc/liste.txt",
+  "out": "zsh: permission denied: /etc/liste.txt\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "echo a > /etc/hosts",
+  "out": "zsh: permission denied: /etc/hosts\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "touch /etc/hosts",
+  "out": "touch: /etc/hosts: Permission denied\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo -k",
+  "out": "",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo ls /var/root",
+  "vor_passwort": "sudo ls /var/root\r\nPassword:",
+  "nach_passwort": "\r\nSorry, try again.\r\nPassword:\r\n.CFUserTextEncoding\t.forward\t\tLibrary\r\nalex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo whoami",
+  "vor_passwort": "sudo whoami\r\nroot\r\nalex@MacBook-Pro runner % ",
+  "nach_passwort": ""
+ },
+ {
+  "cmd": "whoami",
+  "out": "alex\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo mkdir /Library/Kurs",
+  "out": "",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "ls -ld /Library/Kurs",
+  "out": "drwxr-xr-x  2 root  wheel  64 26 Dez. 15:35 /Library/Kurs\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "touch /Library/Kurs/x",
+  "out": "touch: /Library/Kurs/x: Permission denied\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "rmdir /Library/Kurs",
+  "out": "rmdir: /Library/Kurs: Permission denied\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo rmdir /Library/Kurs",
+  "out": "",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo rm /bin/ls",
+  "out": "override rwxr-xr-x root/wheel restricted,compressed for /bin/ls? ",
+  "prompt": null,
+  "hing": true
+ },
+ {
+  "cmd": "sudo cat /etc/sudoers | head -3",
+  "out": "#\n# Sample /etc/sudoers file.\n#\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo cd /",
+  "out": "",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo gibtsnicht",
+  "out": "sudo: gibtsnicht: command not found\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo ls",
+  "out": ".android\t\t.net\t\t\thostedtoolcache\n.Azure\t\t\t.npm\t\t\timage-generation\n.azure-devops\t\t.rustup\t\t\timagedata.json\n.bash_profile\t\t.ssh\t\t\tLibrary\n.bashrc\t\t\t.Trash\t\t\tMovies\n.cache\t\t\t.vcpkg\t\t\tMusic\n.CFUserTextEncoding\t.yarn\t\t\tPictures\n.config\t\t\tactionarchivecache\tPublic\n.dotnet\t\t\tactions-runner\t\tsoftware-report.json\n.gitconfig\t\tbootstrap\t\tsoftware-report.md\n.gradle\t\t\tDesktop\t\t\twork\n.homebrew\t\tDocuments\n.local\t\t\tDownloads\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo -k",
+  "out": "",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo cat /etc/sudoers | head -2",
+  "vor_passwort": "sudo cat /etc/sudoers | head -2\r\nPassword:",
+  "nach_passwort": "\r\n#\r\n# Sample /etc/sudoers file.\r\nalex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo touch root.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "ls -l root.txt",
+  "out": "-rw-r--r--  1 root  staff  0 26 Dez. 15:35 root.txt\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "echo x > root.txt",
+  "out": "zsh: permission denied: root.txt\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "rm root.txt < /dev/null",
+  "out": "rm: root.txt: Permission denied\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "ls root.txt",
+  "out": "root.txt\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "sudo rm root.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "groups",
+  "out": "staff everyone localaccounts _appserverusr admin _appserveradm com.apple.sharepoint.group.2 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae com.apple.sharepoint.group.1\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "id -un",
+  "out": "alex\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "id -Gn",
+  "out": "staff everyone localaccounts _appserverusr admin _appserveradm com.apple.sharepoint.group.2 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae com.apple.sharepoint.group.1\n",
+  "prompt": "alex@MacBook-Pro runner % "
+ },
+ {
+  "cmd": "cd",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "Documents",
+  "out": "zsh: command not found: Documents\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "Documents/",
+  "out": "zsh: permission denied: Documents/\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "./Documents",
+  "out": "zsh: permission denied: ./Documents\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "..",
+  "out": "zsh: permission denied: ..\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "~",
+  "out": "zsh: permission denied: /Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "/",
+  "out": "zsh: permission denied: /\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "/Users/alex/Documents",
+  "out": "zsh: permission denied: /Users/alex/Documents\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "/gibtsnicht",
+  "out": "zsh: no such file or directory: /gibtsnicht\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "./gibtsnicht",
+  "out": "zsh: no such file or directory: ./gibtsnicht\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "Desktop/Notiz.txt",
+  "out": "zsh: permission denied: Desktop/Notiz.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "~/Documents",
+  "out": "zsh: permission denied: /Users/alex/Documents\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls-l",
+  "out": "zsh: command not found: ls-l\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l-a",
+  "out": "ls: unrecognized option `--a'\nusage: ls [-@ABCFGHILOPRSTUWXabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd..",
+  "out": "zsh: command not found: cd..\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd ...",
+  "out": "cd: no such file or directory: ...\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd /tmp",
+  "out": "",
+  "prompt": "alex@MacBook-Pro /tmp % "
+ },
+ {
+  "cmd": "pwd",
+  "out": "/tmp\n",
+  "prompt": "alex@MacBook-Pro /tmp % "
+ },
+ {
+  "cmd": "pwd -P",
+  "out": "/private/tmp\n",
+  "prompt": "alex@MacBook-Pro /tmp % "
+ },
+ {
+  "cmd": "cd ..",
+  "out": "",
+  "prompt": "alex@MacBook-Pro / % "
+ },
+ {
+  "cmd": "cd /Users",
+  "out": "",
+  "prompt": "alex@MacBook-Pro /Users % "
+ },
+ {
+  "cmd": "cd /usr",
+  "out": "",
+  "prompt": "alex@MacBook-Pro /usr % "
+ },
+ {
+  "cmd": "cd /usr/bin",
+  "out": "",
+  "prompt": "alex@MacBook-Pro bin % "
+ },
+ {
+  "cmd": "cd /etc",
+  "out": "",
+  "prompt": "alex@MacBook-Pro /etc % "
+ },
+ {
+  "cmd": "cd",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd \"/Volumes/USB-Stick\"",
+  "out": "",
+  "prompt": "alex@MacBook-Pro USB-Stick % "
+ },
+ {
+  "cmd": "cd \"/Volumes/Macintosh HD\"",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Macintosh HD % "
+ },
+ {
+  "cmd": "pwd",
+  "out": "/Volumes/Macintosh HD\n",
+  "prompt": "alex@MacBook-Pro Macintosh HD % "
+ },
+ {
+  "cmd": "cd Users",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Users % "
+ },
+ {
+  "cmd": "cd",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd /System/Applications/Utilities",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Utilities % "
+ },
+ {
+  "cmd": "cd /Applications/Google Chrome.app",
+  "out": "cd: string not in pwd: /Applications/Google\n",
+  "prompt": "alex@MacBook-Pro Utilities % "
+ },
+ {
+  "cmd": "cd \"/Applications/Google Chrome.app\"",
+  "out": "",
+  "prompt": "alex@MacBook-Pro Google Chrome.app % "
+ },
+ {
+  "cmd": "ls",
+  "out": "Contents\n",
+  "prompt": "alex@MacBook-Pro Google Chrome.app % "
+ },
+ {
+  "cmd": "ls -l",
+  "out": "total 0\ndrwxr-xr-x@ 11 runner  admin  352 15 Dez. 02:38 Contents\n",
+  "prompt": "alex@MacBook-Pro Google Chrome.app % "
+ },
+ {
+  "cmd": "cd",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -d /Applications/*.app | head -3",
+  "out": "/Applications/Firefox.app\n/Applications/Google Chrome for Testing.app\n/Applications/Google Chrome.app\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls /Applications/Utilities",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -la /Applications/Utilities",
+  "out": "total 0\ndrwxr-xr-x   3 root  wheel   96 24 Sep. 07:38 .\ndrwxrwxr-x  26 root  admin  832 16 Dez. 12:59 ..\n-rw-r--r--   1 root  wheel    0 24 Sep. 07:10 .localized\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -ld /Applications/Safari.app",
+  "out": "lrwxr-xr-x@ 1 root  wheel  54 24 Sep. 07:38 /Applications/Safari.app -> ../System/Cryptexes/App/System/Applications/Safari.app\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /System/Applications/Chess.app/Contents",
+  "out": "total 16\ndrwxr-xr-x   3 root  wheel    96 24 Sep. 07:10 _CodeSignature\n-rw-r--r--   1 root  wheel  4302 24 Sep. 07:10 Info.plist\ndrwxr-xr-x   3 root  wheel    96 24 Sep. 07:10 MacOS\n-rw-r--r--   1 root  wheel     8 24 Sep. 07:10 PkgInfo\ndrwxr-xr-x  98 root  wheel  3136 24 Sep. 07:10 Resources\n-rw-r--r--   1 root  wheel   456 24 Sep. 07:10 version.plist\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /System/Applications/Calculator.app/Contents",
+  "out": "total 16\ndrwxr-xr-x   3 root  wheel    96 24 Sep. 07:10 _CodeSignature\n-rw-r--r--   1 root  wheel  2998 24 Sep. 07:10 Info.plist\ndrwxr-xr-x   3 root  wheel    96 24 Sep. 07:10 MacOS\n-rw-r--r--   1 root  wheel     8 24 Sep. 07:10 PkgInfo\ndrwxr-xr-x   3 root  wheel    96 24 Sep. 07:10 PlugIns\ndrwxr-xr-x  50 root  wheel  1600 24 Sep. 07:10 Resources\n-rw-r--r--   1 root  wheel   469 24 Sep. 07:10 version.plist\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -a /System/Applications/Utilities/Terminal.app",
+  "out": ".\t\t..\t\tContents\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -la ..",
+  "out": "total 0\ndrwxr-xr-x   6 root    admin   192 26 Dez. 15:33 .\ndrwxr-xr-x  23 root    wheel   736 24 Sep. 07:10 ..\n-rw-r--r--   1 root    wheel     0 24 Sep. 07:10 .localized\ndrwxr-x---+ 11 alex    staff   352 26 Dez. 15:34 alex\ndrwxr-x---+ 39 runner  staff  1248 26 Dez. 15:35 runner\ndrwxrwxrwt   4 root    wheel   128  5 Okt. 04:19 Shared\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /System",
+  "out": "total 0\ndrwxr-xr-x   51 root  wheel  1632 24 Sep. 07:10 Applications\ndrwxr-xr-x    6 root  wheel   192 24 Sep. 07:10 Cryptexes\ndrwxr-xr-x@   2 root  wheel    64 24 Sep. 07:10 Developer\ndrwxr-xr-x    5 root  wheel   160 24 Sep. 07:10 DriverKit\ndrwxr-xr-x    5 root  wheel   160 24 Sep. 07:10 iOSSupport\ndrwxr-xr-x    3 root  wheel    96 24 Sep. 07:10 KernelKit\ndrwxr-xr-x  166 root  wheel  5312 24 Sep. 07:10 Library\ndrwxr-xr-x   14 root  wheel   448 24 Sep. 07:10 Volumes\ndrwxr-xr-x    3 root  wheel    96 24 Sep. 07:10 x86Support\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /usr",
+  "out": "total 0\ndrwxr-xr-x  934 root  wheel  29888 24 Sep. 07:10 bin\ndrwxr-xr-x   36 root  wheel   1152 24 Sep. 07:10 lib\ndrwxr-xr-x  437 root  wheel  13984 24 Sep. 07:10 libexec\ndrwxr-xr-x    7 root  wheel    224 16 Dez. 12:52 local\ndrwxr-xr-x  229 root  wheel   7328 24 Sep. 07:10 sbin\ndrwxr-xr-x   44 root  wheel   1408 24 Sep. 07:10 share\ndrwxr-xr-x    5 root  wheel    160 24 Sep. 07:10 standalone\nlrwxr-xr-x    1 root  wheel     25 24 Sep. 07:10 X11 -> ../private/var/select/X11\nlrwxr-xr-x    1 root  wheel     25 24 Sep. 07:10 X11R6 -> ../private/var/select/X11\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /private",
+  "out": "total 0\ndrwxr-xr-x  78 root  wheel  2496 16 Dez. 12:50 etc\ndrwxr-xr-x   2 root  wheel    64 24 Sep. 07:10 tftpboot\ndrwxrwxrwt   4 root  wheel   128 26 Dez. 15:33 tmp\ndrwxr-xr-x  33 root  wheel  1056 26 Dez. 15:31 var\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /Library | head",
+  "out": "total 0\ndrwxr-xr-x@  5 root       wheel             160 24 Sep. 07:38 Apple\ndrwxr-xr-x   2 root       wheel              64  5 Okt. 04:16 Application\ndrwxr-xr-x  13 root       admin             416 26 Dez. 15:33 Application Support\ndrwxrwxrwx   2 _appstore  staff              64 24 Sep. 07:10 AppStore\ndrwxr-xr-x   8 root       wheel             256 24 Sep. 07:38 Audio\ndrwxr-xr-x   9 root       wheel             288  5 Okt. 04:11 Bluetooth\ndrwxrwxrwt   8 root       admin             256  5 Okt. 04:13 Caches\ndrwxr-xr-x   2 root       wheel              64 24 Sep. 07:10 ColorPickers\ndrwxr-xr-x   3 root       wheel              96 24 Sep. 07:38 ColorSync\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -a /Users",
+  "out": ".\t\t.localized\trunner\n..\t\talex\t\tShared\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -la /Volumes",
+  "out": "total 8\ndrwxr-xr-x   4 root  wheel   128 26 Dez. 15:33 .\ndrwxr-xr-x  23 root  wheel   736 24 Sep. 07:10 ..\nlrwxr-xr-x   1 root  wheel     1 26 Dez. 15:31 Macintosh HD -> /\ndrwx------   1 alex  staff  4096  1 Jan.  1970 USB-Stick\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l /home",
+  "out": "lrwxr-xr-x  1 root  wheel  25 26 Dez. 15:32 /home -> /System/Volumes/Data/home\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -ld Library Public \"Public/Drop Box\"",
+  "out": "drwx------+ 15 alex  staff  480 26 Dez. 15:34 Library\ndrwxr-xr-x+  4 alex  staff  128 26 Dez. 15:33 Public\ndrwx-wx-wx+  3 alex  staff   96 26 Dez. 15:33 Public/Drop Box\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Library",
+  "out": "Application Scripts\tContainerManager\tInput Methods\nAudio\t\t\tContainers\t\tKeychains\nCaches\t\t\tFavorites\t\tMail\nCompositions\t\tFontCollections\t\tPreferences\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l Public",
+  "out": "total 0\ndrwx-wx-wx+ 3 alex  staff  96 26 Dez. 15:33 Drop Box\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "hostname",
+  "out": "MacBook-Pro\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo > Desktop",
+  "out": "zsh: is a directory: Desktop\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo > ~",
+  "out": "zsh: is a directory: /Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo > ~/Desktop/neu.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat ~/Desktop/neu.txt",
+  "out": "Hallo\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Neu > ~/Desktop/neu.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm ~/Desktop/neu.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm -rf gibtsnicht",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm -f gibtsnicht",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm -r gibtsnicht",
+  "out": "rm: gibtsnicht: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm -R gibtsnicht",
+  "out": "rm: gibtsnicht: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm -x",
+  "out": "usage: rm [-f | -i] [-dIPRrvWx] file ...\n       unlink [--] file\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cp -x9 a b",
+  "out": "cp: illegal option -- 9\nusage: cp [-R [-H | -L | -P]] [-fi | -n] [-aclpSsvXx] source_file target_file\n       cp [-R [-H | -L | -P]] [-fi | -n] [-aclpSsvXx] source_file ... target_directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mv -q a b",
+  "out": "mv: illegal option -- q\nusage: mv [-f | -i | -n] [-hv] source target\n       mv [-f | -i | -n] [-v] source ... directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mkdir -q a",
+  "out": "mkdir: illegal option -- q\nusage: mkdir [-pv] [-m mode] directory_name ...\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rmdir -q a",
+  "out": "rmdir: illegal option -- q\nusage: rmdir [-pv] directory ...\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rmdir",
+  "out": "usage: rmdir [-pv] directory ...\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "touch -q a",
+  "out": "touch: illegal option -- q\nusage: touch [-A [-][[hh]mm]SS] [-achm] [-r file] [-t [[CC]YY]MMDDhhmm[.SS]]\n       [-d YYYY-MM-DDThh:mm:SS[.frac][tz]] file ...\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "open -q a",
+  "out": "open: invalid option -- q\nUsage: open [-e] [-t] [-f] [-W] [-R] [-n] [-g] [-h] [-s <partial SDK name>][-b <bundle identifier>] [-a <application>] [-u URL] [filenames] [--args arguments]\nHelp: Open opens files from a shell.\n      By default, opens each file using the default application for that file.  \n      If the file is in the form of a URL, the file will be opened as a URL.\nOptions: \n      -a                    Opens with the specified application.\n      --arch ARCH           Open with the given cpu architecture type and subtype.\n      -b                    Opens with the specified application bundle identifier.\n      -e                    Opens with TextEdit.\n      -t                    Opens with default text editor.\n      -f                    Reads input from standard input and opens with TextEdit.\n      -F  --fresh           Launches the app fresh, that is, without restoring windows. Saved persistent state is lost, excluding Untitled documents.\n      -R, --reveal          Selects in the Finder instead of opening.\n      -W, --wait-apps       Blocks until the used applications are closed (even if they were already running).\n          --args            All remaining arguments are passed in argv to the application's main() function instead of opened.\n      -n, --new             Open a new instance of the application even if one is already running.\n      -j, --hide            Launches the app hidden.\n      -g, --background      Does not bring the application to the foreground.\n      -h, --header          Searches header file locations for headers matching the given filenames, and opens them.\n      -s                    For -h, the SDK to use; if supplied, only SDKs whose names contain the argument value are searched.\n                            Otherwise the highest versioned SDK in each platform is used.\n      -u, --url URL         Open this URL, even if it matches exactly a filepath\n      -i, --stdin  PATH     Launches the application with stdin connected to PATH; defaults to /dev/null\n      -o, --stdout PATH     Launches the application with /dev/stdout connected to PATH; \n          --stderr PATH     Launches the application with /dev/stderr connected to PATH to\n          --env    VAR      Add an enviroment variable to the launched process, where VAR is formatted AAA=foo or just AAA for a null string value.\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "open -a",
+  "out": "open: option requires an argument -- a\nUsage: open [-e] [-t] [-f] [-W] [-R] [-n] [-g] [-h] [-s <partial SDK name>][-b <bundle identifier>] [-a <application>] [-u URL] [filenames] [--args arguments]\nHelp: Open opens files from a shell.\n      By default, opens each file using the default application for that file.  \n      If the file is in the form of a URL, the file will be opened as a URL.\nOptions: \n      -a                    Opens with the specified application.\n      --arch ARCH           Open with the given cpu architecture type and subtype.\n      -b                    Opens with the specified application bundle identifier.\n      -e                    Opens with TextEdit.\n      -t                    Opens with default text editor.\n      -f                    Reads input from standard input and opens with TextEdit.\n      -F  --fresh           Launches the app fresh, that is, without restoring windows. Saved persistent state is lost, excluding Untitled documents.\n      -R, --reveal          Selects in the Finder instead of opening.\n      -W, --wait-apps       Blocks until the used applications are closed (even if they were already running).\n          --args            All remaining arguments are passed in argv to the application's main() function instead of opened.\n      -n, --new             Open a new instance of the application even if one is already running.\n      -j, --hide            Launches the app hidden.\n      -g, --background      Does not bring the application to the foreground.\n      -h, --header          Searches header file locations for headers matching the given filenames, and opens them.\n      -s                    For -h, the SDK to use; if supplied, only SDKs whose names contain the argument value are searched.\n                            Otherwise the highest versioned SDK in each platform is used.\n      -u, --url URL         Open this URL, even if it matches exactly a filepath\n      -i, --stdin  PATH     Launches the application with stdin connected to PATH; defaults to /dev/null\n      -o, --stdout PATH     Launches the application with /dev/stdout connected to PATH; \n          --stderr PATH     Launches the application with /dev/stderr connected to PATH to\n          --env    VAR      Add an enviroment variable to the launched process, where VAR is formatted AAA=foo or just AAA for a null string value.\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "open -a Safari gibtsnicht.txt",
+  "out": "The file /Users/alex/gibtsnicht.txt does not exist.\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "which -q ls",
+  "out": "which: bad option: -q\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "tty -q",
+  "out": "tty: illegal option -- q\nusage: tty [-s]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "clear -q",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "date -q",
+  "out": "date: illegal option -- q\nusage: date [-jnRu] [-I[date|hours|minutes|seconds|ns]] [-f input_fmt]\n            [ -z output_zone ] [-r filename|seconds] [-v[+|-]val[y|m|w|d|H|M|S]]\n            [[[[mm]dd]HH]MM[[cc]yy][.SS] | new_date] [+output_fmt]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "sudo -q",
+  "out": "sudo: invalid option -- q\nusage: sudo -h | -K | -k | -V\nusage: sudo -v [-ABkNnS] [-g group] [-h host] [-p prompt] [-u user]\nusage: sudo -l [-ABkNnS] [-g group] [-h host] [-p prompt] [-U user]\n            [-u user] [command [arg ...]]\nusage: sudo [-ABbEHkNnPS] [-C num] [-D directory]\n            [-g group] [-h host] [-p prompt] [-R directory] [-T timeout]\n            [-u user] [VAR=value] [-i | -s] [command [arg ...]]\nusage: sudo -e [-ABkNnS] [-C num] [-D directory]\n            [-g group] [-h host] [-p prompt] [-R directory] [-T timeout]\n            [-u user] file ...\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man -q",
+  "out": "/usr/bin/man: illegal option -- q\nUsage:\n man [-adho] [-t | -w] [-M manpath] [-P pager] [-S mansect]\n     [-m arch[:machine]] [-p [eprtv]] [mansect] page [...]\n man -f page [...] -- Emulates whatis(1)\n man -k page [...] -- Emulates apropos(1)\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat -q x",
+  "out": "cat: illegal option -- q\nusage: cat [-belnstuv] [file ...]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo -q",
+  "out": "-q\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "pwd -L",
+  "out": "/Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cd Documents/Einkaufsliste.txt",
+  "out": "cd: not a directory: Documents/Einkaufsliste.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat Documents/",
+  "out": "cat: Documents/: Is a directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cat Documents/Einkaufsliste.txt/",
+  "out": "cat: Documents/Einkaufsliste.txt/: Not a directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Documents/Einkaufsliste.txt/",
+  "out": "ls: Documents/Einkaufsliste.txt/: Not a directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Documents/Einkaufsliste.txt",
+  "out": "Documents/Einkaufsliste.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l Documents/Einkaufsliste.txt",
+  "out": "-rw-r--r--  1 alex  staff  25 26 Dez. 15:33 Documents/Einkaufsliste.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mkdir Documents",
+  "out": "mkdir: Documents: File exists\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mkdir Test1 Documents Test2",
+  "out": "mkdir: Documents: File exists\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -d Test1 Test2",
+  "out": "Test1\tTest2\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rmdir Test1 Test2",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mkdir -p Documents/Briefe",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mkdir ~/Desktop/Neu",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rmdir ~/Desktop/Neu/",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "touch Documents",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cp Documents/Einkaufsliste.txt Documents/Briefe",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Documents/Briefe",
+  "out": "Bewerbung.txt\t\tBrief an Oma.txt\tEinkaufsliste.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cp Documents/Einkaufsliste.txt Documents/Briefe/",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm Documents/Briefe/Einkaufsliste.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mv Documents Documents",
+  "out": "mv: rename Documents to Documents/Documents: Invalid argument\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mv Documents Documents/Briefe",
+  "out": "mv: rename Documents to Documents/Briefe/Documents: Invalid argument\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mv Desktop/Notiz.txt Desktop/Notiz.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mv Documents/Rezepte Desktop",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Desktop",
+  "out": "Notiz.txt\tRezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mv Desktop/Rezepte Documents",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mv Documents/Einkaufsliste.txt Documents/einkaufsliste.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Documents",
+  "out": "Briefe\t\t\teinkaufsliste.txt\tRezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "mv Documents/einkaufsliste.txt Documents/Einkaufsliste.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cp gibtsnicht auchnicht Documents",
+  "out": "cp: gibtsnicht: No such file or directory\ncp: auchnicht: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "cp Documents/Einkaufsliste.txt gibtsnicht Desktop",
+  "out": "cp: gibtsnicht: No such file or directory\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "rm Desktop/Einkaufsliste.txt",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls *",
+  "out": "Desktop:\nNotiz.txt\n\nDocuments:\nBriefe\t\t\tEinkaufsliste.txt\tRezepte\n\nDownloads:\nRechnung.pdf\tUrlaubsplan.txt\n\nLibrary:\nApplication Scripts\tContainerManager\tInput Methods\nAudio\t\t\tContainers\t\tKeychains\nCaches\t\t\tFavorites\t\tMail\nCompositions\t\tFontCollections\t\tPreferences\n\nMovies:\n\nMusic:\n\nPictures:\nUrlaub 2026\n\nPublic:\nDrop Box\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls D*",
+  "out": "Desktop:\nNotiz.txt\n\nDocuments:\nBriefe\t\t\tEinkaufsliste.txt\tRezepte\n\nDownloads:\nRechnung.pdf\tUrlaubsplan.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Documents/*.txt",
+  "out": "Documents/Einkaufsliste.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls ?ocuments",
+  "out": "Briefe\t\t\tEinkaufsliste.txt\tRezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo *",
+  "out": "Desktop Documents Downloads Library Movies Music Pictures Public\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo D*",
+  "out": "Desktop Documents Downloads\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo!",
+  "out": "Hallo!\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Mama's Kuchen'",
+  "out": "Mamas Kuchen\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Wie geht es?",
+  "out": "zsh: no matches found: es?\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo Hallo?",
+  "out": "zsh: no matches found: Hallo?\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo (Hallo)",
+  "out": "zsh: unknown file attribute: H\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo \"Er sagte \\\"Hallo\\\"\"",
+  "out": "Er sagte \"Hallo\"\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo a\\ b",
+  "out": "a b\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo a\\\\b",
+  "out": "a\b\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo 'a\\b'",
+  "out": "a\b\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo \"a\\nb\"",
+  "out": "a\nb\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo -e \"a\\nb\"",
+  "out": "a\nb\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo -- a",
+  "out": "-- a\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo # Kommentar",
+  "out": "# Kommentar\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo $GIBTSNICHT",
+  "out": "\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo \"$HOME\"",
+  "out": "/Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo ~alex",
+  "out": "/Users/alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo ~/",
+  "out": "/Users/alex/\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo \"~\"",
+  "out": "~\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "echo =ls",
+  "out": "/bin/ls\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Pictures/Urlaub*",
+  "out": "Berge.jpg\tHund.jpg\tStrand.jpg\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -y",
+  "out": "Desktop\t\tDownloads\tMovies\t\tPictures\nDocuments\tLibrary\t\tMusic\t\tPublic\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -ö",
+  "out": "ls: invalid option -- �\nusage: ls [-@ABCFGHILOPRSTUWXabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l -a -h Desktop",
+  "out": "total 8\ndrwx------+  4 alex  staff   128B 26 Dez. 15:36 .\ndrwxr-x---+ 11 alex  staff   352B 26 Dez. 15:35 ..\n-rw-r--r--   1 alex  staff     0B 26 Dez. 15:33 .localized\n-rw-r--r--   1 alex  staff    49B 26 Dez. 15:33 Notiz.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls Desktop -l",
+  "out": "ls: -l: No such file or directory\nDesktop:\nNotiz.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -- Desktop",
+  "out": "Notiz.txt\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "which ls cd gibtsnicht",
+  "out": "/bin/ls\ncd: shell built-in command\ngibtsnicht not found\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "which -s ls",
+  "out": "/bin/ls -> /bin/ls\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man",
+  "out": "",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man gibtsnicht",
+  "out": "No manual entry for gibtsnicht\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "man clear | head -5",
+  "out": "clear(1)                    General Commands Manual                   clear(1)\n\nN\bNA\bAM\bME\bE\n     c\bcl\ble\bea\bar\br - clear the terminal screen\n\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "whoami | cat",
+  "out": "alex\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "date -u",
+  "out": "Sa. 26 Dez. 2026 15:36:13 UTC\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -l@ Documents",
+  "out": "total 8\ndrwxr-xr-x  4 alex  staff  128 26 Dez. 15:36 Briefe\n-rw-r--r--  1 alex  staff   25 26 Dez. 15:33 Einkaufsliste.txt\ndrwxr-xr-x  4 alex  staff  128 26 Dez. 15:33 Rezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ },
+ {
+  "cmd": "ls -le Documents",
+  "out": "total 8\ndrwxr-xr-x  4 alex  staff  128 26 Dez. 15:36 Briefe\n-rw-r--r--  1 alex  staff   25 26 Dez. 15:33 Einkaufsliste.txt\ndrwxr-xr-x  4 alex  staff  128 26 Dez. 15:33 Rezepte\n",
+  "prompt": "alex@MacBook-Pro ~ % "
+ }
+]

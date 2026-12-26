@@ -110,9 +110,12 @@
     // Programme
     for (const n of K.INHALT_BIN || []) sys('/bin/' + n, '-', { groesse: 252512 });
     for (const [n, p] of Object.entries({ ...K.PROGRAMME, ...K.DOPPELT })) if (n !== 'claude' && !fs.suche(p, fs.wurzel).k) sys(p, '-', { groesse: 135000 });
-    for (const n of ['bin', 'lib', 'libexec', 'local', 'sbin', 'share', 'standalone']) sys('/usr/' + n, 'd');
+    const gross = (p, o) => Object.entries(o).forEach(([n, l]) => sys(p + n, 'd', { festLinks: l, fest: l * 32, at: n === 'Developer' })); // Größen vom echten Mac
+    gross('/usr/', { bin: 934, lib: 36, libexec: 437, local: 7, sbin: 229, share: 44, standalone: 5 });
+    Object.assign(fs.suche('/usr/bin', fs.wurzel).k, { festLinks: 934, fest: 29888 });
+    for (const n of ['X11', 'X11R6']) sys('/usr/' + n, 'l', { ziel: '../private/var/select/X11' });
     dat('/usr/local/bin', 'd');
-    for (const n of ['Applications', 'Cryptexes', 'Developer', 'DriverKit', 'iOSSupport', 'KernelKit', 'Library', 'Volumes', 'x86Support']) sys('/System/' + n, 'd');
+    gross('/System/', { Applications: 51, Cryptexes: 6, Developer: 2, DriverKit: 5, iOSSupport: 5, KernelKit: 3, Library: 166, Volumes: 14, x86Support: 3 });
     for (const n of K.INHALT_PROGRAMME) sys(`/System/Applications/${n}.app/Contents`, 'd', {});
     for (const n of K.INHALT_DIENST) sys(`/System/Applications/Utilities/${n}.app/Contents`, 'd', {});
     const term = '/System/Applications/Utilities/Terminal.app/Contents';
@@ -123,10 +126,13 @@
     sys(term + '/Resources', 'd', { fest: 2944, festLinks: 92 });
     sys(term + '/version.plist', '-', { groesse: 458, rechte: '644' });
     dat('/Applications/Google Chrome.app/Contents', 'd', { gruppe: 'admin' });
-    dat('/Applications/Safari.app/Contents', 'd'); dat('/Applications/Utilities', 'd');
+    sys('/System/Cryptexes/App/System/Applications/Safari.app/Contents', 'd');
+    dat('/Applications/Safari.app', 'l', { at: true, ziel: '../System/Cryptexes/App/System/Applications/Safari.app' });
+    dat('/Applications/Utilities', 'd'); dat('/Applications/Utilities/.localized', '-', { rechte: '644' });
 
     // Verwaltung
-    for (const n of ['etc', 'tmp', 'var']) dat('/private/' + n, 'd', n === 'tmp' ? { rechte: '1777', zeit: jetzt } : {});
+    for (const n of ['etc', 'tmp', 'var']) dat('/private/' + n, 'd', n === 'tmp' ? { rechte: '1777', zeit: jetzt, fest: 128, festLinks: 4 } : n === 'etc' ? { fest: 2496, festLinks: 78 } : { fest: 1056, festLinks: 33 });
+    dat('/private/tftpboot', 'd');
     dat('/private/etc/hosts', '-', { rechte: '644', text: '##\n# Host Database\n#\n# localhost is used to configure the loopback interface\n# when the system is booting.  Do not change this entry.\n##\n127.0.0.1\tlocalhost\n255.255.255.255\tbroadcasthost\n::1             localhost\n' });
     dat('/private/etc/sudoers', '-', { rechte: '440', groesse: 1719, text: '#\n# Sample /etc/sudoers file.\n#\n# This file MUST be edited with the \'visudo\' command as root.\n#\n' });
     dat('/private/etc/shells', '-', { rechte: '644', text: '/bin/bash\n/bin/csh\n/bin/dash\n/bin/ksh\n/bin/sh\n/bin/tcsh\n/bin/zsh\n' });
@@ -143,17 +149,18 @@
 
     // Laufwerke
     dat('/Volumes/Macintosh HD', 'l', { ziel: '/', zeit: jetzt - tag });
-    const stick = { besitzer: K.USER, gruppe: 'staff', rechte: '777', zeit: jetzt - 3600000 };
-    dat('/Volumes/USB-Stick', 'd', stick);
+    const stick = { besitzer: K.USER, gruppe: 'staff', rechte: '700', zeit: jetzt - 3600000 };
+    dat('/Volumes/USB-Stick', 'd', Object.assign({ fest: 4096, festLinks: 1 }, stick));
     dat('/Volumes/USB-Stick/Info.txt', '-', Object.assign({}, stick, { text: 'Hallo vom Stick\n' }));
 
     // Benutzer
     const h = { besitzer: K.USER, gruppe: 'staff', zeit: jetzt - 60 * tag, nurLesen: false };
     dat('/Users/Shared', 'd', { rechte: '1777', fest: 128, festLinks: 4, zeit: jetzt - 90 * tag });
+    dat('/Users/.localized', '-', { rechte: '644' });
     const heim = dat(K.HOME, 'd', Object.assign({}, h, { rechte: '750', plus: true }));
     const std = (n, o) => fs.lege(`${K.HOME}/${n}`, 'd', Object.assign({}, h, { rechte: '700', plus: true }, o));
     for (const n of ['Desktop', 'Documents', 'Downloads', 'Library', 'Movies', 'Music', 'Pictures']) std(n, n === 'Library' ? { fest: 480, festLinks: 15 } : n === 'Movies' ? { plus: false } : {});
-    std('Public', { rechte: '755' }); std('Public/Drop Box', { rechte: '733' });
+    std('Public', { rechte: '755' }); std('Public/Drop Box', { rechte: '733' }); fs.lege(`${K.HOME}/Public/Drop Box/.localized`, '-', Object.assign({}, h, { rechte: '644' }));
     for (const n of ['Desktop', 'Documents', 'Downloads', 'Movies', 'Music', 'Pictures', 'Public']) fs.lege(`${K.HOME}/${n}/.localized`, '-', Object.assign({}, h, { rechte: '644' }));
     std('.local', { rechte: '755', plus: false }); std('.local/bin', { rechte: '755', plus: false });
     fs.lege(`${K.HOME}/.local/bin/claude`, '-', Object.assign({}, h, { rechte: '755', groesse: 221000000 }));
