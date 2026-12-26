@@ -2,7 +2,7 @@ name: iPhone-Probe
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/iphone-probe.yml', 'test/browser/webdriver.mjs', 'test/mac/iphone-probe.mjs']
+    paths: ['.github/workflows/iphone-probe.yml', 'docs/index.html', 'test/browser/webdriver.mjs', 'test/mac/iphone-probe.mjs']
 permissions:
   contents: read
 jobs:
