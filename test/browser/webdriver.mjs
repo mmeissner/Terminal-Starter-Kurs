@@ -25,29 +25,35 @@ const LEISTE = { 'ctrl+c': 'Control C', 'shift+tab': 'Umschalttaste und Tab', es
 const elem = async (css) => (await ruf('POST', S + '/element', { using: 'css selector', value: css }))[ID];
 const tasten = (folge) => ruf('POST', S + '/actions', { actions: [{ type: 'key', id: 'k', actions: folge }] });
 // Im Simulator hebt der Treiber den Finger erst bei der nächsten Berührung ab, sonst wird aus jedem Tippen ein langer Druck. Darum folgt sofort eine zweite am Rand.
-const finger = (x, y, origin = 'viewport') => ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions: [{ type: 'pointerMove', duration: 0, x, y, origin }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 50 }, { type: 'pointerUp', button: 0 }] }] });
+const finger = (x, y) => ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions: [{ type: 'pointerMove', duration: 0, x, y }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 50 }, { type: 'pointerUp', button: 0 }] }] });
 const js = (f, ...w) => ruf('POST', S + '/execute/sync', { script: `return (${f}).apply(null, arguments)`, args: w });
-let nochmal = 0, weg = 0; const WEGE = ['fenster', 'element', 'seite']; // Ziel im Fenster, am Element oder auf der ganzen Seite angeben
+// Auf einer gerollten Seite zieht er außerdem die Rollstrecke von der Höhe ab und trifft daneben. Darum verschiebt der Test den Inhalt für die Dauer des Tippens, statt zu rollen.
+// Beides ist an einer Seite mit nur einem Knopf nachgeprüft (iOS 26.2 und 26.5).
+let nochmal = 0;
 const tipp = async (css) => {
   // Der wartende zweite Finger darf keinen Text markieren, sonst hebt das nächste Tippen nur die Markierung auf
-  await js(() => { if (!document.getElementById('test-stil')) { const s = document.createElement('style'); s.id = 'test-stil'; window.__treffer = []; for (const a of ['touchstart', 'click']) document.addEventListener(a, (e) => { const q = e.touches ? e.touches[0] : e; window.__treffer.push(`${a}:${e.target.className || e.target.nodeName}@${Math.round(q.clientX)},${Math.round(q.clientY)}`); }, { capture: true, passive: true }); s.textContent = '*:not(textarea):not(input) { -webkit-user-select: none !important; }'; document.head.append(s); } });
-  for (let i = 0; i < 6; i++) { if (await einmal(css, WEGE[(weg + i) % 3])) { weg = (weg + i) % 3; return; } nochmal++; console.log(`   Tippen ging daneben: ${css}, ${WEGE[(weg + i) % 3]}, gerollt ${await js(() => Math.round(scrollY))}, getroffen: ${await js(() => (window.__treffer || []).splice(0).join(' ') || 'nichts')}`); }
-  throw new Error(`${css}: sechs Mal getippt, kein Klick`);
+  await js(() => { if (!document.getElementById('test-stil')) { const s = document.createElement('style'); s.id = 'test-stil'; s.textContent = '*:not(textarea):not(input) { -webkit-user-select: none !important; }'; document.head.append(s); } });
+  for (let i = 1; i <= 4; i++) { if (await einmal(css)) return; nochmal++; }
+  throw new Error(`${css}: vier Mal getippt, kein Klick`);
 };
-const einmal = async (css, wie) => {
+const einmal = async (css) => {
   const p = await js((c) => {
-    const e = document.querySelector(c); if (!e) return 'fehlt'; let r = e.getBoundingClientRect();
-    if (r.top < 60 || r.bottom > innerHeight - 60) { e.scrollIntoView({ block: 'center', behavior: 'instant' }); r = e.getBoundingClientRect(); }
+    const e = document.querySelector(c); if (!e) return 'fehlt';
+    const y0 = scrollY, stil = document.body.style; stil.marginTop = -y0 + 'px'; scrollTo({ top: 0, behavior: 'instant' });
+    const dialog = e.closest('dialog'); if (dialog) { const q = e.getBoundingClientRect(), d = dialog.getBoundingClientRect(); if (q.top < d.top || q.bottom > d.bottom) dialog.scrollTop += q.top + q.height / 2 - d.top - d.height / 2; }
+    let r = e.getBoundingClientRect(), weg = 0;
+    if (!dialog && (r.top < 60 || r.bottom > innerHeight - 60)) { weg = Math.round(r.top + r.height / 2 - innerHeight / 2); stil.marginTop = -y0 - weg + 'px'; const n = e.getBoundingClientRect(); if (Math.abs(n.top - r.top) < 1) { stil.marginTop = -y0 + 'px'; weg = 0; } r = e.getBoundingClientRect(); }
+    window.__zurueck = () => { stil.marginTop = ''; scrollTo({ top: y0 + weg, behavior: 'instant' }); };
     const x = Math.round(r.left + r.width / 2), y = Math.round(r.top + r.height / 2), da = document.elementFromPoint(x, y);
     window.__geklickt = false; e.addEventListener('click', () => { window.__geklickt = true; }, { once: true, capture: true });
-    return da && (e === da || e.contains(da)) ? [x, y] : 'verdeckt von ' + (da ? da.className || da.nodeName : 'nichts');
+    if (scrollY) return 'Seite bleibt gerollt'; return da && (e === da || e.contains(da)) ? [x, y] : 'verdeckt von ' + (da ? da.className || da.nodeName : 'nichts');
   }, css);
-  if (typeof p === 'string') throw new Error(`${css}: ${p}`);
-  const y0 = await js(() => Math.round(scrollY));
-  if (wie === 'element') await finger(0, 0, { [ID]: await elem(css) }); else await finger(p[0], p[1] + (wie === 'seite' ? y0 : 0));
-  await finger(2, 300 + (wie === 'seite' ? y0 : 0));
-  for (let i = 0; i < 8; i++) { await schlaf(120); if (await js(() => window.__geklickt)) { await schlaf(150); return true; } }
-  return false;
+  if (typeof p === 'string') { await js(() => window.__zurueck && window.__zurueck()); throw new Error(`${css}: ${p}`); }
+  await finger(...p); await finger(/^#b-|form/.test(css) ? 24 : 2, 300); // ein leerer Rand: neben einem Fenster würde der Finger es schließen
+  let gut = false;
+  for (let i = 0; i < 8 && !gut; i++) { await schlaf(120); gut = await js(() => window.__geklickt); }
+  await schlaf(150); await js(() => window.__zurueck());
+  return gut;
 };
 // Die Tastendrücke des Treibers erzeugen im Simulator keinen Text (auch nicht in einem leeren Textfeld ohne Kurs). Darum kommt der Text wie von der Bildschirmtastatur ins aktive Feld.
 const schreibe = async (x) => { if (!(await js((v) => document.activeElement.className === 't-feld' && document.execCommand('insertText', false, v), x))) throw new Error('Das Eingabefeld ist nicht aktiv'); };

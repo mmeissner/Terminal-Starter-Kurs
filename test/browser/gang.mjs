@@ -6,6 +6,12 @@ export async function gang(t, url, nur) {
   const probleme = []; const pruefe = (ok, was) => { if (!ok) probleme.push(was); return ok; };
   const bis = async (fn, was, ...w) => { for (let i = 0; i < 40; i++) { if (await t.js(fn, ...w)) return true; await t.warte(100); } probleme.push(was); return false; };
   const ruhig = async () => { await t.warte(400); for (let y = null, i = 0; i < 40; i++) { const n = await t.js(() => scrollY); if (n === y) return; y = n; await t.warte(120); } };
+  // Tasten, die ein Kursschritt braucht, müssen am Handy ohne Wischen zu sehen sein
+  const NAME = { 'ctrl+c': 'Control C', 'shift+tab': 'Umschalttaste und Tab', esc: 'Escape', down: 'Pfeil nach unten', up: 'Pfeil nach oben', tab: 'Tab' }, drueck = t.taste;
+  if (t.handy) t = { ...t, taste: async (k) => {
+    if (NAME[k]) { const r = await t.js((n) => { const b = document.querySelector(`.t-tasten button[aria-label^="${n}"]`), l = b && b.parentElement; if (!b) return 'fehlt'; l.scrollLeft = 0; return Math.round(b.getBoundingClientRect().right - l.getBoundingClientRect().right); }, NAME[k]); pruefe(r <= 0, `Taste ${NAME[k]} ist ohne Wischen nicht ganz zu sehen: ${r}`); }
+    return drueck(k);
+  } };
   await t.oeffne(url);
   await t.js(() => { try { localStorage.clear(); } catch (e) { /* egal */ } });
   await t.oeffne(url);

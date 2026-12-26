@@ -2619,9 +2619,9 @@ Options:
 
   /* ---------- Terminal ---------- */
   const TASTEN = {
-    shell: [['⇥', 'tab', 'Tab'], ['↑', 'up', 'Pfeil nach oben'], ['↓', 'down', 'Pfeil nach unten'], ['~', '+~', 'Tilde'], ['/', '+/', 'Schrägstrich'], ['-', '+-', 'Minus'], ['.', '+.', 'Punkt'], ['"', '+"', 'Anführungszeichen'], ['>', '+>', 'Größer-als-Zeichen'], ['Ctrl C', 'ctrl+c', 'Control C, abbrechen']],
+    shell: [['⇥', 'tab', 'Tab'], ['↑', 'up', 'Pfeil nach oben'], ['↓', 'down', 'Pfeil nach unten'], ['Ctrl C', 'ctrl+c', 'Control C, abbrechen'], ['~', '+~', 'Tilde'], ['/', '+/', 'Schrägstrich'], ['-', '+-', 'Minus'], ['.', '+.', 'Punkt'], ['"', '+"', 'Anführungszeichen'], ['>', '+>', 'Größer-als-Zeichen']],
     man: [['Leertaste', 'leer', 'Leertaste, weiterblättern'], ['↑', 'up', 'Zeile nach oben'], ['↓', 'down', 'Zeile nach unten'], ['Q', 'q', 'Q, Handbuch schließen']],
-    claude: [['↑', 'up', 'Pfeil nach oben'], ['↓', 'down', 'Pfeil nach unten'], ['Return', 'enter', 'Return'], ['esc', 'esc', 'Escape'], ['⇧ ⇥', 'shift+tab', 'Umschalttaste und Tab, Modus wechseln'], ['/', '+/', 'Schrägstrich'], ['Ctrl C', 'ctrl+c', 'Control C']],
+    claude: [['↑', 'up', 'Pfeil nach oben'], ['↓', 'down', 'Pfeil nach unten'], ['Return', 'enter', 'Return'], ['esc', 'esc', 'Escape'], ['⇧ ⇥', 'shift+tab', 'Umschalttaste und Tab, Modus wechseln'], ['Ctrl C', 'ctrl+c', 'Control C'], ['/', '+/', 'Schrägstrich']],
   };
 
   class Terminal {
@@ -2971,7 +2971,9 @@ Options:
   window.addEventListener('hashchange', () => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); wechsle(); window.scrollTo(0, 0); $('inhalt').focus({ preventScroll: true }); });
   document.querySelector('[data-sprung]').addEventListener('click', (e) => { e.preventDefault(); $('inhalt').focus(); });
   $('b-spick').addEventListener('click', spickzettel); $('b-uebertragen').addEventListener('click', () => uebertragen());
-  for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { // nur neben dem Fenster schließen, nicht auf seinem leeren Rand
+    const r = d.getBoundingClientRect(); if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+  });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   K.P = P; wechsle();
 })(globalThis.Kurs = globalThis.Kurs || {});

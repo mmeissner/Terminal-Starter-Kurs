@@ -34,6 +34,10 @@ async function eingaben() {
   await p.locator('.t-tasten button[aria-label^="Control C"]').click(); await ein('insertText', 'exit'); await p.keyboard.press('Enter'); await p.getByText('Neues Terminal öffnen').click();
   await ein('insertText', 'pwd'); await p.keyboard.press('Enter'); gleich(await p.evaluate(() => Kurs.jetzt.term.k.ausgabe.at(-1).text), '/Users/alex\n', 'nach exit neu gestartet');
   await p.goto('about:blank'); await p.goto(url + '#fortschritt=ABC%'); gleich(await p.locator('#d-uebertragen .antwort').textContent(), 'Der Link ist unvollständig. Kopiere ihn bitte noch einmal ganz.', 'beschädigter Link');
+  await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); location.hash = ''; }); await p.waitForTimeout(300); await p.click('#b-uebertragen'); await p.waitForTimeout(150);
+  const auf = () => p.evaluate(() => document.getElementById('d-uebertragen').open), rand = await p.evaluate(() => { const r = document.getElementById('d-uebertragen').getBoundingClientRect(); return [r.left, r.top + r.height * 0.2]; });
+  await p.touchscreen.tap(rand[0] + 8, rand[1]); await p.waitForTimeout(100); gleich(await auf(), true, 'Tippen auf den Rand im Fenster schließt es');
+  await p.touchscreen.tap(rand[0] / 2, rand[1]); await p.waitForTimeout(100); gleich(await auf(), false, 'Tippen neben das Fenster schließt es nicht');
   gleich(await p.evaluate(() => [...document.querySelectorAll('button, .knopf')].filter((x) => getComputedStyle(x).userSelect !== 'none').length), 0, 'Knöpfe mit markierbarer Beschriftung (langer Druck am Handy)');
   console.log(`${r.length ? 'FEHLER' : 'ok'}  eingaben`); r.forEach((x) => console.log('   ' + x)); schlecht += r.length; await c.close();
 }
