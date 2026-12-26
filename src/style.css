@@ -25,7 +25,7 @@ h1, h2, h3 { font-family: var(--rund); line-height: 1.2; text-wrap: balance; mar
 p { margin: 0; }
 a { color: var(--bondi); text-underline-offset: .18em; }
 button, input { font: inherit; color: inherit; }
-button { cursor: pointer; touch-action: manipulation; }
+button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--mandarine); outline-offset: 2px; border-radius: 4px; }
 main:focus { outline: none; }
 .nur-schmal { display: none !important; }
@@ -42,6 +42,8 @@ main:focus { outline: none; }
 .warnung { background: #ffe9d2; color: #4a2500; padding: .7rem 1rem; text-align: center; }
 
 /* Knöpfe */
+/* Wer am Handy etwas länger drückt, soll den Knopf auslösen und nicht seine Beschriftung markieren */
+button, .knopf, .leiste a, .liste a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 .knopf { display: inline-block; border: 0; border-radius: .6rem; padding: .7rem 1.25rem; background: var(--bondi); color: #fff; font-weight: 600; text-decoration: none; line-height: 1.35; }
 .knopf:hover { background: var(--bondi-tief); }
 .knopf.klein { padding: .5rem .9rem; }

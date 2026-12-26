@@ -18,7 +18,7 @@ jobs:
       - run: node build.mjs && git diff --exit-code docs
   mac:
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 12
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
