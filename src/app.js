@@ -4,11 +4,13 @@
   if (typeof document === 'undefined') return;
   K.ADRESSE = 'https://mmeissner.github.io/Terminal-Starter-Kurs/';
   const $ = (id) => document.getElementById(id);
+  /* Tasten, kurze Befehle und das Satzzeichen dahinter nicht über zwei Zeilen verteilen */
+  const zusammen = (h) => h.replace(/((?:<kbd>[^<]*<\/kbd>\s?)*<kbd>[^<]*<\/kbd>|<code>[^<]{1,24}<\/code>)([.,:;)]*)/g, '<span class="ganz">$1$2</span>');
   const el = (tag, attr, ...kinder) => {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attr || {})) {
       if (v === null || v === undefined || v === false) continue;
-      if (k === 'html') { e.innerHTML = v; for (const c of e.querySelectorAll('code')) if (c.textContent.length <= 24) c.className = 'ganz'; } else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v);
+      if (k === 'html') e.innerHTML = zusammen(v); else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v);
     }
     for (const c of kinder.flat()) if (c !== null && c !== undefined && c !== false) e.append(c);
     return e;

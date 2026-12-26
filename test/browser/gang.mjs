@@ -5,6 +5,7 @@ const PFEIL = { '\x03': 'ctrl+c', '\x1b[Z': 'shift+tab', '\x1b': 'esc', '\u2193'
 export async function gang(t, url, nur) {
   const probleme = []; const pruefe = (ok, was) => { if (!ok) probleme.push(was); return ok; };
   const bis = async (fn, was, ...w) => { for (let i = 0; i < 40; i++) { if (await t.js(fn, ...w)) return true; await t.warte(100); } probleme.push(was); return false; };
+  const ruhig = async () => { await t.warte(400); for (let y = null, i = 0; i < 40; i++) { const n = await t.js(() => scrollY); if (n === y) return; y = n; await t.warte(120); } };
   await t.oeffne(url);
   await t.js(() => { try { localStorage.clear(); } catch (e) { /* egal */ } });
   await t.oeffne(url);
@@ -23,6 +24,7 @@ export async function gang(t, url, nur) {
     for (const a of l.aufgaben) {
       if (a.art === 'wahl') {
         if (t.handy && offen) { await t.klick('.pult-zu'); offen = false; }
+        await ruhig(); // erst klicken, wenn die Seite nicht mehr zur erledigten Aufgabe rollt
         await t.klick(`#a-${a.id} .wahl button:nth-child(${a.richtig + 1})`);
         if (!t.handy && l.id === 'programme') { // nach einem Klick im Text einfach lostippen
           await t.tippe('x'); pruefe(await t.js(() => document.activeElement.className === 't-feld' && Kurs.jetzt.term.feld.value === 'x'), 'Lostippen landet nicht im Terminal');
