@@ -23,3 +23,19 @@ jobs:
         with:
           name: referenz-${{ matrix.mac }}
           path: ausgabe
+  datum:
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15-intel, macos-26, xcode-27]
+    steps:
+      - shell: bash {0}
+        run: |
+          unset LC_ALL LC_CTYPE; export LANG=de_DE.UTF-8; sw_vers; locale
+          date
+          mkdir t; cd t; for m in 01 02 03 04 05 06 07 08 09 10 11 12; do touch -t 2024${m}070907.00 "alt$m"; done
+          touch neu; head -c 1234567 /dev/zero > gross; mkdir ordner; touch Äpfel apfel Zebra b B _x .p
+          for t in 01 02 03 04 05 06 07; do date -j -f %Y%m%d%H%M 202403${t}0907; done
+          ls -l; ls -lh gross; ls -la | head -4; ls; ls nix; cat nix; rm nix; mkdir ordner; man </dev/null; echo "man: $?"; true

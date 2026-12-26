@@ -38,7 +38,7 @@ class Sitzung:
     def __init__(self, zle):
         self.pid, self.fd = pty.fork()
         if self.pid == 0:
-            os.execvp("sudo", ["sudo", "-u", "alex", "-i", "env", "LANG=de_DE.UTF-8", "TERM=xterm-256color", "PATH=/usr/bin:/bin:/usr/sbin:/sbin", "/bin/zsh", "-l"])
+            os.execvp("sudo", ["sudo", "-u", "alex", "-i", "env", "-u", "LC_ALL", "-u", "LC_CTYPE", "LANG=de_DE.UTF-8", "TERM=xterm-256color", "PATH=/usr/bin:/bin:/usr/sbin:/sbin", "/bin/zsh", "-l"])
         fcntl.ioctl(self.fd, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
         self.start = self.lies()
         if not zle:
