@@ -19,6 +19,16 @@ def sh(cmd):
 print(sh(f"sudo sysadminctl -addUser alex -fullName Alex -password {PW} -admin"))
 print(sh("sudo createhomedir -c -u alex"))
 print(sh("sudo scutil --set HostName MacBook-Pro; hostname"))
+# Passwortabfrage bei sudo wie auf einem normalen Mac (nur fuer den Testbenutzer)
+print(sh("echo 'alex ALL=(ALL) PASSWD: ALL' | sudo tee /etc/sudoers.d/zz-kurs && sudo chmod 440 /etc/sudoers.d/zz-kurs"))
+# Uebungsdateien des Kurses anlegen
+hier = os.path.dirname(os.path.abspath(__file__))
+for e in json.load(open(f"{hier}/../../src/start.json", encoding="utf-8"))["home"]:
+    ziel = "/Users/alex/" + e["p"]
+    open("/tmp/kursdatei", "wb").write(e["t"].encode() if "t" in e else os.urandom(e["s"]))
+    print(sh(f"sudo mkdir -p '{os.path.dirname(ziel)}' && sudo cp /tmp/kursdatei '{ziel}' && sudo chmod {e.get('m', '644')} '{ziel}'"))
+print(sh("sudo chown -R alex:staff /Users/alex/Desktop /Users/alex/Documents /Users/alex/Downloads /Users/alex/Pictures"))
+print(sh("hdiutil create -size 20m -fs ExFAT -volname USB-Stick /tmp/usb.dmg && hdiutil attach /tmp/usb.dmg && echo 'Hallo vom Stick' > /Volumes/USB-Stick/Info.txt"))
 
 PROMPT = re.compile(r"alex@MacBook-Pro [^\n%]* % $")
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b[=>]|\x1b\][^\x07]*\x07")
@@ -28,7 +38,7 @@ class Sitzung:
     def __init__(self, zle):
         self.pid, self.fd = pty.fork()
         if self.pid == 0:
-            os.execvp("sudo", ["sudo", "-u", "alex", "-i"])
+            os.execvp("sudo", ["sudo", "-u", "alex", "-i", "env", "LANG=de_DE.UTF-8", "TERM=xterm-256color", "PATH=/usr/bin:/bin:/usr/sbin:/sbin", "/bin/zsh", "-l"])
         fcntl.ioctl(self.fd, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
         self.start = self.lies()
         if not zle:
@@ -72,11 +82,13 @@ for z in faelle:
     if not z.strip() or z.startswith("##"):
         continue
     if z.startswith("PW "):  # Befehl mit Passwortabfrage
-        cmd = z[3:]
+        cmd = z[3:].replace("FALSCH ", "")
         a = s.tippe(cmd + "\n", timeout=8, ruhe=2)
         b = ""
         if "assword" in a:
-            b = s.tippe(PW + "\n")
+            if "FALSCH " in z:
+                b = s.tippe("falsch\n", timeout=8, ruhe=4)
+            b += s.tippe(PW + "\n")
         aus.append({"cmd": cmd, "vor_passwort": a, "nach_passwort": b})
     elif z.startswith("CTRLC "):
         cmd = z[6:]

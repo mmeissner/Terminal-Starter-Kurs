@@ -1,0 +1,17 @@
+{
+ "home": [
+  {"p": ".CFUserTextEncoding", "t": "0x0:0x3:0x3", "m": "600"},
+  {"p": "Desktop/Notiz.txt", "t": "Nicht vergessen:\nMama anrufen\nFahrrad reparieren\n"},
+  {"p": "Documents/.geheim.txt", "t": "Glückwunsch! Du hast eine versteckte Datei gefunden.\nDer Punkt am Anfang des Namens versteckt sie.\n"},
+  {"p": "Documents/Einkaufsliste.txt", "t": "Milch\nBrot\nÄpfel\nKaffee\n"},
+  {"p": "Documents/Briefe/Brief an Oma.txt", "t": "Liebe Oma,\n\nich lerne gerade, wie man das Terminal benutzt.\nEs ist gar nicht so schwer!\n\nDein Alex\n"},
+  {"p": "Documents/Briefe/Bewerbung.txt", "t": "Sehr geehrte Damen und Herren,\n\nhiermit bewerbe ich mich um die Stelle.\n"},
+  {"p": "Documents/Rezepte/Apfelkuchen.txt", "t": "4 Äpfel\n200 g Mehl\n100 g Butter\n100 g Zucker\n3 Eier\n"},
+  {"p": "Documents/Rezepte/Pfannkuchen.txt", "t": "250 g Mehl\n500 ml Milch\n3 Eier\n1 Prise Salz\n"},
+  {"p": "Downloads/Rechnung.pdf", "s": 48213},
+  {"p": "Downloads/Urlaubsplan.txt", "t": "Montag: Anreise\nDienstag: Strand\nMittwoch: Wandern\n"},
+  {"p": "Pictures/Urlaub 2026/Berge.jpg", "s": 2483110},
+  {"p": "Pictures/Urlaub 2026/Hund.jpg", "s": 1920844},
+  {"p": "Pictures/Urlaub 2026/Strand.jpg", "s": 3105772}
+ ]
+}

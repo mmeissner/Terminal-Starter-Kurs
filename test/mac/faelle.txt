@@ -1,258 +1,239 @@
 ## Orientierung
+locale
 whoami
 date
 pwd
-echo Hallo
 hallo
-Pwd
-WHOAMI
-sw_vers
-echo $SHELL
+sw_vers -productVersion
 echo $PATH
-cat /etc/zshrc
 ls
 ls -a
+ls -A
 ls -l
 ls -la
-ls -al
 ls -lh
-ls -A
-ls -1
-ls gibtsnicht
-ls -y
-ls --help
+ls -lah
+ls -ld Documents
 ls Documents
+ls -a Documents
 ls -l Documents
+ls -la Documents
+ls Documents/Briefe
+ls -l Documents/Briefe
+ls "Pictures/Urlaub 2026"
+ls -l "Pictures/Urlaub 2026"
+ls -lh "Pictures/Urlaub 2026"
+ls -l Pictures
+ls -l Downloads
+ls Desktop Downloads
+ls -l Desktop Downloads
+ls Desktop gibtsnicht Desktop/Notiz.txt
+ls -a Desktop
+ls -a Music
 ls /
-ls -l /
-ls -a /
-ls /Users
-ls -l /Users
-ls /Applications
-ls /System
-ls /System/Applications
-ls /System/Applications/Utilities
-ls /Volumes
+ls /usr
+ls /usr/bin | wc -l
+ls /bin
 ls -l /Volumes
-ls ..
-ls .
-ls ~
-ls -d Documents
-ls Documents Downloads
-## cd
-cd Documents
-pwd
+ls /Volumes
+ls /Volumes/USB-Stick
+ls -l /Volumes/USB-Stick
+ls -ld /Volumes/USB-Stick
+ls -l /
+ls /System/Volumes
+ls -laR Library | head -40
+cat Documents/Einkaufsliste.txt
+cat "Documents/Briefe/Brief an Oma.txt"
+cat Documents/Briefe/Brief\ an\ Oma.txt
+cat Documents/Briefe/Brief an Oma.txt
+cat Documents/.geheim.txt
+cat Documents
+cat Desktop/Notiz.txt Documents/Einkaufsliste.txt
+## Kombinationen
+mkdir uebung
+cd uebung
+touch b.txt A.txt a1.txt Ärger.txt zebra.txt 10.txt 9.txt _x.txt -n
+touch -- -n
+ls
+ls -l
+touch b.txt A.txt a1.txt Ärger.txt zebra.txt 10.txt 9.txt _x.txt
+ls
+ls -1
+rm *.txt
+ls
+mkdir -p Ordner/Unter
+cp Ordner Kopie
+cp -R Ordner Kopie
+cp -R Ordner/ Kopie2
+ls -R
+mv Ordner Kopie
+ls -R
+mv Kopie Kopie2/neu
+ls -R
+cp ../Documents/Einkaufsliste.txt .
+cp ../Documents/Einkaufsliste.txt liste2.txt
+cat liste2.txt
+mv liste2.txt Einkaufsliste.txt
+ls
+cp ../Documents .
+cp -R ../Documents .
+ls
+ls Documents
+rm -r Documents
+mkdir Kopie2
+mkdir Einkaufsliste.txt
+mkdir x/y
+mkdir ""
+cat ""
+cd ""
+cd Einkaufsliste.txt
+touch gibtsnicht/x
+echo a > gibtsnicht/x
+echo a > Kopie2
+echo a >
+> leer.txt
+echo eins > zahl.txt
+echo zwei >> zahl.txt
+cat zahl.txt
+cat zahl.txt leer.txt
+rm -i zahl.txt < /dev/null
+rm Kopie2
+rm zahl.txt nichtda leer.txt
+rmdir nichtda
+rmdir Kopie2
+rm .
+rm -r ..
+rm -r .
 cd ..
-cd Gibtsnicht
-cd documents
+rm -r uebung
+rmdir Documents
+open Documents
+open .
+open -a TextEdit
+open Documents/Einkaufsliste.txt
+open -a Gibtsnicht
+cd Pictures/Urlaub\ 2026
+pwd
+cd -
+cd "Pictures/Urlaub 2026"
+cd ~/Documents/Briefe
+cd ../Rezepte
+pwd
+cd ./
+cd ../../Pictures
+cd
+cd ~/
+cd /usr/bin
+cd ../..
+cd
+ls ~/Documents
+ls ../
+ls ../..
+ls Documents/..
+ls /Users/alex/Documents
+ls users
+ls /users
+cd /users/alex/documents
 pwd
 cd
-cd -
-cd ~
-cd ~/Downloads
-cd -
-cd /
+cd DOCUMENTS
 pwd
-cd ..
-pwd
-cd Users
-cd /Users/alex/Documents
-cd ../Downloads
-pwd
-cd ../..
-pwd
-cd ~
-cd Documents Downloads
-cd a b c
-cd ~root
-cd ~gibtsnicht
-cd /Users/alex/Documents/..
-pwd
-cd .
-## Leerzeichen
-mkdir Meine Fotos
-ls -l
-rmdir Meine Fotos
-mkdir "Meine Fotos"
-ls
-ls -l
-cd Meine Fotos
-cd Meine\ Fotos
-cd ..
-cd 'Meine Fotos'
-cd "Meine Fotos"
-cd ~
-ls "Meine Fotos"
-## Dateien
-mkdir
-mkdir Projekt
-mkdir Projekt
-mkdir a/b/c
-mkdir -p a/b/c
-ls a
-mkdir Eins Zwei
-touch
-touch notiz.txt
-ls -l notiz.txt
-cat notiz.txt
-cat gibtsnicht
-cat Projekt
-echo Hallo Welt > notiz.txt
-cat notiz.txt
-echo "Zweite  Zeile" > notiz.txt
-cat notiz.txt
-echo Hallo   Welt
-echo 'Hallo   Welt'
-echo
-echo -n Hallo
-echo >> notiz.txt
-cat notiz.txt
-cp
-cp notiz.txt
-cp notiz.txt kopie.txt
-cp notiz.txt Projekt
-ls Projekt
-cp gibtsnicht.txt neu.txt
-cp Projekt Projekt2
-cp -r Projekt Projekt2
-cp -R Projekt Projekt3
-ls Projekt2 Projekt3
-cp notiz.txt gibtsnicht/x.txt
-cp notiz.txt notiz.txt
-cp a b c
-mv
-mv kopie.txt
-mv kopie.txt umbenannt.txt
-mv umbenannt.txt Projekt
-mv gibtsnicht neu
-mv Projekt/umbenannt.txt .
-mv umbenannt.txt gibtsnicht/x.txt
-mv umbenannt.txt Projekt/neu.txt
-ls -l Projekt
-rm
-rm Projekt/neu.txt
-rm gibtsnicht
-rm Projekt
-rmdir Projekt
-rm -r Projekt
-rm -d Eins
-rmdir Zwei
-rm -r Projekt2 Projekt3
-rm -r a
-ls
-ls -l
-ls *.txt
-ls *.xyz
-open gibtsnicht.txt
-open
-## Programme
-which ls
-which cd
-which pwd
-which echo
-which whoami
-which open
-which claude
-which gibtsnicht
-which man
-which which
-type cd
-type ls
-ls /bin
-ls -l /bin/ls
-file /bin/ls
-ls /usr/bin/whoami /usr/bin/which /usr/bin/open /usr/bin/man
-/bin/pwd
-/bin/ls
-man ls | col -b | head -60
-man gibtsnicht
-man
-man whoami | col -b
-man pwd | col -b
-man cd | col -b | head -20
-man mkdir | col -b
-mkdir --help
-whoami --help
-whoami -x
-pwd -x
-date -x
-cp --help
-rm --help
-open --help
-## Alles ist eine Datei
+cd
+echo Hallo; whoami
+echo Hallo && pwd
+echo $USER
+echo "Ich bin $USER"
+echo 'Ich bin $USER'
+LS
+Whoami
+CD Documents
+PWD
+Date
+ls -la | wc -l
+which -a pwd
+which date cat cp mv rm mkdir touch tty sudo clear man file
+which sudo claude
+which
+whoami extra
+pwd extra
+pwd -P
+date +%H
+clear --help
+tty extra
+tty -s
+man -k whoami | head -3
+man man | col -b | head -30
+man touch | col -b | head -30
+man cat | col -b | head -40
+man date | col -b | head -30
+man which | col -b | head -40
+man ls | col -b | tail -5
+ls --help
+ls -z
+ls -Z
+cat -z
+cat --help
+cd --help
+cd -x
+mv --help
+touch --help
+which --help
+echo --help
+sudo --help | head -5
+man --help | head -5
+date --help
+## Geraete
 tty
-ls -l /dev/null
+ls -l /dev/null /dev/disk0 /dev/tty
 ls -l /dev/disk0
-ls -l /dev/zero /dev/random
-ls -l /dev/tty
-ls /dev
-ls -l /dev/ttys000
-ls -l /dev/ttys001
+ls -l $(tty)
+echo Hallo > /dev/ttys001
+echo Hallo > /dev/ttys099
+echo Hallo > /dev/neu
 cat /dev/null
-echo Hallo > /dev/null
-echo Hallo > $(tty)
-echo Hallo > /dev/ttys000
-echo Hallo > /dev/disk0
-cat /dev/disk0
-ls -l /dev | head -30
-cd /dev
-cd /dev/null
-cd ~
-cd /System/Applications/Utilities/Terminal.app
-ls
-ls Contents
-ls -l Contents
-ls Contents/MacOS
-cd ~
-ls /System/Applications/Utilities/Terminal.app
-ls -ld /System/Applications/Utilities/Terminal.app
-ls -l /tmp
-ls -l /etc
-ls -ld /tmp /etc /var
-ls -l /Volumes
-file /dev/null
-file notiz.txt
-file Documents
+cat Documents/Einkaufsliste.txt > /dev/null
+rm /dev/null
+ls -l /bin/ls /etc /dev/null
+ls -l /etc/hosts
+ls -ld ~ / /Users /Applications /System /bin
 ## Rechte
-id
-groups
-ls -l notiz.txt
-ls -ld Documents
-ls -ld /etc/hosts
-cat /etc/sudoers
 ls -l /etc/sudoers
-ls /var/root
-cat /private/var/root/x
-touch /test.txt
-mkdir /Neu
-touch /etc/test.txt
-mkdir /System/Neu
-mkdir /Library/Kurs
-touch /Library/Kurs.txt
-ls -ld /Library /Applications /Users/Shared
-sudo
-PW sudo ls /var/root
-sudo whoami
-PW sudo whoami
-sudo mkdir /Neu
-sudo mkdir /System/Neu
-sudo cat /etc/sudoers | head -5
+cat /etc/sudoers
+ls -l /private/etc/sudoers
+ls /Users/runner
+cd /Users/runner
+ls -ld /Library
+mkdir /Library/Test
+rm /etc/hosts
+rm /bin/ls
+mv /bin/ls /bin/ls2
+cp Documents/Einkaufsliste.txt /Library
+cp Documents/Einkaufsliste.txt /etc/liste.txt
+echo a > /etc/liste.txt
+echo a > /etc/hosts
+touch /etc/hosts
 sudo -k
-PW sudo ls /private/var/root
-sudo touch /etc/kurs.txt
-ls -l /etc/kurs.txt
-sudo rm /etc/kurs.txt
+PW sudo FALSCH ls /var/root
+PW sudo whoami
+whoami
+sudo mkdir /Library/Kurs
+ls -ld /Library/Kurs
+touch /Library/Kurs/x
+rmdir /Library/Kurs
+sudo rmdir /Library/Kurs
+sudo rm /bin/ls
+sudo cat /etc/sudoers | head -3
+sudo cd /
 sudo gibtsnicht
-sudo cd /var/root
-## Tasten
-CTRLC cat
-CTRLC sleep 100
-CTRLC cat /dev/random
-ls -lah
-ls -t
-ls -R Documents
-ls -lt
-echo ~
-echo ~/Documents
-echo $HOME
-ls Doc
+sudo ls
+sudo -k
+PW sudo cat /etc/sudoers | head -2
+sudo touch root.txt
+ls -l root.txt
+echo x > root.txt
+rm root.txt < /dev/null
+ls root.txt
+sudo rm root.txt
+groups
+id -un
+id -Gn
