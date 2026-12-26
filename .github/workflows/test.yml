@@ -7,6 +7,9 @@ on:
       adresse:
         description: 'Veröffentlichte Seite prüfen (leer = Datei aus dem Repository)'
         default: ''
+      browser:
+        description: nur einen Browser prüfen (safari, chrome oder iphone), leer = alle
+        required: false
 permissions:
   contents: read
 jobs:
@@ -23,7 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         mac: [macos-26, xcode-27]
-        browser: [safari, chrome, iphone]
+        browser: ${{ fromJSON(inputs.browser && format('["{0}"]', inputs.browser) || '["safari","chrome","iphone"]') }}
     steps:
       - uses: actions/checkout@v4
       - if: matrix.browser != 'chrome'
