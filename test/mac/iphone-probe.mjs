@@ -24,13 +24,17 @@ const stand = () => js(() => { const f = window.__f, r = { bilder: +(f.n / (perf
 const schritt = async (name, f) => { const a = Date.now(); let ok = '+'; try { await f(); } catch (e) { ok = '! ' + e.message; } const d = Date.now() - a; await schlaf(3000); try { sag(name, `${d} ms`, ok, JSON.stringify(await stand())); } catch (e) { sag(name, ok, e.message); } };
 const lade = async (u) => { await ruf('POST', S + '/url', { url: u }); await schlaf(4000); await horche(); await schlaf(3000); };
 const mitte = async (css) => js((c) => { const b = document.querySelector(c).getBoundingClientRect(); return [Math.round(b.left + b.width / 2), Math.round(b.top + b.height / 2)]; }, css);
+// Der Treiber hebt den Finger erst bei der nächsten Berührung wieder ab. Darum folgt sofort eine zweite am leeren Rand.
+const punkt = (x, y) => [{ type: 'pointerMove', duration: 0, x, y }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 50 }, { type: 'pointerUp', button: 0 }];
+const doppelt = async (css) => { const [x, y] = await mitte(css); await ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions: [...punkt(x, y), ...punkt(2, 300)] }] }); };
+const tasten = (t) => ruf('POST', S + '/actions', { actions: [{ type: 'key', id: 'k', actions: [...t].flatMap((value) => [{ type: 'keyDown', value }, { type: 'keyUp', value }]) }] });
+const fertig = () => js(() => [...Kurs.P.fertig].join(' ') + ' | ' + Kurs.jetzt.term.k.ausgabe.map((x) => x.text).join('').slice(-200));
 try {
-  for (const runde of [1, 2]) {
-    await lade(url.replace('index.html', 'kontrolle.html')); await schritt(`Kontrolle ${runde} Klick`, () => klick('button')); await schritt(`Kontrolle ${runde} Finger`, async () => tipp(...await mitte('button')));
-    if (runde === 1) await bild('kontrolle');
-    await lade(url + '#lektion/start'); await schritt(`Kurs ${runde} Klick`, () => klick('.zum-terminal')); if (runde === 1) await bild('kurs');
-    if (!(await js(() => document.body.classList.contains('terminal-offen')))) await schritt(`Kurs ${runde} Finger`, async () => tipp(...await mitte('.zum-terminal')));
-    if (await js(() => document.body.classList.contains('terminal-offen'))) { await schritt('Schreiben', () => text('echo Hallo')); await schritt('Return', () => text('\uE007')); await schritt('Taste hoch', () => klick('.t-tasten button[aria-label^="Pfeil nach oben"]')); await bild('terminal'); await schritt('Zum Text', () => klick('.pult-zu')); break; }
-  }
+  await lade(url.replace('index.html', 'kontrolle.html')); await schritt('Kontrolle doppelt', () => doppelt('button')); await schritt('Kontrolle doppelt 2', () => doppelt('button'));
+  await lade(url + '#lektion/start'); await schritt('Zum Terminal', () => doppelt('.zum-terminal')); await bild('offen');
+  await schritt('Tasten', () => tasten('echo Hallo')); await bild('getippt'); await schritt('Return', () => tasten('\uE007')); sag('Stand', await fertig());
+  await schritt('Wert', () => text('echo Moin')); await schritt('Return 2', () => text('\uE007')); sag('Stand', await fertig());
+  await schritt('Pfeil hoch', () => doppelt('.t-tasten button[aria-label^="Pfeil nach oben"]')); await bild('hoch');
+  await schritt('Zum Text', () => doppelt('.pult-zu')); await bild('text');
 } catch (e) { sag('Abbruch', e.message); }
 await ruf('DELETE', S).catch(() => {}); dienst.kill(); process.exit(0);
