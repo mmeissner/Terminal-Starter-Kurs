@@ -7,9 +7,6 @@ on:
       adresse:
         description: 'Veröffentlichte Seite prüfen (leer = Datei aus dem Repository)'
         default: ''
-concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
