@@ -20,11 +20,12 @@ jobs:
       - run: node --test 'test/*.test.mjs'
       - run: node build.mjs && git diff --exit-code docs
   mac:
-    runs-on: xcode-27
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
+        mac: [macos-26, xcode-27]
         browser: [safari, chrome, iphone]
     steps:
       - uses: actions/checkout@v4
@@ -43,5 +44,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bilder-${{ matrix.browser }}
+          name: bilder-${{ matrix.mac }}-${{ matrix.browser }}
           path: bilder

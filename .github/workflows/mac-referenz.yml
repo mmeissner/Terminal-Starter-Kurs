@@ -7,8 +7,12 @@ permissions:
   contents: read
 jobs:
   aufnahme:
-    runs-on: xcode-27
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [xcode-27, macos-26]
     steps:
       - uses: actions/checkout@v4
       - run: bash test/mac/oberflaeche.sh ausgabe/oberflaeche
@@ -17,5 +21,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mac-referenz
+          name: referenz-${{ matrix.mac }}
           path: ausgabe
