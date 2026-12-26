@@ -101,14 +101,15 @@ main:focus { outline: none; }
 .text li + li { margin-top: .35rem; }
 dfn { font-style: normal; font-weight: 650; }
 code { font-family: var(--mono); font-size: .9em; background: var(--code); border-radius: .3em; padding: .1em .35em; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+code.ganz { white-space: nowrap; }
 kbd { display: inline-block; font: 600 .85em/1.4 var(--text); min-width: 1.7em; text-align: center; padding: .08em .45em; border: 1px solid var(--linie); border-bottom-width: 2px; border-radius: .35em; background: var(--papier); white-space: nowrap; }
 .text table { border-collapse: collapse; width: 100%; }
 .text th, .text td { text-align: left; vertical-align: top; padding: .45rem .8rem .45rem 0; border-bottom: 1px solid var(--linie); }
 .text td:first-child { white-space: nowrap; }
 .baum { font: .9rem/1.5 var(--mono); background: var(--flaeche); border-radius: .5rem; padding: .9rem 1rem; overflow-x: auto; margin-bottom: 0; }
-.prompt-bild, .satz { font: 600 1.15rem/1.4 var(--mono); padding: 1rem 0 .4rem; }
+.prompt-bild, .satz { font: 600 clamp(1.05rem, 4.9vw, 1.5rem)/1.4 var(--mono); padding: 1rem 0 .4rem; }
 .prompt-bild span, .satz span { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; }
-.prompt-bild span::after, .satz span::after { content: attr(data-teil); font: 500 .8rem/1.2 var(--text); color: var(--leise); border-top: 2px solid var(--mandarine); margin: .25rem .15rem 0; padding-top: .25rem; }
+.prompt-bild span::after, .satz span::after { content: attr(data-teil); font: 500 .78rem/1.2 var(--text); white-space: nowrap; color: var(--leise); border-top: 2px solid var(--mandarine); margin: .25rem .15rem 0; padding-top: .25rem; }
 .achtung { border-left: 4px solid var(--mandarine); padding: .2rem 0 .2rem 1.1rem; }
 .achtung h3 { margin-top: 0; }
 .hinweis { color: var(--leise); }
@@ -2027,7 +2028,7 @@ Options:
       neu: [['whoami', 'zeigt, wer angemeldet ist'], ['date', 'zeigt Datum und Uhrzeit']],
       inhalt: [
         T(`<p>Bevor du etwas tippst, steht im Terminal schon etwas da:</p>
-<p class="prompt-bild"><span data-teil="Benutzer">alex</span>@<span data-teil="Computer">MacBook-Pro</span> <span data-teil="Ordner">~</span> <span data-teil="Du bist dran">%</span></p>
+<p class="prompt-bild"><span data-teil="Benutzer">alex</span>@<span data-teil="Computer">MacBook-Pro</span> <span data-teil="Ordner">~</span> <span data-teil="bereit">%</span></p>
 <p>Diese Zeile heißt <dfn>Eingabeaufforderung</dfn>, auf Englisch „Prompt“. Sie sagt dir vier Dinge:</p>
 <ul><li><b>alex</b>: So heißt der angemeldete Benutzer. Bei dir steht dort dein eigener Name.</li><li><b>MacBook-Pro</b>: So heißt der Computer.</li><li><b>~</b>: In diesem Ordner bist du gerade. Was die Welle bedeutet, lernst du in der nächsten Lektion.</li><li><b>%</b>: Der Mac ist bereit. Alles, was du jetzt tippst, landet hinter diesem Zeichen.</li></ul>
 <p>Das Prozentzeichen gehört zum Prompt. Du tippst es nie mit ab.</p>`),
@@ -2487,7 +2488,7 @@ Options:
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attr || {})) {
       if (v === null || v === undefined || v === false) continue;
-      if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v);
+      if (k === 'html') { e.innerHTML = v; for (const c of e.querySelectorAll('code')) if (c.textContent.length <= 24) c.className = 'ganz'; } else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v);
     }
     for (const c of kinder.flat()) if (c !== null && c !== undefined && c !== false) e.append(c);
     return e;
@@ -2609,14 +2610,13 @@ Options:
         if (t === 'esc' && k.art !== 'claude') return;
         e.preventDefault(); this.uebernimm(); k.taste(t);
       });
-      f.addEventListener('input', () => {
+      f.addEventListener('input', (e) => {
         const v = f.value;
         if (k.man || this.imDialog()) { f.value = ''; for (const c of v) { if (c === '\n') k.taste('enter'); else k.taste(c === ' ' ? 'leer' : c.toLowerCase()); } this.zeige(); return; }
-        if (v.includes('\n')) { // Return auf dem Handy oder eingesetzter Text mit mehreren Zeilen
-          const t = v.split('\n'); const rest = t.pop();
-          for (const z of t) { k.getippt(z, z.length); k.absenden(); }
-          k.getippt(rest, rest.length); this.zeige(); return;
+        if (v.includes('\n') && (/^insert(LineBreak|Paragraph)$/.test(e.inputType) || v.replace('\n', '') === k.zeile)) { // Return auf manchen Handy-Tastaturen
+          const z = v.slice(0, Math.max(0, f.selectionStart - 1)) + v.slice(f.selectionStart); k.getippt(z, z.length); k.absenden(); return;
         }
+        if (v.endsWith('\n')) { k.getippt(v.replace(/\n+$/, ''), v.length); this.zeige(); return; } // Eingesetztes wartet wie im echten Terminal auf Return
         k.getippt(v, f.selectionStart);
         if (k.zeile !== v) { f.value = k.zeile; f.setSelectionRange(k.cursor, k.cursor); }
         this.hoehe();

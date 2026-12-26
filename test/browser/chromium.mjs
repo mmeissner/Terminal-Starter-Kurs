@@ -20,7 +20,23 @@ async function lauf(name, opt, handy) {
   r.push(...fehler.map((x) => 'Skriptfehler: ' + x), ...netz.map((x) => 'Anfrage ins Netz: ' + x));
   console.log(`${r.length ? 'FEHLER' : 'ok'}  ${name}`); r.forEach((x) => console.log('   ' + x)); schlecht += r.length; await c.close();
 }
+/* Eingaben, wie sie Handy-Tastaturen und die Zwischenablage liefern */
+async function eingaben() {
+  const c = await b.newContext({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true }), p = await c.newPage(), r = [];
+  const gleich = (ist, soll, was) => { if (ist !== soll) r.push(`${was}: ${JSON.stringify(ist)} statt ${JSON.stringify(soll)}`); };
+  const ein = (art, t) => p.evaluate(([a, x]) => document.execCommand(a, false, x), [art, t]), zeile = () => p.evaluate(() => Kurs.jetzt.term.k.zeile), verlauf = () => p.evaluate(() => Kurs.jetzt.term.k.sh.verlauf.join('|'));
+  await p.goto(url + '#lektion/dateien'); await p.locator('.zum-terminal').click();
+  await ein('insertText', 'echo Hallo'); await p.evaluate(() => Kurs.jetzt.term.feld.setSelectionRange(4, 4)); await ein('insertLineBreak');
+  gleich(await verlauf(), 'echo Hallo', 'Return mitten in der Zeile'); gleich(await zeile(), '', 'Zeile nach Return');
+  await ein('insertText', 'echo eins\necho zwei\n'); gleich(await zeile(), 'echo eins\necho zwei', 'Eingesetztes wartet'); await p.keyboard.press('Enter');
+  gleich(await p.evaluate(() => Kurs.jetzt.term.k.ausgabe.at(-1).text), 'eins\nzwei\n', 'Eingesetztes nach Return');
+  await ein('insertText', 'echo „schön“ –l'); gleich(await zeile(), 'echo "schön" -l', 'typografische Zeichen'); await p.locator('.t-tasten button[aria-label="Schrägstrich"]').click(); gleich(await zeile(), 'echo "schön" -l/', 'Zusatztaste');
+  await p.locator('.t-tasten button[aria-label^="Control C"]').click(); await ein('insertText', 'exit'); await p.keyboard.press('Enter'); await p.getByText('Neues Terminal öffnen').click();
+  await ein('insertText', 'pwd'); await p.keyboard.press('Enter'); gleich(await p.evaluate(() => Kurs.jetzt.term.k.ausgabe.at(-1).text), '/Users/alex\n', 'nach exit neu gestartet');
+  console.log(`${r.length ? 'FEHLER' : 'ok'}  eingaben`); r.forEach((x) => console.log('   ' + x)); schlecht += r.length; await c.close();
+}
 await Promise.all([
+  eingaben().catch((e) => { console.log('FEHLER  eingaben ' + e.message); schlecht++; }),
   lauf('schreibtisch', { viewport: { width: 1440, height: 900 } }, false),
   lauf('klein', { viewport: { width: 1024, height: 700 } }, false),
   lauf('handy', { viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true }, true),

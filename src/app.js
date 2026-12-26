@@ -8,7 +8,7 @@
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attr || {})) {
       if (v === null || v === undefined || v === false) continue;
-      if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v);
+      if (k === 'html') { e.innerHTML = v; for (const c of e.querySelectorAll('code')) if (c.textContent.length <= 24) c.className = 'ganz'; } else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : v);
     }
     for (const c of kinder.flat()) if (c !== null && c !== undefined && c !== false) e.append(c);
     return e;
@@ -130,14 +130,13 @@
         if (t === 'esc' && k.art !== 'claude') return;
         e.preventDefault(); this.uebernimm(); k.taste(t);
       });
-      f.addEventListener('input', () => {
+      f.addEventListener('input', (e) => {
         const v = f.value;
         if (k.man || this.imDialog()) { f.value = ''; for (const c of v) { if (c === '\n') k.taste('enter'); else k.taste(c === ' ' ? 'leer' : c.toLowerCase()); } this.zeige(); return; }
-        if (v.includes('\n')) { // Return auf dem Handy oder eingesetzter Text mit mehreren Zeilen
-          const t = v.split('\n'); const rest = t.pop();
-          for (const z of t) { k.getippt(z, z.length); k.absenden(); }
-          k.getippt(rest, rest.length); this.zeige(); return;
+        if (v.includes('\n') && (/^insert(LineBreak|Paragraph)$/.test(e.inputType) || v.replace('\n', '') === k.zeile)) { // Return auf manchen Handy-Tastaturen
+          const z = v.slice(0, Math.max(0, f.selectionStart - 1)) + v.slice(f.selectionStart); k.getippt(z, z.length); k.absenden(); return;
         }
+        if (v.endsWith('\n')) { k.getippt(v.replace(/\n+$/, ''), v.length); this.zeige(); return; } // Eingesetztes wartet wie im echten Terminal auf Return
         k.getippt(v, f.selectionStart);
         if (k.zeile !== v) { f.value = k.zeile; f.setSelectionRange(k.cursor, k.cursor); }
         this.hoehe();

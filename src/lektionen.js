@@ -49,7 +49,7 @@
       neu: [['whoami', 'zeigt, wer angemeldet ist'], ['date', 'zeigt Datum und Uhrzeit']],
       inhalt: [
         T(`<p>Bevor du etwas tippst, steht im Terminal schon etwas da:</p>
-<p class="prompt-bild"><span data-teil="Benutzer">alex</span>@<span data-teil="Computer">MacBook-Pro</span> <span data-teil="Ordner">~</span> <span data-teil="Du bist dran">%</span></p>
+<p class="prompt-bild"><span data-teil="Benutzer">alex</span>@<span data-teil="Computer">MacBook-Pro</span> <span data-teil="Ordner">~</span> <span data-teil="bereit">%</span></p>
 <p>Diese Zeile heißt <dfn>Eingabeaufforderung</dfn>, auf Englisch „Prompt“. Sie sagt dir vier Dinge:</p>
 <ul><li><b>alex</b>: So heißt der angemeldete Benutzer. Bei dir steht dort dein eigener Name.</li><li><b>MacBook-Pro</b>: So heißt der Computer.</li><li><b>~</b>: In diesem Ordner bist du gerade. Was die Welle bedeutet, lernst du in der nächsten Lektion.</li><li><b>%</b>: Der Mac ist bereit. Alles, was du jetzt tippst, landet hinter diesem Zeichen.</li></ul>
 <p>Das Prozentzeichen gehört zum Prompt. Du tippst es nie mit ab.</p>`),
