@@ -12,23 +12,25 @@ const js = (f, ...w) => ruf('POST', S + '/execute/sync', { script: `return (${f}
 const el = async (css) => (await ruf('POST', S + '/element', { using: 'css selector', value: css }))[ID];
 const klick = async (css) => ruf('POST', `${S}/element/${await el(css)}/click`), text = async (x) => ruf('POST', `${S}/element/${await el('.t-feld')}/value`, { text: x });
 const tipp = (x, y, ms = 60) => ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions: [{ type: 'pointerMove', duration: 0, x, y }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: ms }, { type: 'pointerUp', button: 0 }] }] });
-let n = 0; const bild = async (name) => { n++; try { writeFileSync(`${ziel}/${n}-${name}.png`, Buffer.from(await ruf('GET', S + '/screenshot'), 'base64')); } catch (e) { console.log('Bild', e.message); } };
-const lage = () => js(() => { const r = (c) => { const e = document.querySelector(c); if (!e) return null; const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(Math.round); }; const v = visualViewport, l = window.__l || []; window.__l = []; return { offen: document.body.className, innen: [innerWidth, innerHeight], schirm: [screen.width, screen.height], vv: [v.width, v.height, v.offsetTop, v.pageTop, v.scale], y: scrollY, knopf: r('.zum-terminal'), pult: r('.pult'), feld: r('.t-feld'), leiste: r('.t-tasten'), aktiv: document.activeElement.className, wert: (document.querySelector('.t-feld') || {}).value, ereignisse: l }; });
-const schritt = async (name, f) => { try { await f(); console.log('+', name); } catch (e) { console.log('!', name, e.message); } await schlaf(1200); try { console.log('  ', JSON.stringify(await lage())); } catch (e) { console.log('  ?', e.message); } await bild(name); };
-const lade = async () => { await ruf('POST', S + '/url', { url: 'about:blank' }).catch(() => {}); await ruf('POST', S + '/url', { url: url + '#lektion/start' }); await schlaf(1500); await js(() => { window.__l = []; for (const t of ['touchstart', 'pointerdown', 'click', 'keydown', 'input', 'focusin', 'focusout']) addEventListener(t, (e) => { const p = e.touches ? e.touches[0] : e; __l.push([t, String(e.target.className).slice(0, 30), Math.round(p.clientX), Math.round(p.clientY), e.key || e.data || ''].join(' ')); }, true); addEventListener('error', (e) => __l.push('FEHLER ' + e.message)); }); };
+const bild = async (name) => { try { writeFileSync(`${ziel}/${name}.png`, Buffer.from(await ruf('GET', S + '/screenshot'), 'base64')); } catch (e) { console.log('Bild', e.message); } };
+const t0 = Date.now(), sag = (...x) => console.log(((Date.now() - t0) / 1000).toFixed(1), ...x);
+// Ereignisse mit Zeit, dazu Bildrate und längste Pause: So sieht man, ob die Seite oder der Rechner bremst
+const horche = () => js(() => {
+  window.__l = []; const a = performance.now();
+  for (const t of ['touchstart', 'touchend', 'touchcancel', 'pointerdown', 'pointerup', 'pointercancel', 'mousedown', 'click', 'contextmenu', 'selectionchange', 'keydown', 'input', 'focusin']) document.addEventListener(t, (e) => { const x = e.target; window.__l.push(Math.round(performance.now() - a) + ' ' + t + ' ' + (x.className || x.id || x.nodeName) + (e.isTrusted ? '' : ' (unecht)')); }, { capture: true, passive: true });
+  window.__f = { n: 0, max: 0, von: a }; let z = a; const f = (n) => { const j = performance.now(); window.__f.n++; window.__f.max = Math.max(window.__f.max, j - z); z = j; requestAnimationFrame(f); }; requestAnimationFrame(f);
+});
+const stand = () => js(() => { const f = window.__f, r = { bilder: +(f.n / (performance.now() - f.von) * 1000).toFixed(1), pause: Math.round(f.max), offen: document.body.className, titel: document.title, feld: (document.querySelector('.t-feld') || {}).value, l: window.__l }; window.__l = []; return r; });
+const schritt = async (name, f) => { const a = Date.now(); let ok = '+'; try { await f(); } catch (e) { ok = '! ' + e.message; } const d = Date.now() - a; await schlaf(3000); try { sag(name, `${d} ms`, ok, JSON.stringify(await stand())); } catch (e) { sag(name, ok, e.message); } };
+const lade = async (u) => { await ruf('POST', S + '/url', { url: u }); await schlaf(4000); await horche(); await schlaf(3000); };
+const mitte = async (css) => js((c) => { const b = document.querySelector(c).getBoundingClientRect(); return [Math.round(b.left + b.width / 2), Math.round(b.top + b.height / 2)]; }, css);
 try {
-  await lade(); await schritt('anfang', async () => {});
-  await schritt('klick', () => klick('.zum-terminal'));
-  await schritt('schreiben', () => text('echo Hallo'));
-  await lade();
-  await schritt('finger', async () => { const k = (await lage()).knopf; await tipp(k[0] + k[2] / 2, k[1] + k[3] / 2); });
-  await lade();
-  await schritt('langer-druck', async () => { const k = (await lage()).knopf; await tipp(k[0] + k[2] / 2, k[1] + k[3] / 2, 1200); });
-  if (!(await lage()).offen.includes('terminal-offen')) await schritt('js-klick', () => js(() => document.querySelector('.zum-terminal').click()));
-  await schritt('finger-feld', async () => { const k = (await lage()).feld; await tipp(k[0] + 40, k[1] + 8); });
-  await schritt('schreiben2', () => text('echo Hallo'));
-  await schritt('return', () => text('\uE007'));
-  await schritt('leiste', () => klick('.t-tasten button[aria-label^="Pfeil nach oben"]'));
-  await schritt('zu', () => klick('.pult-zu'));
-} catch (e) { console.log('Abbruch', e.message); }
+  for (const runde of [1, 2]) {
+    await lade(url.replace('index.html', 'kontrolle.html')); await schritt(`Kontrolle ${runde} Klick`, () => klick('button')); await schritt(`Kontrolle ${runde} Finger`, async () => tipp(...await mitte('button')));
+    if (runde === 1) await bild('kontrolle');
+    await lade(url + '#lektion/start'); await schritt(`Kurs ${runde} Klick`, () => klick('.zum-terminal')); if (runde === 1) await bild('kurs');
+    if (!(await js(() => document.body.classList.contains('terminal-offen')))) await schritt(`Kurs ${runde} Finger`, async () => tipp(...await mitte('.zum-terminal')));
+    if (await js(() => document.body.classList.contains('terminal-offen'))) { await schritt('Schreiben', () => text('echo Hallo')); await schritt('Return', () => text('\uE007')); await schritt('Taste hoch', () => klick('.t-tasten button[aria-label^="Pfeil nach oben"]')); await bild('terminal'); await schritt('Zum Text', () => klick('.pult-zu')); break; }
+  }
+} catch (e) { sag('Abbruch', e.message); }
 await ruf('DELETE', S).catch(() => {}); dienst.kill(); process.exit(0);

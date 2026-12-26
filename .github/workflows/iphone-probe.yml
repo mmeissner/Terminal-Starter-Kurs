@@ -19,8 +19,9 @@ jobs:
           sudo safaridriver --enable
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
           xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b | tail -2
-          python3 -m http.server 8123 --directory docs >/dev/null 2>&1 &
-          sleep 1; xcrun simctl openurl "$id" http://127.0.0.1:8123/index.html || true; sleep 15
+          mkdir -p web; cp docs/index.html web/; echo '<!DOCTYPE html><meta name=viewport content="width=device-width"><title>zu</title><button id=k style="margin:200px 40px;padding:30px;font-size:20px" onclick="document.title=&quot;geklickt&quot;">Druck mich</button>' > web/kontrolle.html
+          python3 -m http.server 8123 --directory web >/dev/null 2>&1 &
+          sleep 1; sysctl -n hw.ncpu hw.memsize; xcrun simctl openurl "$id" http://127.0.0.1:8123/index.html || true; sleep 60; uptime
           node test/mac/iphone-probe.mjs http://127.0.0.1:8123/index.html bilder
       - uses: actions/upload-artifact@v4
         if: always()
