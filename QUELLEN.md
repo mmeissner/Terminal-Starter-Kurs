@@ -6,6 +6,7 @@ Stand: Dezember 2026. Maßstab sind macOS 27 (Golden Gate) und Claude Code 2.1.3
 
 - **Aufnahmen von einem echten Mac:** macOS 27.0.1 mit M1-Chip auf einem Testrechner von GitHub, englische Spracheinstellung. 249 Befehle mit Ausgaben und Fehlermeldungen. Skripte: `test/mac/`, Ergebnis: `test/referenz/`. Der Test `test/referenz.test.mjs` vergleicht sie mit dem Übungs-Terminal.
 - **Handbuchseiten:** aus den von Apple veröffentlichten Quelltexten erzeugt. Vier davon (`ls`, `mkdir`, `pwd`, `whoami`) sind mit der Aufnahme verglichen, `pwd` und `whoami` stammen direkt daraus.
+- Deutsche Datums- und Zahlenformate: eigene Aufnahme mit deutscher Spracheinstellung auf macOS 27.0.1 (26A434).
 - Quelltexte von Apple zu `ls`, `cp`, `mv`, `rm`, `mkdir`: https://github.com/apple-oss-distributions/file_cmds
 - Terminal öffnen und beenden: https://support.apple.com/de-de/guide/terminal/apd5265185d-f365-44cb-8b09-71a064a42125/mac
 - Deutsche Ordnernamen im Finder, Dialogtexte zu Datenschutz und zum Einsetzen von Text: aus den Sprachdateien von macOS 27.0.1 ausgelesen

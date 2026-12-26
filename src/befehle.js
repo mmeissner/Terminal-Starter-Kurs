@@ -32,8 +32,8 @@
   }
 
   /* ---------- Datum ---------- */
-  const TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-  const MONATE = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  const TAGE = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
+  const MONATE = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai ', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.']; // so auf macOS 27 aufgezeichnet, auch die Lücke nach Mai
   const zwei = (n) => String(n).padStart(2, '0');
   function teile(ms, utc) {
     const d = new Date(ms);

@@ -6,7 +6,7 @@
   K.TTY = '/dev/ttys000';
   K.PATH = '/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin';
   K.PASSWORT = 'kurs';
-  K.KOMMA = '.';
+  K.KOMMA = ',';
   K.SUDO_FRAGE = 'Password:';
   K.PROZESS_ENDE = '[Prozess beendet]';
   K.CP_KEIN_ORDNER = 'ENOTDIR';

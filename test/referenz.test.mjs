@@ -26,3 +26,15 @@ test('keine überflüssige Ausnahme in der Liste', () => {
   const anders = new Set(r.filter((x) => x.art === 'anders').map((x) => x.cmd));
   assert.deepEqual([...erlaubt].filter((c) => !anders.has(c)), []);
 });
+
+test('Datum und Größen wie auf einem deutschen Mac (aufgezeichnet auf macOS 27.0.1)', () => {
+  const K = createRequire(import.meta.url)('./lade.cjs');
+  const sag = (zeit, ...befehle) => { const k = new K.Konsole({ zeitzone: 'UTC', jetzt: () => zeit }); for (const c of befehle) { k.ausgabe = []; k.setze(c); k.absenden(); } return k.ausgabe.filter((x) => x.art !== 'prompt').map((x) => x.text).join('').trimEnd(); };
+  assert.equal(sag(Date.UTC(2026, 11, 26, 15, 28, 6), 'date'), 'Sa. 26 Dez. 2026 15:28:06 UTC');
+  ['Fr.  1', 'Sa.  2', 'So.  3', 'Mo.  4', 'Di.  5', 'Mi.  6', 'Do.  7'].forEach((t, i) => assert.equal(sag(Date.UTC(2024, 2, i + 1, 9, 7, 6), 'date'), `${t} März 2024 09:07:06 UTC`));
+  ['7 Jan.  2024', '7 Feb.  2024', '7 März  2024', '7 Apr.  2024', '7 Mai   2024', '7 Juni  2024', '7 Juli  2024', '7 Aug.  2024', '7 Sep.  2024', '7 Okt.  2024', '7 Nov.  2024', '7 Dez.  2024'].forEach((t, m) => {
+    let zeit = Date.UTC(2024, m, 7, 9, 7); const k = new K.Konsole({ zeitzone: 'UTC', jetzt: () => zeit });
+    k.setze('touch alt'); k.absenden(); zeit = Date.UTC(2026, 11, 26); k.ausgabe = []; k.setze('ls -l alt'); k.absenden();
+    assert.match(k.ausgabe.at(-1).text, new RegExp(`  0  ${t.replace(/\./g, '\\.')} alt\n$`));
+  });
+});

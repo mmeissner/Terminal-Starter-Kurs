@@ -896,8 +896,8 @@ K.HILFE_SUDO = "usage: sudo -h | -K | -k | -V\nusage: sudo -v [-ABkNnS] [-g grou
   }
 
   /* ---------- Datum ---------- */
-  const TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-  const MONATE = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  const TAGE = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
+  const MONATE = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai ', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.']; // so auf macOS 27 aufgezeichnet, auch die Lücke nach Mai
   const zwei = (n) => String(n).padStart(2, '0');
   function teile(ms, utc) {
     const d = new Date(ms);
@@ -1364,7 +1364,7 @@ K.HILFE_SUDO = "usage: sudo -h | -K | -k | -V\nusage: sudo -v [-ABkNnS] [-g grou
   K.TTY = '/dev/ttys000';
   K.PATH = '/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin';
   K.PASSWORT = 'kurs';
-  K.KOMMA = '.';
+  K.KOMMA = ',';
   K.SUDO_FRAGE = 'Password:';
   K.PROZESS_ENDE = '[Prozess beendet]';
   K.CP_KEIN_ORDNER = 'ENOTDIR';
