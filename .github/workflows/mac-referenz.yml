@@ -12,7 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash test/mac/oberflaeche.sh ausgabe/oberflaeche
-      - run: sudo -v && python3 test/mac/aufnahme.py ausgabe
+      - run: sudo -v && python3 -u test/mac/aufnahme.py ausgabe
+        timeout-minutes: 8
       - uses: actions/upload-artifact@v4
         if: always()
         with:

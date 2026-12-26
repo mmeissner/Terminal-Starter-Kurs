@@ -100,8 +100,6 @@ cp Documents/Einkaufsliste.txt Documents/Briefe
 ls Documents/Briefe
 cp Documents/Einkaufsliste.txt Documents/Briefe/
 rm Documents/Briefe/Einkaufsliste.txt
-cp -R Documents Documents
-rm -r Documents/Documents
 mv Documents Documents
 mv Documents Documents/Briefe
 mv Desktop/Notiz.txt Desktop/Notiz.txt

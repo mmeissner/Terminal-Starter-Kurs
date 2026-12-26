@@ -138,6 +138,7 @@
 
     /* Für Tests und zum Wiederherstellen: spielt einen Lösungsschritt ab */
     spiele(s) {
+      if (s === K.PASSWORT && this.sh.modus !== 'passwort') return; // sudo merkt sich das Passwort eine Weile
       if (s === '\x03') this.taste('ctrl+c');
       else if (s === '\x1b[Z') this.taste('shift+tab');
       else if (s === '\x1b') this.taste('esc');
@@ -173,7 +174,6 @@
     ereignis(e) {
       if (this.stumm) return;
       const sh = this.k.sh;
-      // die aktuelle Aufgabe zuerst; spätere zählen auch, wenn er vorausläuft
       const a = K.aufgabenVon(this.l).find((x) => x.art === 'aufgabe' && !this.fertig.has(x.id));
       if (a) {
         const m = (this.merk[a.id] = this.merk[a.id] || {});

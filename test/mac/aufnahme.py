@@ -67,9 +67,15 @@ class Sitzung:
         return self.lies(**k)
 
     def befehl(self, cmd):
-        roh = self.tippe(cmd + "\n")
+        anfang = time.time()
+        roh = self.tippe(cmd + "\n", timeout=8)
         t = ANSI.sub("", roh).replace("\r\n", "\n")
         m = PROMPT.search(t)
+        self.hing = not m
+        if not m:  # haengt: abbrechen, damit die naechsten Befehle sauber laufen
+            self.tippe("\x03", timeout=8)
+        if time.time() - anfang > 3:
+            print(f"langsam ({time.time() - anfang:.0f}s): {cmd}", flush=True)
         self.prompt = m.group(0) if m else None
         t = PROMPT.sub("", t)
         if t.startswith(cmd + "\n"):
@@ -100,8 +106,9 @@ for z in faelle:
         b = s.tippe("\x03")
         aus.append({"cmd": cmd, "vor_ctrl_c": a, "nach_ctrl_c": b})
     else:
-        aus.append({"cmd": z, "out": s.befehl(z), "prompt": s.prompt})
-json.dump(aus, open(f"{ZIEL}/befehle.json", "w"), ensure_ascii=False, indent=1)
+        aus.append({"cmd": z, "out": s.befehl(z), "prompt": s.prompt, **({"hing": True} if s.hing else {})})
+    json.dump(aus, open(f"{ZIEL}/befehle.json", "w"), ensure_ascii=False, indent=1)
+print("Befehle fertig", flush=True)
 
 # Tab-Vervollstaendigung und Prompt mit eingeschaltetem Zeileneditor, roh
 t = Sitzung(zle=True)
