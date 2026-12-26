@@ -69,6 +69,9 @@
     binaer: (p) => `„${p.split('/').pop()}“ enthält keinen Text${istBild(p) ? ', sondern ein Bild' : ''}. Auf dem Mac würde cat jetzt unlesbaren Zeichensalat zeigen. Zum Ansehen nimmst du: open`,
     inSichSelbst: (p) => `Du kopierst „${p}“ in sich selbst. Das lässt der Kurs aus, weil es auch auf dem Mac nur Durcheinander ergibt.`,
     homeSchutz: 'Halt! Damit würdest du deinen ganzen Benutzerordner löschen. Hier im Kurs passiert nichts. Auf deinem Mac wären deine Daten weg.',
+    manOhne: 'Hinter man gehört der Name eines Befehls, zum Beispiel: man ls',
+    auszug: 'Diesen Ordner zeigt der Kurs nur in Auszügen. Auf deinem Mac liegt hier mehr.',
+    luecke: (n) => `Der Kurs bildet diesen Systemordner nur in Auszügen nach. Auf deinem Mac kann es „${n}“ hier trotzdem geben.`,
     rmI: 'Einen ganzen Ordner Stück für Stück mit Nachfrage zu löschen, ist hier im Kurs nicht nachgebaut. Nimm rm -r oder rm -i für eine einzelne Datei.',
     sudoClaude: 'Claude startest du nie mit sudo. Es soll nur das dürfen, was du auch darfst.',
     oeffnet: (k, app) => {
@@ -109,12 +112,12 @@
     for (const [n, p] of Object.entries({ ...K.PROGRAMME, ...K.DOPPELT })) if (n !== 'claude' && !fs.suche(p, fs.wurzel).k) sys(p, '-', { groesse: 135000 });
     for (const n of ['bin', 'lib', 'libexec', 'local', 'sbin', 'share', 'standalone']) sys('/usr/' + n, 'd');
     dat('/usr/local/bin', 'd');
-    for (const n of ['Applications', 'Developer', 'DriverKit', 'iOSSupport', 'Library', 'Volumes']) sys('/System/' + n, 'd');
+    for (const n of ['Applications', 'Cryptexes', 'Developer', 'DriverKit', 'iOSSupport', 'KernelKit', 'Library', 'Volumes', 'x86Support']) sys('/System/' + n, 'd');
     for (const n of K.INHALT_PROGRAMME) sys(`/System/Applications/${n}.app/Contents`, 'd', {});
     for (const n of K.INHALT_DIENST) sys(`/System/Applications/Utilities/${n}.app/Contents`, 'd', {});
     const term = '/System/Applications/Utilities/Terminal.app/Contents';
     sys(term + '/_CodeSignature', 'd', { fest: 96, festLinks: 3 });
-    sys(term + '/Info.plist', '-', { groesse: 7673, rechte: '644' });
+    sys(term + '/Info.plist', '-', { groesse: 7673, bloecke: 0, rechte: '644' });
     sys(term + '/MacOS', 'd'); sys(term + '/MacOS/Terminal', '-', { groesse: 1893000 });
     sys(term + '/PkgInfo', '-', { text: 'APPL????', rechte: '644' });
     sys(term + '/Resources', 'd', { fest: 2944, festLinks: 92 });

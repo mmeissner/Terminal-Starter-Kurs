@@ -63,7 +63,7 @@
         if (t === '.') continue;
         if (t === '..') { k = k.eltern; continue; }
         const n = this.kind(k, t);
-        if (!n) return { fehler: 'ENOENT' };
+        if (!n) return { fehler: 'ENOENT', bei: k };
         const letzter = i === teile.length - 1;
         if (n.typ === 'l' && (!letzter || o.folge || amEnde)) {
           const r = this.suche(n.ziel, k, { root: o.root, tiefe: o.tiefe + 1 });
@@ -73,6 +73,13 @@
       }
       if (amEnde && k.typ !== 'd') return { fehler: 'ENOTDIR' };
       return { k };
+    }
+
+    /* Ordner, die der Kurs nur in Auszügen nachbildet. Dort darf "fehlt" oder "leer" nicht unkommentiert stehen bleiben. */
+    istAuszug(k) {
+      const p = this.pfad(k);
+      if (/^\/System\/Applications(\/Utilities(\/Terminal\.app(\/Contents(\/MacOS)?)?)?)?$/.test(p)) return false;
+      return /^\/(sbin|dev|opt|cores|Library|private\/(etc|var|tmp)|usr\/[^/]+|System\/[^/]+)(\/|$)/.test(p) && !/^\/usr\/local\/bin/.test(p) || /\.app\/Contents/.test(p) || p.startsWith(K.HOME + '/Library');
     }
 
     /* Ordner und Name für etwas, das neu angelegt werden soll */

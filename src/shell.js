@@ -144,7 +144,13 @@
     }
     ersetzung(s) { return { tty: K.TTY, whoami: K.USER, pwd: this.pwd }[s] ?? null; }
 
-    suche(p, o) { return this.fs.suche(p, this.cwd, Object.assign({ root: this.root }, o)); }
+    suche(p, o) {
+      const r = this.fs.suche(p, this.cwd, Object.assign({ root: this.root }, o));
+      if (r.bei && this.fs.istAuszug(r.bei)) this.luecke = p.split('/').filter(Boolean).pop();
+      return r;
+    }
+    /* Der Mac hätte hier vielleicht etwas gefunden: ehrlich dazusagen */
+    nachtrag() { if (this.luecke && this.fehlt) this.kurs(K.TEXT.luecke(this.luecke)); this.luecke = null; this.fehlt = false; }
 
     /* Eine Zeile wurde mit Return abgeschickt. */
     eingabe(zeile) {
@@ -235,7 +241,9 @@
       const name = args.shift();
       this.umgeleitet = !!schreiber;
       const raus = schreiber ? (t) => schreiber.schreibe(t) : (t) => this.aus(t);
+      this.luecke = null; this.fehlt = false;
       this.status = this.starte(name, args, raus, b.woerter[0]) | 0;
+      this.nachtrag();
       if (schreiber) schreiber.zu();
       this.umgeleitet = false;
       this.melde(name, args, b, schreiber && schreiber.pfad);
@@ -269,7 +277,7 @@
     /* Startet einen Befehl und liefert den Rückgabewert (0 = in Ordnung). */
     starte(name, args, raus, wort) {
       if (name === undefined || (name === '' && !(wort && wort.zitiert))) return 0;
-      const fehler = (t) => this.aus(t);
+      const fehler = (t) => { if (/no such file or directory/i.test(t)) this.fehlt = true; this.aus(t); };
       if (name.includes('/')) {
         const r = this.suche(name);
         if (r.fehler) { fehler(`zsh: ${{ ENOENT: 'no such file or directory', ENOTDIR: 'not a directory', EACCES: 'permission denied' }[r.fehler]}: ${name}\n`); return r.fehler === 'EACCES' ? 126 : 127; }

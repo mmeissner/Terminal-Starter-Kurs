@@ -1,6 +1,6 @@
 /* Spielt eine Mac-Aufnahme im Emulator nach. Ergebnis je Befehl: gleich, kurs (bewusster Kurshinweis) oder anders. */
 const K = require('./lade.cjs');
-const DATUM = /( ?\d{1,2} (Jan|Feb|Mär|Mrz|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez) +(\d\d:\d\d|\d{4})|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) +\d{1,2} +(\d\d:\d\d|\d{4}))/g;
+const DATUM = /( *\d{1,2} (Jan|Feb|Mär|Mrz|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez) +(\d\d:\d\d|\d{4})| *(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) +\d{1,2} +(\d\d:\d\d|\d{4}))/g;
 const norm = (s) => s.replace(DATUM, ' <DATUM>').replace(/\r/g, '').replace(/[ \t]+$/gm, '').trimEnd();
 exports.K = K;
 exports.vergleiche = (aufnahme, passwort) => {

@@ -122,17 +122,19 @@
       if (r.k.typ === 'd' && !o.d) ordner.push({ k: r.k, name: z }); else dateien.push({ k: r.k, name: z });
     }
     const zeige = (liste, summeZeigen) => (o.l ? lang(sh, liste, o, summeZeigen) : o['1'] ? liste.map((x) => x.name + '\n').join('') : spalten(sh, liste.map((x) => x.name)));
-    let text = dateien.length ? zeige(dateien, false) : '';
+    let text = dateien.length ? zeige(dateien, false) : '', auszug = false;
     ordner.forEach((x, i) => {
       if (text || i) text += '\n';
       if (ziele.length > 1) text += x.name + ':\n';
       if (!fs.darf(x.k, 'r', sh.root)) { raus(text); text = ''; fehler(`ls: ${ziele.length > 1 || x.name !== '.' ? x.name : '.'}: Permission denied\n`); status = 1; return; }
       const alle = [...x.k.kinder.values()].filter((k) => o.a || o.A || k.name[0] !== '.').map((k) => ({ k, name: k.name }));
       alle.sort((a, b) => K.vergleicheNamen(a.name, b.name));
+      if (fs.istAuszug(x.k) || (x.k === fs.wurzel && (o.a || o.A))) auszug = true;
       if (o.a) alle.unshift({ k: x.k, name: '.' }, { k: x.k.eltern, name: '..' });
       text += o.l ? lang(sh, alle, o, true) : zeige(alle, false);
     });
     raus(text);
+    if (auszug) sh.kurs(K.TEXT.auszug);
     return status;
   };
 
@@ -163,8 +165,8 @@
     const t = [];
     for (const x of voll.split('/')) { if (x === '' || x === '.') continue; if (x === '..') t.pop(); else t.push(x); }
     const pfad = '/' + t.join('/');
-    const r = sh.suche(ziel === typ && ziel[0] !== '/' ? voll : ziel, { root: false });
-    const f = r.fehler || (r.k.typ !== 'd' ? 'ENOTDIR' : !sh.fs.darf(r.k, 'x', false) ? 'EACCES' : null);
+    const r = sh.suche(ziel === typ && ziel[0] !== '/' ? voll : ziel);
+    const f = r.fehler || (r.k.typ !== 'd' ? 'ENOTDIR' : !sh.fs.darf(r.k, 'x', sh.root) ? 'EACCES' : null);
     if (f) { fehler(`cd: ${{ ENOENT: 'no such file or directory', ENOTDIR: 'not a directory', EACCES: 'permission denied', ELOOP: 'too many levels of symbolic links' }[f]}: ${typ}\n`); return 1; }
     const neu = sh.suche(pfad);
     if (sh.root) return 0; // "sudo cd" wechselt nur in einem eigenen kleinen Programm den Ordner
@@ -220,7 +222,7 @@
   };
 
   befehle.man = (sh, args, raus, fehler) => {
-    if (!args.length) { fehler("What manual page do you want?\nFor example, try 'man man'.\n"); return 1; }
+    if (!args.length) { sh.kurs(K.TEXT.manOhne); return 1; }
     if (args[0][0] === '-') { sh.kurs(K.TEXT.option('man', args[0].replace(/^-+/, ''))); return 1; }
     const n = args[args.length - 1];
     const s = K.HANDBUCH[n];
@@ -477,7 +479,7 @@
       fehler(K.SUDO_FRAGE); sh.modus = 'passwort';
       sh.warte = (z) => {
         sh.aus('\n');
-        if (z === K.PASSWORT) { sh.status = los(); sh.ereignis('sudo', { args, status: sh.status }); return; }
+        if (z === K.PASSWORT) { sh.status = los(); sh.nachtrag(); sh.ereignis('sudo', { args, status: sh.status }); return; }
         if (++versuche >= 3) { fehler(`sudo: 3 incorrect password attempts\n`); sh.status = 1; return; }
         fehler('Sorry, try again.\n'); frage();
       };
