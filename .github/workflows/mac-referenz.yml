@@ -1,0 +1,20 @@
+name: Mac-Referenz aufnehmen
+on:
+  workflow_dispatch:
+  push:
+    paths: ['test/mac/**', '.github/workflows/mac-referenz.yml']
+permissions:
+  contents: read
+jobs:
+  aufnahme:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash test/mac/oberflaeche.sh ausgabe/oberflaeche
+      - run: sudo -v && python3 test/mac/aufnahme.py ausgabe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-referenz
+          path: ausgabe

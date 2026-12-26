@@ -1,0 +1,258 @@
+## Orientierung
+whoami
+date
+pwd
+echo Hallo
+hallo
+Pwd
+WHOAMI
+sw_vers
+echo $SHELL
+echo $PATH
+cat /etc/zshrc
+ls
+ls -a
+ls -l
+ls -la
+ls -al
+ls -lh
+ls -A
+ls -1
+ls gibtsnicht
+ls -y
+ls --help
+ls Documents
+ls -l Documents
+ls /
+ls -l /
+ls -a /
+ls /Users
+ls -l /Users
+ls /Applications
+ls /System
+ls /System/Applications
+ls /System/Applications/Utilities
+ls /Volumes
+ls -l /Volumes
+ls ..
+ls .
+ls ~
+ls -d Documents
+ls Documents Downloads
+## cd
+cd Documents
+pwd
+cd ..
+cd Gibtsnicht
+cd documents
+pwd
+cd
+cd -
+cd ~
+cd ~/Downloads
+cd -
+cd /
+pwd
+cd ..
+pwd
+cd Users
+cd /Users/alex/Documents
+cd ../Downloads
+pwd
+cd ../..
+pwd
+cd ~
+cd Documents Downloads
+cd a b c
+cd ~root
+cd ~gibtsnicht
+cd /Users/alex/Documents/..
+pwd
+cd .
+## Leerzeichen
+mkdir Meine Fotos
+ls -l
+rmdir Meine Fotos
+mkdir "Meine Fotos"
+ls
+ls -l
+cd Meine Fotos
+cd Meine\ Fotos
+cd ..
+cd 'Meine Fotos'
+cd "Meine Fotos"
+cd ~
+ls "Meine Fotos"
+## Dateien
+mkdir
+mkdir Projekt
+mkdir Projekt
+mkdir a/b/c
+mkdir -p a/b/c
+ls a
+mkdir Eins Zwei
+touch
+touch notiz.txt
+ls -l notiz.txt
+cat notiz.txt
+cat gibtsnicht
+cat Projekt
+echo Hallo Welt > notiz.txt
+cat notiz.txt
+echo "Zweite  Zeile" > notiz.txt
+cat notiz.txt
+echo Hallo   Welt
+echo 'Hallo   Welt'
+echo
+echo -n Hallo
+echo >> notiz.txt
+cat notiz.txt
+cp
+cp notiz.txt
+cp notiz.txt kopie.txt
+cp notiz.txt Projekt
+ls Projekt
+cp gibtsnicht.txt neu.txt
+cp Projekt Projekt2
+cp -r Projekt Projekt2
+cp -R Projekt Projekt3
+ls Projekt2 Projekt3
+cp notiz.txt gibtsnicht/x.txt
+cp notiz.txt notiz.txt
+cp a b c
+mv
+mv kopie.txt
+mv kopie.txt umbenannt.txt
+mv umbenannt.txt Projekt
+mv gibtsnicht neu
+mv Projekt/umbenannt.txt .
+mv umbenannt.txt gibtsnicht/x.txt
+mv umbenannt.txt Projekt/neu.txt
+ls -l Projekt
+rm
+rm Projekt/neu.txt
+rm gibtsnicht
+rm Projekt
+rmdir Projekt
+rm -r Projekt
+rm -d Eins
+rmdir Zwei
+rm -r Projekt2 Projekt3
+rm -r a
+ls
+ls -l
+ls *.txt
+ls *.xyz
+open gibtsnicht.txt
+open
+## Programme
+which ls
+which cd
+which pwd
+which echo
+which whoami
+which open
+which claude
+which gibtsnicht
+which man
+which which
+type cd
+type ls
+ls /bin
+ls -l /bin/ls
+file /bin/ls
+ls /usr/bin/whoami /usr/bin/which /usr/bin/open /usr/bin/man
+/bin/pwd
+/bin/ls
+man ls | col -b | head -60
+man gibtsnicht
+man
+man whoami | col -b
+man pwd | col -b
+man cd | col -b | head -20
+man mkdir | col -b
+mkdir --help
+whoami --help
+whoami -x
+pwd -x
+date -x
+cp --help
+rm --help
+open --help
+## Alles ist eine Datei
+tty
+ls -l /dev/null
+ls -l /dev/disk0
+ls -l /dev/zero /dev/random
+ls -l /dev/tty
+ls /dev
+ls -l /dev/ttys000
+ls -l /dev/ttys001
+cat /dev/null
+echo Hallo > /dev/null
+echo Hallo > $(tty)
+echo Hallo > /dev/ttys000
+echo Hallo > /dev/disk0
+cat /dev/disk0
+ls -l /dev | head -30
+cd /dev
+cd /dev/null
+cd ~
+cd /System/Applications/Utilities/Terminal.app
+ls
+ls Contents
+ls -l Contents
+ls Contents/MacOS
+cd ~
+ls /System/Applications/Utilities/Terminal.app
+ls -ld /System/Applications/Utilities/Terminal.app
+ls -l /tmp
+ls -l /etc
+ls -ld /tmp /etc /var
+ls -l /Volumes
+file /dev/null
+file notiz.txt
+file Documents
+## Rechte
+id
+groups
+ls -l notiz.txt
+ls -ld Documents
+ls -ld /etc/hosts
+cat /etc/sudoers
+ls -l /etc/sudoers
+ls /var/root
+cat /private/var/root/x
+touch /test.txt
+mkdir /Neu
+touch /etc/test.txt
+mkdir /System/Neu
+mkdir /Library/Kurs
+touch /Library/Kurs.txt
+ls -ld /Library /Applications /Users/Shared
+sudo
+PW sudo ls /var/root
+sudo whoami
+PW sudo whoami
+sudo mkdir /Neu
+sudo mkdir /System/Neu
+sudo cat /etc/sudoers | head -5
+sudo -k
+PW sudo ls /private/var/root
+sudo touch /etc/kurs.txt
+ls -l /etc/kurs.txt
+sudo rm /etc/kurs.txt
+sudo gibtsnicht
+sudo cd /var/root
+## Tasten
+CTRLC cat
+CTRLC sleep 100
+CTRLC cat /dev/random
+ls -lah
+ls -t
+ls -R Documents
+ls -lt
+echo ~
+echo ~/Documents
+echo $HOME
+ls Doc

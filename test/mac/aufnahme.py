@@ -1,0 +1,100 @@
+"""Nimmt echte Terminal-Ausgaben auf einem Mac auf (Referenz fuer den Emulator).
+
+Laeuft nur in GitHub Actions auf macOS. Legt dort einen Benutzer "alex" an,
+startet dessen normale zsh in einem Pseudo-Terminal und schreibt zu jedem Befehl
+die Ausgabe nach JSON.
+"""
+import fcntl, json, os, pty, re, select, struct, subprocess, sys, termios, time
+
+ZIEL = sys.argv[1]
+os.makedirs(ZIEL, exist_ok=True)
+PW = "Kurs-2027-xyz"
+
+
+def sh(cmd):
+    r = subprocess.run(cmd, shell=True, capture_output=True, text=True, errors="replace")
+    return (r.stdout + r.stderr).strip()
+
+
+print(sh(f"sudo sysadminctl -addUser alex -fullName Alex -password {PW} -admin"))
+print(sh("sudo createhomedir -c -u alex"))
+print(sh("sudo scutil --set HostName MacBook-Pro; hostname"))
+
+PROMPT = re.compile(r"alex@MacBook-Pro [^\n%]* % $")
+ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b[=>]|\x1b\][^\x07]*\x07")
+
+
+class Sitzung:
+    def __init__(self, zle):
+        self.pid, self.fd = pty.fork()
+        if self.pid == 0:
+            os.execvp("sudo", ["sudo", "-u", "alex", "-i"])
+        fcntl.ioctl(self.fd, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
+        self.start = self.lies()
+        if not zle:
+            self.tippe("unsetopt zle prompt_sp prompt_cr\n")
+
+    def lies(self, timeout=20, prompt=True, ruhe=None):
+        buf, ende, letzte = b"", time.time() + timeout, time.time()
+        while time.time() < ende:
+            r, _, _ = select.select([self.fd], [], [], 0.2)
+            if r:
+                try:
+                    d = os.read(self.fd, 65536)
+                except OSError:
+                    break
+                buf += d
+                letzte = time.time()
+            text = ANSI.sub("", buf.decode("utf-8", "replace")).replace("\r\n", "\n")
+            if prompt and not r and PROMPT.search(text):
+                break
+            if ruhe and time.time() - letzte > ruhe:
+                break
+        return buf.decode("utf-8", "replace")
+
+    def tippe(self, s, **k):
+        os.write(self.fd, s.encode())
+        return self.lies(**k)
+
+    def befehl(self, cmd):
+        roh = self.tippe(cmd + "\n")
+        t = ANSI.sub("", roh).replace("\r\n", "\n")
+        t = PROMPT.sub("", t)
+        if t.startswith(cmd + "\n"):
+            t = t[len(cmd) + 1:]
+        return t
+
+
+faelle = open(os.path.join(os.path.dirname(__file__), "faelle.txt"), encoding="utf-8").read().splitlines()
+s = Sitzung(zle=False)
+aus = []
+for z in faelle:
+    if not z.strip() or z.startswith("##"):
+        continue
+    if z.startswith("PW "):  # Befehl mit Passwortabfrage
+        cmd = z[3:]
+        a = s.tippe(cmd + "\n", timeout=8, ruhe=2)
+        b = ""
+        if "assword" in a:
+            b = s.tippe(PW + "\n")
+        aus.append({"cmd": cmd, "vor_passwort": a, "nach_passwort": b})
+    elif z.startswith("CTRLC "):
+        cmd = z[6:]
+        a = s.tippe(cmd + "\n", timeout=2, prompt=False)
+        b = s.tippe("\x03")
+        aus.append({"cmd": cmd, "vor_ctrl_c": a, "nach_ctrl_c": b})
+    else:
+        aus.append({"cmd": z, "out": s.befehl(z)})
+json.dump(aus, open(f"{ZIEL}/befehle.json", "w"), ensure_ascii=False, indent=1)
+
+# Tab-Vervollstaendigung und Prompt mit eingeschaltetem Zeileneditor, roh
+t = Sitzung(zle=True)
+tabs = {"anmeldung": t.start}
+for name, tasten in {
+    "cd Doc<Tab>": "cd Doc\t", "cd Do<Tab>": "cd Do\t", "cd Do<Tab><Tab>": "cd Do\t\t",
+    "ls Lib<Tab>": "ls Lib\t", "cd xyz<Tab>": "cd xyz\t", "cd /App<Tab>": "cd /App\t",
+    "who<Tab>": "who\t", "whoa<Tab>": "whoa\t", "cat Mein<Tab>": "cat Mein\t", "Text<Ctrl-C>": "ls Docu",
+}.items():
+    tabs[name] = t.tippe(tasten, timeout=4, ruhe=1.5, prompt=False)
+    tabs[name + " danach ^C"] = t.tippe("\x03", timeout=4, ruhe=1)
+json.dump(tabs, open(f"{ZIEL}/tasten.json", "w"), ensure_ascii=False, indent=1)
