@@ -69,13 +69,17 @@ class Sitzung:
     def befehl(self, cmd):
         roh = self.tippe(cmd + "\n")
         t = ANSI.sub("", roh).replace("\r\n", "\n")
+        m = PROMPT.search(t)
+        self.prompt = m.group(0) if m else None
         t = PROMPT.sub("", t)
         if t.startswith(cmd + "\n"):
             t = t[len(cmd) + 1:]
         return t
 
 
-faelle = open(os.path.join(os.path.dirname(__file__), "faelle.txt"), encoding="utf-8").read().splitlines()
+faelle = []
+for datei in ("faelle.txt", "faelle2.txt"):
+    faelle += open(os.path.join(os.path.dirname(os.path.abspath(__file__)), datei), encoding="utf-8").read().splitlines()
 s = Sitzung(zle=False)
 aus = []
 for z in faelle:
@@ -96,7 +100,7 @@ for z in faelle:
         b = s.tippe("\x03")
         aus.append({"cmd": cmd, "vor_ctrl_c": a, "nach_ctrl_c": b})
     else:
-        aus.append({"cmd": z, "out": s.befehl(z)})
+        aus.append({"cmd": z, "out": s.befehl(z), "prompt": s.prompt})
 json.dump(aus, open(f"{ZIEL}/befehle.json", "w"), ensure_ascii=False, indent=1)
 
 # Tab-Vervollstaendigung und Prompt mit eingeschaltetem Zeileneditor, roh
@@ -110,3 +114,22 @@ for name, tasten in {
     tabs[name] = t.tippe(tasten, timeout=4, ruhe=1.5, prompt=False)
     tabs[name + " danach ^C"] = t.tippe("\x03", timeout=4, ruhe=1)
 json.dump(tabs, open(f"{ZIEL}/tasten.json", "w"), ensure_ascii=False, indent=1)
+
+# Handbuchseite im Blaetterprogramm, Fortsetzungszeile und Abmeldung, roh
+u = Sitzung(zle=True)
+roh = {}
+for name, tasten in {
+    "man whoami": "man whoami\n", "man Leertaste": " ", "man q": "q",
+    "man ls": "man ls\n", "man ls Leertaste": " ", "man ls q": "q",
+    "offenes Anfuehrungszeichen": "echo 'offen\n", "weiter": "zu'\n",
+    "doppelt offen": "echo \"offen\n", "abbruch": "\x03",
+    "Pfeil hoch": "\x1b[A", "Pfeil hoch 2": "\x1b[A", "Pfeil runter": "\x1b[B", "abbruch 2": "\x03",
+    "clear": "clear\n", "Ctrl-L": "\x0c", "exit": "exit\n",
+}.items():
+    roh[name] = u.tippe(tasten, timeout=4, ruhe=1, prompt=False)
+json.dump(roh, open(f"{ZIEL}/roh.json", "w"), ensure_ascii=False, indent=1)
+for m in "ls cat cp mv rm mkdir rmdir pwd echo date touch which whoami tty clear man open sudo cd".split():
+    open(f"{ZIEL}/man-{m}.txt", "w").write(sh(f"MANWIDTH=80 man {m} | col -bx"))
+open(f"{ZIEL}/alle-befehle.txt", "w").write(sh("ls /bin /usr/bin /sbin /usr/sbin"))
+open(f"{ZIEL}/zsh-eingebaut.txt", "w").write(sh("zsh -fc 'print -l ${(k)builtins} ${(k)reswords}'"))
+open(f"{ZIEL}/zshrc_Apple_Terminal.txt", "w").write(sh("cat /etc/zshrc_Apple_Terminal"))

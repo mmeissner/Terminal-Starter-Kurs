@@ -1,0 +1,156 @@
+cd
+Documents
+Documents/
+./Documents
+..
+~
+/
+/Users/alex/Documents
+/gibtsnicht
+./gibtsnicht
+Desktop/Notiz.txt
+~/Documents
+ls-l
+ls -l-a
+cd..
+cd ...
+cd /tmp
+pwd
+pwd -P
+cd ..
+cd /Users
+cd /usr
+cd /usr/bin
+cd /etc
+cd
+cd "/Volumes/USB-Stick"
+cd "/Volumes/Macintosh HD"
+pwd
+cd Users
+cd
+cd /System/Applications/Utilities
+cd /Applications/Google Chrome.app
+cd "/Applications/Google Chrome.app"
+ls
+ls -l
+cd
+ls -d /Applications/*.app | head -3
+ls /Applications/Utilities
+ls -la /Applications/Utilities
+ls -ld /Applications/Safari.app
+ls -l /System/Applications/Chess.app/Contents
+ls -l /System/Applications/Calculator.app/Contents
+ls -a /System/Applications/Utilities/Terminal.app
+ls -la ..
+ls -l /System
+ls -l /usr
+ls -l /private
+ls -l /Library | head
+ls -a /Users
+ls -la /Volumes
+ls -l /home
+ls -ld Library Public "Public/Drop Box"
+ls Library
+ls -l Public
+hostname
+echo Hallo > Desktop
+echo Hallo > ~
+echo Hallo > ~/Desktop/neu.txt
+cat ~/Desktop/neu.txt
+echo Neu > ~/Desktop/neu.txt
+rm ~/Desktop/neu.txt
+rm -rf gibtsnicht
+rm -f gibtsnicht
+rm -r gibtsnicht
+rm -R gibtsnicht
+rm -x
+cp -x9 a b
+mv -q a b
+mkdir -q a
+rmdir -q a
+rmdir
+touch -q a
+open -q a
+open -a
+open -a Safari gibtsnicht.txt
+which -q ls
+tty -q
+clear -q
+date -q
+sudo -q
+man -q
+cat -q x
+echo -q
+pwd -L
+cd Documents/Einkaufsliste.txt
+cat Documents/
+cat Documents/Einkaufsliste.txt/
+ls Documents/Einkaufsliste.txt/
+ls Documents/Einkaufsliste.txt
+ls -l Documents/Einkaufsliste.txt
+mkdir Documents
+mkdir Test1 Documents Test2
+ls -d Test1 Test2
+rmdir Test1 Test2
+mkdir -p Documents/Briefe
+mkdir ~/Desktop/Neu
+rmdir ~/Desktop/Neu/
+touch Documents
+cp Documents/Einkaufsliste.txt Documents/Briefe
+ls Documents/Briefe
+cp Documents/Einkaufsliste.txt Documents/Briefe/
+rm Documents/Briefe/Einkaufsliste.txt
+cp -R Documents Documents
+rm -r Documents/Documents
+mv Documents Documents
+mv Documents Documents/Briefe
+mv Desktop/Notiz.txt Desktop/Notiz.txt
+mv Documents/Rezepte Desktop
+ls Desktop
+mv Desktop/Rezepte Documents
+mv Documents/Einkaufsliste.txt Documents/einkaufsliste.txt
+ls Documents
+mv Documents/einkaufsliste.txt Documents/Einkaufsliste.txt
+cp gibtsnicht auchnicht Documents
+cp Documents/Einkaufsliste.txt gibtsnicht Desktop
+rm Desktop/Einkaufsliste.txt
+ls *
+ls D*
+ls Documents/*.txt
+ls ?ocuments
+echo *
+echo D*
+echo Hallo!
+echo Mama's Kuchen'
+echo Wie geht es?
+echo Hallo?
+echo (Hallo)
+echo "Er sagte \"Hallo\""
+echo a\ b
+echo a\\b
+echo 'a\b'
+echo "a\nb"
+echo -e "a\nb"
+echo -- a
+echo # Kommentar
+echo $GIBTSNICHT
+echo "$HOME"
+echo ~alex
+echo ~/
+echo "~"
+echo =ls
+ls Pictures/Urlaub*
+ls -y
+ls -ö
+ls -l -a -h Desktop
+ls Desktop -l
+ls -- Desktop
+which ls cd gibtsnicht
+which -s ls
+man
+man gibtsnicht
+man clear | head -5
+whoami | cat
+date -u
+ls -l@ Documents
+ls -le Documents

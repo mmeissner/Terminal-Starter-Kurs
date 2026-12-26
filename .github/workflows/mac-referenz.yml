@@ -8,7 +8,7 @@ permissions:
 jobs:
   aufnahme:
     runs-on: xcode-27
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: bash test/mac/oberflaeche.sh ausgabe/oberflaeche
