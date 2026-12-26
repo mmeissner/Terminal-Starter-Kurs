@@ -36,4 +36,4 @@ node test/browser/chromium.mjs    # ganzen Kurs im Browser durchgehen (braucht P
 
 Neue Aufgaben gehören ans Ende der letzten Lektion oder in eine neue Lektion am Schluss. Sonst passen alte Übertragungscodes nicht mehr.
 
-GitHub prüft jede Änderung zusätzlich in Safari, Chrome und im iPhone-Simulator auf einem Mac mit macOS 27.
+GitHub prüft jede Änderung zusätzlich in Safari und Chrome auf Macs mit macOS 26 und 27 und in Safari auf zwei iPhones im Simulator.
