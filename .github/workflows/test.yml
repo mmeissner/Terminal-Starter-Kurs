@@ -32,6 +32,7 @@ jobs:
         run: |
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
           xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+          xcrun simctl openurl "$id" about:blank || true; sleep 15 # Safari einmal starten, sonst findet der Test es nicht rechtzeitig
       - run: |
           python3 -m http.server 8123 --directory docs >/dev/null 2>&1 &
           sleep 1

@@ -5,7 +5,8 @@ const schlaf = (ms) => new Promise((r) => setTimeout(r, ms)), B = 'http://127.0.
 const dienst = spawn('/usr/bin/safaridriver', ['-p', '4705'], { stdio: 'inherit' });
 const ruf = async (m, p, b) => { const j = await (await fetch(B + p, { method: m, headers: { 'content-type': 'application/json' }, body: b ? JSON.stringify(b) : m === 'POST' ? '{}' : undefined })).json(); if (j.value && j.value.error) throw new Error(j.value.error + ': ' + j.value.message); return j.value; };
 for (const bis = Date.now() + 150000; Date.now() < bis;) { try { await ruf('GET', '/status'); break; } catch (e) { await schlaf(500); } }
-const s = await ruf('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } }), S = '/session/' + s.sessionId;
+let s; for (let i = 1; !s; i++) { try { s = await ruf('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } }); } catch (e) { console.log(`Versuch ${i}: ${e.message}`); if (i === 4) { dienst.kill(); process.exit(1); } await schlaf(5000); } }
+const S = '/session/' + s.sessionId;
 console.log(JSON.stringify(s.capabilities));
 const js = (f, ...w) => ruf('POST', S + '/execute/sync', { script: `return (${f}).apply(null, arguments)`, args: w });
 const el = async (css) => (await ruf('POST', S + '/element', { using: 'css selector', value: css }))[ID];
