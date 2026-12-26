@@ -53,19 +53,27 @@
         el('div', { class: 'fenster-kopf' }, el('span', { class: 'ampel', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), this.titel, el('span', { class: 'fenster-art' }, 'Finder')),
         el('div', { class: 'finder-flaeche', tabindex: '0', role: 'group', 'aria-label': 'Ordnerinhalt' }, this.liste), el('div', { class: 'finder-fuss' }, this.pfad, this.auf));
       this.bekannt = null; this.ort = null;
+      this.liste.addEventListener('click', (e) => { // Klicken führt hier nirgendwohin: sagen, wie es im Terminal geht
+        const li = e.target.closest('li'); if (!li || !li.dataset.echt) return;
+        this.pfad.classList.add('rat'); this.pfad.textContent = li.dataset.ordner ? `Dieses Fenster zeigt nur mit. Im Terminal kommst du mit cd ${li.dataset.echt} hinein.` : `Dieses Fenster zeigt nur mit. Im Terminal heißt diese Datei ${li.dataset.echt}`;
+        clearTimeout(this.uhr); this.uhr = setTimeout(() => this.wo(), 4500);
+      });
+    }
+    wo() {
+      const p = [], fs = this.fs; for (let x = this.ort; ; x = x.eltern) { p.unshift(K.findername(fs, x)); if (x.eltern === x) break; }
+      this.pfad.classList.remove('rat'); clearTimeout(this.uhr);
+      this.pfad.replaceChildren(...p.flatMap((n, i) => [i ? el('span', { class: 'pfeil', 'aria-hidden': 'true' }, ' › ') : null, el('span', {}, n)]).filter(Boolean));
     }
     klappe(zu) { const offen = zu === undefined ? !this.e.classList.contains('offen') : !zu; this.e.classList.toggle('offen', offen); this.auf.textContent = offen ? 'Ordner einklappen' : 'Ordner zeigen'; this.auf.setAttribute('aria-expanded', String(offen)); }
     zeige(sh) {
       const fs = sh.fs, k = sh.cwd, inhalt = K.finderinhalt(fs, k);
       this.titel.textContent = K.findername(fs, k);
-      const p = []; for (let x = k; ; x = x.eltern) { p.unshift(K.findername(fs, x)); if (x.eltern === x) break; }
-      this.pfad.replaceChildren(...p.flatMap((n, i) => [i ? el('span', { class: 'pfeil', 'aria-hidden': 'true' }, ' › ') : null, el('span', {}, n)]).filter(Boolean));
       const ids = new Set((inhalt || []).map((x) => x.k.id));
       const gleicherOrt = this.ort === k;
-      this.liste.replaceChildren(...(inhalt || []).map(({ k: x, name }) => el('li', { class: gleicherOrt && this.bekannt && !this.bekannt.has(x.id) ? 'neu' : null }, el('span', { class: 'symbol', html: SVG[symbol(x)] }), el('span', { class: 'name' }, name))));
+      this.liste.replaceChildren(...(inhalt || []).map(({ k: x, name }) => el('li', { 'data-echt': /[\s]/.test(x.name) ? `"${x.name}"` : x.name, 'data-ordner': x.typ === 'd' && 'ja', class: gleicherOrt && this.bekannt && !this.bekannt.has(x.id) ? 'neu' : null }, el('span', { class: 'symbol', html: SVG[symbol(x)] }), el('span', { class: 'name' }, name))));
       if (!inhalt || !inhalt.length) this.liste.replaceChildren(el('li', { class: 'leer' }, inhalt ? 'Dieser Ordner ist leer.' : 'Diesen Ordner darfst du nicht ansehen.'));
       if (!gleicherOrt) { this.liste.parentElement.scrollTop = 0; if (this.ort && !ruhig()) this.liste.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 260 }); }
-      this.ort = k; this.bekannt = ids;
+      this.ort = k; this.fs = fs; this.bekannt = ids; this.wo();
     }
   }
 
@@ -80,7 +88,8 @@
     constructor(o) {
       this.o = Object.assign({ melde() {}, still: false }, o);
       this.titel = el('span', { class: 'fenster-titel' });
-      this.log = el('div', { class: 't-log', role: 'log', 'aria-live': o.still ? 'off' : 'polite', 'aria-label': 'Ausgabe des Terminals' });
+      this.log = el('div', { class: 't-log', role: 'group', 'aria-label': 'Ausgabe des Terminals' });
+      this.ansage = el('div', { class: 'nur-vorlesen', role: 'status' }); // Vorleseprogramme bekommen nur die neue Ausgabe
       this.unten = el('div', { class: 't-unten' });
       this.prompt = el('span', { class: 't-prompt', 'aria-hidden': 'true' });
       this.feld = el('textarea', { class: 't-feld', rows: '1', autocapitalize: 'none', autocorrect: 'off', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'send', 'aria-label': 'Befehl eingeben', inputmode: 'text', 'data-gramm': 'false', 'data-1p-ignore': true, 'data-lpignore': 'true' });
@@ -90,7 +99,7 @@
       this.leiste = el('div', { class: 't-tasten', role: 'toolbar', 'aria-label': 'Zusatztasten' });
       this.e = el('section', { class: 'fenster terminal', 'aria-label': 'Übungs-Terminal' },
         el('div', { class: 'fenster-kopf' }, el('span', { class: 'ampel', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), this.titel, el('span', { class: 'fenster-art' }, 'Terminal')),
-        this.flaeche, o.still ? null : this.leiste);
+        this.flaeche, o.still ? null : this.ansage, o.still ? null : this.leiste);
       this.mass = el('span', { class: 't-mass', 'aria-hidden': 'true' }, '0'.repeat(50)); this.flaeche.append(this.mass);
       this.k = new K.Konsole({ breite: () => this.masse().b, hoehe: () => this.masse().h, melde: (e) => this.o.melde(e), neu: () => this.zeige() });
       if (o.still) { this.feld.disabled = true; this.feld.tabIndex = -1; }
@@ -175,7 +184,13 @@
       if (f.value !== k.zeile) f.value = k.zeile;
       if (document.activeElement === f) f.setSelectionRange(k.cursor, k.cursor);
       this.einzug();
-      this.flaeche.scrollTop = this.flaeche.scrollHeight;
+      this.sage(); this.flaeche.scrollTop = this.flaeche.scrollHeight;
+    }
+    sage() {
+      const c = this.k.sh.claude, a = this.k.ausgabe; let t = '';
+      if (c) { const z = c.zeilen[c.zeilen.length - 1]; t = c.dialog ? [c.dialog.titel, c.dialog.frage, 'Ausgewählt: ' + (c.dialog.wahl[c.dialog.i] || '')].filter(Boolean).join('. ') : (z && z.art !== 'ich' ? z.text : '') + ' ' + K.CLAUDE_MODI[c.modus].zeile; }
+      else { let i = a.length; while (i > 0 && a[i - 1].art !== 'prompt') i--; t = a.slice(i).map((x) => x.text).join(''); }
+      t = t.trim().slice(0, 1200); if (this.ansage.textContent !== t) this.ansage.textContent = t;
     }
     /* Endet die Ausgabe ohne Zeilenumbruch ("Password:"), gehört das Ende in die Eingabezeile. */
     haengendes() {

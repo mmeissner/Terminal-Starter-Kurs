@@ -6,12 +6,13 @@
 <title>Terminal-Starter-Kurs</title>
 <meta name="description" content="Lerne das Terminal deines Mac kennen: 15 kurze Lektionen mit einem Übungs-Terminal im Browser.">
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23007C92'/%3E%3Cpath d='M8 10l6 6-6 6' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 22h7' stroke='%23FFB067' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>/* Farben: Bondi-Blau und Mandarine vom iMac G3, dazu Nebel, Tinte und Limette */
 :root {
-  --bondi: #007c92; --bondi-tief: #00606f; --mandarine: #e8700a; --limette: #5e9f1b; --limette-text: #3b6d0e; --rot: #b3261e;
+  --bondi: #007387; --bondi-tief: #005c6b; --mandarine: #e8700a; --limette: #5e9f1b; --limette-text: #3b6d0e; --rot: #b3261e;
   --tinte: #12262b; --leise: #4b6066; --nebel: #eef3f4; --papier: #fff; --linie: #cfdadd; --flaeche: #f6f9fa; --code: #e4eef0;
   --streif: #e6eef0; --fenster: #fff; --kopf: #eceff0; --kopf-text: #3c4c51; --rand: #0000002e;
   --t-grund: #fff; --t-text: #000; --t-leise: #5d6b70; --t-kurs: #e2f1f4; --t-kurs-rand: #007c92; --modus: #8a5a00;
@@ -40,6 +41,7 @@ button { cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--mandarine); outline-offset: 2px; border-radius: 4px; }
 main:focus { outline: none; }
 .nur-schmal { display: none !important; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre-wrap; }
 .sprung { position: absolute; left: -999px; top: 0; z-index: 30; background: var(--papier); padding: .6rem 1rem; }
 .sprung:focus { left: .5rem; top: .5rem; }
 
@@ -175,6 +177,7 @@ kbd { display: inline-block; font: 600 .85em/1.4 var(--text); min-width: 1.7em; 
 @keyframes neu { 0% { background: color-mix(in srgb, var(--mandarine) 45%, transparent); transform: scale(.85); } 25% { transform: scale(1); } 100% { background: transparent; } }
 .finder-fuss { flex: none; display: flex; align-items: center; border-top: 1px solid var(--rand); padding: .3rem .8rem; font-size: .86rem; color: var(--kopf-text); min-height: 2rem; }
 .finder-pfad { flex: 1; min-width: 0; line-height: 1.35; }
+.finder-pfad.rat { color: var(--bondi); font-weight: 600; }
 .finder-pfad span:last-child { font-weight: 650; }
 .finder-auf { display: none; }
 
@@ -1723,9 +1726,6 @@ Options:
                                         'fable', 'opus', or 'sonnet') or a
                                         model's full name.
   --permission-mode <mode>              Permission mode to use for the session
-                                        (choices: "acceptEdits", "auto",
-                                        "bypassPermissions", "manual",
-                                        "dontAsk", "plan")
   -p, --print                           Print response and exit (useful for
                                         pipes).
   -r, --resume [value]                  Resume a conversation by session ID or
@@ -2338,9 +2338,8 @@ Options:
         W('fall3a', 'Die App kam als Anhang einer Mail, die du nicht erwartet hast. Was tust du?', { wahl: [['In den Papierkorb legen', 'Richtig. Unbekannte Quelle und keine Prüfung: weg damit.', true], ['In den Systemeinstellungen erlauben', 'Bitte nicht. Genau so kommt Schadsoftware auf einen Mac.']] }),
         W('fall3b', 'Eine Freundin hat die App selbst geschrieben. Du hast sie angerufen, und sie bestätigt, dass die Datei von ihr ist. Was kannst du tun?', { wahl: [['Auf „Fertig“ klicken und die App bewusst erlauben', 'Ja, das ist vertretbar. Du hast die Quelle auf einem anderen Weg geprüft. Wie das geht, steht gleich darunter.', true], ['Gatekeeper ganz abschalten', 'Nein. Dann wäre dein Mac bei jeder App ungeschützt. Eine einzelne Ausnahme reicht.']] }),
         T(`<h3>So erlaubst du eine einzelne App</h3>
-<ol><li>Versuch, die App zu öffnen, und klicke im Hinweis auf „Fertig“.</li><li>Klicke oben links auf das Apple-Zeichen und dann auf „Systemeinstellungen“.</li><li>Wähle links „Datenschutz &amp; Sicherheit“ und scrolle nach unten zu „Sicherheit“.</li><li>Dort steht der Name der App. Klicke auf „Dennoch öffnen“.</li><li>Bestätige und gib dein Anmeldepasswort ein.</li></ol>
-<p>Der Knopf ist nur etwa eine Stunde lang da, nachdem du versucht hast, die App zu öffnen. Danach öffnest du sie einfach noch einmal, und er erscheint wieder. Hast du die App erlaubt, startet sie künftig ganz normal mit einem Doppelklick.</p>
-<p>In vielen alten Anleitungen steht, man solle die App mit gedrückter Ctrl-Taste anklicken und „Öffnen“ wählen. Das umgeht die Warnung nicht mehr.</p>`),
+<ol><li>Versuch, die App zu öffnen, und klicke im Hinweis auf „Fertig“.</li><li>Klicke oben links auf das Apple-Zeichen und dann auf „Systemeinstellungen“.</li><li>Wähle links „Datenschutz &amp; Sicherheit“ und scrolle nach unten zu „Sicherheit“.</li><li>Dort steht ein Hinweis mit dem Namen der App. Klicke auf „Dennoch öffnen“. Siehst du zuerst nur „Öffnen“, klicke darauf.</li><li>Der Mac warnt dich noch einmal. Bestätige das Öffnen und gib dein Anmeldepasswort ein.</li></ol>
+<p>Der Knopf ist nur etwa eine Stunde lang da, nachdem du versucht hast, die App zu öffnen. Danach öffnest du sie einfach noch einmal, und er erscheint wieder. Hast du die App erlaubt, startet sie künftig ganz normal mit einem Doppelklick.</p>`),
         W('wo', 'Wo findest du „Dennoch öffnen“?', { wahl: [['Im Warnfenster selbst', 'Dort gibt es nur „In den Papierkorb legen“ und „Fertig“.'], ['In den Systemeinstellungen unter „Datenschutz & Sicherheit“', 'Genau, ganz unten im Abschnitt „Sicherheit“.', true], ['Im App Store', 'Der App Store hat damit nichts zu tun.']] }),
         T(`<h3>Fall 4: Die App ist beschädigt</h3>
 <div class="dialog"><b>„Videoschnitt“ ist beschädigt und kann nicht geöffnet werden.</b><p>Es empfiehlt sich, das Objekt in den Papierkorb zu bewegen.</p></div>
@@ -2381,15 +2380,15 @@ Options:
     /* ------------------------------------------------------------------ 14 */
     {
       id: 'claude-rechte', titel: 'Was Claude darf', kurz: 'Die vier Modi verstehen und Nachfragen beantworten', sim: true,
-      neu: [['auto mode', 'Standard: Claude arbeitet selbstständig, Riskantes wird geprüft und blockiert'], ['manual mode', 'Claude fragt, bevor es etwas ändert'], ['accept edits', 'Claude darf Dateien ändern, fragt aber bei den meisten Befehlen'], ['plan mode', 'Claude macht zuerst einen Plan'], ['Umschalttaste + Tab', 'wechselt den Modus']],
+      neu: [['auto mode', 'Standard: Claude arbeitet selbstständig, was riskant wirkt, wird blockiert'], ['manual mode', 'Claude fragt, bevor es etwas ändert'], ['accept edits', 'Claude darf Dateien im Ordner ändern und löschen, fragt aber bei den meisten anderen Befehlen'], ['plan mode', 'Claude macht zuerst einen Plan'], ['Umschalttaste + Tab', 'wechselt den Modus']],
       vor: (sh) => { sh.fs.neu('d', H + '/Urlaub', sh.fs.wurzel); sh.vertraut = new Set([H + '/Urlaub']); sh.eingabe('cd Urlaub'); },
       inhalt: [
         T(`<p>Claude kann auf deinem Mac dasselbe tun wie du im Terminal. Wie selbstständig es das tut, bestimmst du über den <dfn>Modus</dfn>. Er steht in der untersten Zeile von Claude. Schau dort immer kurz hin, bevor du etwas in Auftrag gibst.</p>
 <h3>Der Standard: auto mode</h3>
-<p>Claude startet im Modus „auto“. Es arbeitet, ohne dich ständig zu fragen. Im Hintergrund prüft ein zweites Modell jede Aktion, bevor sie ausgeführt wird. Was es für zu riskant hält, wird blockiert. Diese Prüfung ist gut, aber nicht unfehlbar. Lies darum mit, was Claude tut.</p>`),
+<p>Claude startet im Modus „auto“. Es arbeitet, ohne dich ständig zu fragen. Dateien in deinem Ordner liest und ändert es einfach. Andere Aktionen, zum Beispiel viele Befehle, prüft vorher ein zweites Modell im Hintergrund. Was es für zu riskant hält, wird blockiert. Diese Prüfung ist nicht unfehlbar. Lies darum mit, was Claude tut.</p>`),
         A('auto', 'Du bist im Ordner <code>Urlaub</code>. Starte <code>claude</code> und gib ein: <code>Erstelle einen Ordner Fotos</code>', { tipps: ['Lies nach dem Start die unterste Zeile: Dort steht <code>auto mode on</code>.'], loesung: ['claude', 'Erstelle einen Ordner Fotos'], pruefe: (e, sh) => cl(e, 'getan') && e.aktion === 'Bash', fertig: 'Claude hat den Befehl <code>mkdir Fotos</code> selbst ausgeführt, ohne dich zu fragen.' }),
         T(`<h3>Den Modus wechseln</h3><p>Halte die Umschalttaste <kbd>⇧</kbd> gedrückt und tippe <kbd>⇥</kbd>. Jeder Druck schaltet einen Modus weiter:</p>
-<table class="modi"><tr><th>Anzeige</th><th>Was Claude ohne Rückfrage darf</th></tr><tr><td>auto mode</td><td>Fast alles. Riskantes wird geprüft und blockiert.</td></tr><tr><td>manual mode</td><td>Nur lesen. Vor jeder Änderung fragt es dich.</td></tr><tr><td>accept edits</td><td>Dateien in deinem Ordner ändern. Bei den meisten Befehlen fragt es.</td></tr><tr><td>plan mode</td><td>Lesen und planen. Mit dem Ändern wartet es auf dein Ja.</td></tr></table>`),
+<table class="modi"><tr><th>Anzeige</th><th>Was Claude ohne Rückfrage darf</th></tr><tr><td>auto mode</td><td>Fast alles. Was es für riskant hält, wird blockiert.</td></tr><tr><td>manual mode</td><td>Lesen und Befehle, die nichts verändern. Vor Änderungen fragt es dich.</td></tr><tr><td>accept edits</td><td>Dateien in deinem Ordner anlegen, ändern, verschieben und löschen. Bei den meisten anderen Befehlen fragt es.</td></tr><tr><td>plan mode</td><td>Lesen und planen. Mit dem Ändern von Dateien wartet es normalerweise auf dein Ja.</td></tr></table>`),
         A('manuell', 'Wechsle mit <kbd>⇧</kbd> <kbd>⇥</kbd>, bis unten <code>manual mode on</code> steht.', { tipps: ['Von „auto“ aus reicht ein Druck. Auf dem Handy gibt es dafür eine eigene Taste.'], loesung: ['\x1b[Z'], pruefe: (e, sh) => e.typ === 'claude' && e.modus === 'default' && ['modus', 'gestartet'].includes(e.was) }),
         T(`<h3>Wenn Claude fragt</h3><p>Im manuellen Modus zeigt dir Claude vorher genau, was es tun will. Lies drei Dinge: <b>was</b> es tun möchte, <b>womit</b> und ob das zu deinem Auftrag passt.</p>`),
         A('ja', 'Gib ein: <code>Schreib eine Einkaufsliste</code>. Lies die Frage und erlaube es mit „Yes“.', { tipps: ['„Yes“ ist schon ausgewählt. Drücke <kbd>Return</kbd> oder die Taste <kbd>1</kbd>.'], loesung: ['Schreib eine Einkaufsliste', '1'], pruefe: (e) => cl(e, 'erlaubt') && e.aktion === 'Write', fertig: '„Yes“ gilt nur für dieses eine Mal. Die zweite Antwort würde außerdem den Modus wechseln, dann fragt Claude bei Dateien nicht mehr.' }),
@@ -2398,7 +2397,7 @@ Options:
         T(`<h3>Erst planen lassen</h3><p>Bei größeren Vorhaben ist „plan mode“ praktisch. Claude schaut sich um und legt dir einen Plan vor. Du kannst ihn annehmen oder sagen, was anders werden soll.</p>`),
         A('plan', 'Wechsle zu <code>plan mode on</code> und gib ein: <code>Erstelle einen Ordner Tickets</code>. Nimm den Plan an.', { tipps: ['Drücke <kbd>⇧</kbd> <kbd>⇥</kbd>, bis unten <code>plan mode on</code> steht.', 'Mit „Yes, and use auto mode“ arbeitet Claude danach selbstständig. Mit „Yes, manually approve edits“ fragt es bei jeder Änderung.'], loesung: ['\x1b[Z', '\x1b[Z', 'Erstelle einen Ordner Tickets', '\r'], pruefe: (e) => cl(e, 'planErlaubt') }),
         T(`<h3>Drei Gewohnheiten, die dich schützen</h3><ul><li>Starte Claude in einem Ordner, der nur zu deinem Vorhaben gehört.</li><li>Behalte die unterste Zeile im Blick, damit du den Modus kennst.</li><li>Bewahre von wichtigen Dateien eine Kopie an einem anderen Ort auf.</li></ul>`),
-        MAC(`<p>Auf deinem Mac siehst du bei Nachfragen manchmal andere oder mehr Antworten als hier. Lies sie immer ganz. Weitere Informationen stehen auf Englisch unter code.claude.com/docs.</p>`),
+        MAC(`<p>Steht bei dir nach dem Start unten etwas anderes als <code>auto mode on</code>, wechselst du mit <kbd>⇧</kbd> <kbd>⇥</kbd>. Erscheint „auto“ dabei gar nicht, ist deine Version vermutlich älter als 2.1.283. Welche du hast, zeigt <code>claude --version</code>.</p><p>Bei Nachfragen siehst du manchmal andere oder mehr Antworten als hier. Lies sie immer ganz. Weitere Informationen stehen auf Englisch unter code.claude.com/docs.</p>`),
       ],
     },
     /* ------------------------------------------------------------------ 15 */
@@ -2533,19 +2532,27 @@ Options:
         el('div', { class: 'fenster-kopf' }, el('span', { class: 'ampel', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), this.titel, el('span', { class: 'fenster-art' }, 'Finder')),
         el('div', { class: 'finder-flaeche', tabindex: '0', role: 'group', 'aria-label': 'Ordnerinhalt' }, this.liste), el('div', { class: 'finder-fuss' }, this.pfad, this.auf));
       this.bekannt = null; this.ort = null;
+      this.liste.addEventListener('click', (e) => { // Klicken führt hier nirgendwohin: sagen, wie es im Terminal geht
+        const li = e.target.closest('li'); if (!li || !li.dataset.echt) return;
+        this.pfad.classList.add('rat'); this.pfad.textContent = li.dataset.ordner ? `Dieses Fenster zeigt nur mit. Im Terminal kommst du mit cd ${li.dataset.echt} hinein.` : `Dieses Fenster zeigt nur mit. Im Terminal heißt diese Datei ${li.dataset.echt}`;
+        clearTimeout(this.uhr); this.uhr = setTimeout(() => this.wo(), 4500);
+      });
+    }
+    wo() {
+      const p = [], fs = this.fs; for (let x = this.ort; ; x = x.eltern) { p.unshift(K.findername(fs, x)); if (x.eltern === x) break; }
+      this.pfad.classList.remove('rat'); clearTimeout(this.uhr);
+      this.pfad.replaceChildren(...p.flatMap((n, i) => [i ? el('span', { class: 'pfeil', 'aria-hidden': 'true' }, ' › ') : null, el('span', {}, n)]).filter(Boolean));
     }
     klappe(zu) { const offen = zu === undefined ? !this.e.classList.contains('offen') : !zu; this.e.classList.toggle('offen', offen); this.auf.textContent = offen ? 'Ordner einklappen' : 'Ordner zeigen'; this.auf.setAttribute('aria-expanded', String(offen)); }
     zeige(sh) {
       const fs = sh.fs, k = sh.cwd, inhalt = K.finderinhalt(fs, k);
       this.titel.textContent = K.findername(fs, k);
-      const p = []; for (let x = k; ; x = x.eltern) { p.unshift(K.findername(fs, x)); if (x.eltern === x) break; }
-      this.pfad.replaceChildren(...p.flatMap((n, i) => [i ? el('span', { class: 'pfeil', 'aria-hidden': 'true' }, ' › ') : null, el('span', {}, n)]).filter(Boolean));
       const ids = new Set((inhalt || []).map((x) => x.k.id));
       const gleicherOrt = this.ort === k;
-      this.liste.replaceChildren(...(inhalt || []).map(({ k: x, name }) => el('li', { class: gleicherOrt && this.bekannt && !this.bekannt.has(x.id) ? 'neu' : null }, el('span', { class: 'symbol', html: SVG[symbol(x)] }), el('span', { class: 'name' }, name))));
+      this.liste.replaceChildren(...(inhalt || []).map(({ k: x, name }) => el('li', { 'data-echt': /[\s]/.test(x.name) ? `"${x.name}"` : x.name, 'data-ordner': x.typ === 'd' && 'ja', class: gleicherOrt && this.bekannt && !this.bekannt.has(x.id) ? 'neu' : null }, el('span', { class: 'symbol', html: SVG[symbol(x)] }), el('span', { class: 'name' }, name))));
       if (!inhalt || !inhalt.length) this.liste.replaceChildren(el('li', { class: 'leer' }, inhalt ? 'Dieser Ordner ist leer.' : 'Diesen Ordner darfst du nicht ansehen.'));
       if (!gleicherOrt) { this.liste.parentElement.scrollTop = 0; if (this.ort && !ruhig()) this.liste.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 260 }); }
-      this.ort = k; this.bekannt = ids;
+      this.ort = k; this.fs = fs; this.bekannt = ids; this.wo();
     }
   }
 
@@ -2560,7 +2567,8 @@ Options:
     constructor(o) {
       this.o = Object.assign({ melde() {}, still: false }, o);
       this.titel = el('span', { class: 'fenster-titel' });
-      this.log = el('div', { class: 't-log', role: 'log', 'aria-live': o.still ? 'off' : 'polite', 'aria-label': 'Ausgabe des Terminals' });
+      this.log = el('div', { class: 't-log', role: 'group', 'aria-label': 'Ausgabe des Terminals' });
+      this.ansage = el('div', { class: 'nur-vorlesen', role: 'status' }); // Vorleseprogramme bekommen nur die neue Ausgabe
       this.unten = el('div', { class: 't-unten' });
       this.prompt = el('span', { class: 't-prompt', 'aria-hidden': 'true' });
       this.feld = el('textarea', { class: 't-feld', rows: '1', autocapitalize: 'none', autocorrect: 'off', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'send', 'aria-label': 'Befehl eingeben', inputmode: 'text', 'data-gramm': 'false', 'data-1p-ignore': true, 'data-lpignore': 'true' });
@@ -2570,7 +2578,7 @@ Options:
       this.leiste = el('div', { class: 't-tasten', role: 'toolbar', 'aria-label': 'Zusatztasten' });
       this.e = el('section', { class: 'fenster terminal', 'aria-label': 'Übungs-Terminal' },
         el('div', { class: 'fenster-kopf' }, el('span', { class: 'ampel', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), this.titel, el('span', { class: 'fenster-art' }, 'Terminal')),
-        this.flaeche, o.still ? null : this.leiste);
+        this.flaeche, o.still ? null : this.ansage, o.still ? null : this.leiste);
       this.mass = el('span', { class: 't-mass', 'aria-hidden': 'true' }, '0'.repeat(50)); this.flaeche.append(this.mass);
       this.k = new K.Konsole({ breite: () => this.masse().b, hoehe: () => this.masse().h, melde: (e) => this.o.melde(e), neu: () => this.zeige() });
       if (o.still) { this.feld.disabled = true; this.feld.tabIndex = -1; }
@@ -2655,7 +2663,13 @@ Options:
       if (f.value !== k.zeile) f.value = k.zeile;
       if (document.activeElement === f) f.setSelectionRange(k.cursor, k.cursor);
       this.einzug();
-      this.flaeche.scrollTop = this.flaeche.scrollHeight;
+      this.sage(); this.flaeche.scrollTop = this.flaeche.scrollHeight;
+    }
+    sage() {
+      const c = this.k.sh.claude, a = this.k.ausgabe; let t = '';
+      if (c) { const z = c.zeilen[c.zeilen.length - 1]; t = c.dialog ? [c.dialog.titel, c.dialog.frage, 'Ausgewählt: ' + (c.dialog.wahl[c.dialog.i] || '')].filter(Boolean).join('. ') : (z && z.art !== 'ich' ? z.text : '') + ' ' + K.CLAUDE_MODI[c.modus].zeile; }
+      else { let i = a.length; while (i > 0 && a[i - 1].art !== 'prompt') i--; t = a.slice(i).map((x) => x.text).join(''); }
+      t = t.trim().slice(0, 1200); if (this.ansage.textContent !== t) this.ansage.textContent = t;
     }
     /* Endet die Ausgabe ohne Zeilenumbruch ("Password:"), gehört das Ende in die Eingabezeile. */
     haengendes() {
@@ -2904,3 +2918,208 @@ Options:
 </script>
 </body>
 </html>
+<!--
+# Lizenzen
+
+Der Kurs enthält Handbuchseiten (`man ls` und andere) im Wortlaut von macOS. Sie sind freie Software.
+Die Seiten zu `open`, `sudo` und `cd` sind nicht enthalten.
+
+## `cat`, `cp`, `date`, `ls`, `mkdir`, `mv`, `pwd`, `rm`, `rmdir`, `touch`, `tty`, `whoami`
+
+```
+Copyright (c) 1989, 1990, 1993
+	The Regents of the University of California.  All rights reserved.
+
+ This code is derived from software contributed to Berkeley by
+ the Institute of Electrical and Electronics Engineers, Inc.
+
+Copyright (c) 1989, 1990, 1993, 1994
+	The Regents of the University of California.  All rights reserved.
+
+ This code is derived from software contributed to Berkeley by
+ the Institute of Electrical and Electronics Engineers, Inc.
+
+Copyright (c) 1980, 1990, 1993
+	The Regents of the University of California.  All rights reserved.
+
+ This code is derived from software contributed to Berkeley by
+ the Institute of Electrical and Electronics Engineers, Inc.
+
+Copyright (c) 1980, 1990, 1991, 1993, 1994
+	The Regents of the University of California.  All rights reserved.
+
+ This code is derived from software contributed to Berkeley by
+ the Institute of Electrical and Electronics Engineers, Inc.
+
+Copyright (c) 1990, 1993
+	The Regents of the University of California.  All rights reserved.
+
+ This code is derived from software contributed to Berkeley by
+ the Institute of Electrical and Electronics Engineers, Inc.
+
+Copyright (c) 1990, 1993, 1994
+	The Regents of the University of California.  All rights reserved.
+
+ This code is derived from software contributed to Berkeley by
+ the Institute of Electrical and Electronics Engineers, Inc.
+
+Copyright (c) 1991, 1993
+	The Regents of the University of California.  All rights reserved.
+
+ This code is derived from software contributed to Berkeley by
+ the Institute of Electrical and Electronics Engineers, Inc.
+
+Copyright (c) 1991, 1993
+	The Regents of the University of California.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. Neither the name of the University nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+
+ THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+```
+
+## `echo`
+
+```
+Copyright (c) 1990, 1993
+	The Regents of the University of California.  All rights reserved.
+
+ This code is derived from software contributed to Berkeley by
+ the Institute of Electrical and Electronics Engineers, Inc.
+
+Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 4. Neither the name of the University nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+
+ THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+```
+
+## `man`
+
+```
+Copyright (c) 2010 Gordon Tetlow
+  All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the distribution.
+
+  THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+  ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+  FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+  OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+  LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+  OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+  SUCH DAMAGE.
+```
+
+## `which`
+
+```
+Manpage Copyright (c) 1995, Jordan Hubbard <jkh@FreeBSD.org>
+
+Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. All advertising materials mentioning features or use of this software
+    must display the following acknowledgement:
+      This product includes software developed by the FreeBSD Project
+      its contributors.
+ 4. Neither the name of the FreeBSD Project nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+
+ THIS SOFTWARE IS PROVIDED BY THE CONTRIBUTOR ``AS IS'' AND ANY EXPRESS OR
+ IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ IN NO EVENT SHALL THE CONTRIBUTOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+ INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+## `clear`
+
+```
+Copyright (c) 1998-2010,2013 Free Software Foundation, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the
+ "Software"), to deal in the Software without restriction, including
+ without limitation the rights to use, copy, modify, merge, publish,
+ distribute, distribute with modifications, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE ABOVE COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+ DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+ THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+ Except as contained in this notice, the name(s) of the above copyright
+ holders shall not be used in advertising or otherwise to promote the
+ sale, use or other dealings in this Software without prior written
+ authorization.
+```
+
+-->

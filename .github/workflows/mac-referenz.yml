@@ -2,7 +2,7 @@ name: Mac-Referenz aufnehmen
 on:
   workflow_dispatch:
   push:
-    paths: ['test/mac/**', '.github/workflows/mac-referenz.yml']
+    paths: ['test/mac/aufnahme.py', 'test/mac/oberflaeche.sh', 'test/mac/*.txt', '.github/workflows/mac-referenz.yml']
 permissions:
   contents: read
 jobs:

@@ -228,9 +228,6 @@ Options:
                                         'fable', 'opus', or 'sonnet') or a
                                         model's full name.
   --permission-mode <mode>              Permission mode to use for the session
-                                        (choices: "acceptEdits", "auto",
-                                        "bypassPermissions", "manual",
-                                        "dontAsk", "plan")
   -p, --print                           Print response and exit (useful for
                                         pipes).
   -r, --resume [value]                  Resume a conversation by session ID or

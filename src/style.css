@@ -1,6 +1,6 @@
 /* Farben: Bondi-Blau und Mandarine vom iMac G3, dazu Nebel, Tinte und Limette */
 :root {
-  --bondi: #007c92; --bondi-tief: #00606f; --mandarine: #e8700a; --limette: #5e9f1b; --limette-text: #3b6d0e; --rot: #b3261e;
+  --bondi: #007387; --bondi-tief: #005c6b; --mandarine: #e8700a; --limette: #5e9f1b; --limette-text: #3b6d0e; --rot: #b3261e;
   --tinte: #12262b; --leise: #4b6066; --nebel: #eef3f4; --papier: #fff; --linie: #cfdadd; --flaeche: #f6f9fa; --code: #e4eef0;
   --streif: #e6eef0; --fenster: #fff; --kopf: #eceff0; --kopf-text: #3c4c51; --rand: #0000002e;
   --t-grund: #fff; --t-text: #000; --t-leise: #5d6b70; --t-kurs: #e2f1f4; --t-kurs-rand: #007c92; --modus: #8a5a00;
@@ -29,6 +29,7 @@ button { cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--mandarine); outline-offset: 2px; border-radius: 4px; }
 main:focus { outline: none; }
 .nur-schmal { display: none !important; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre-wrap; }
 .sprung { position: absolute; left: -999px; top: 0; z-index: 30; background: var(--papier); padding: .6rem 1rem; }
 .sprung:focus { left: .5rem; top: .5rem; }
 
@@ -164,6 +165,7 @@ kbd { display: inline-block; font: 600 .85em/1.4 var(--text); min-width: 1.7em; 
 @keyframes neu { 0% { background: color-mix(in srgb, var(--mandarine) 45%, transparent); transform: scale(.85); } 25% { transform: scale(1); } 100% { background: transparent; } }
 .finder-fuss { flex: none; display: flex; align-items: center; border-top: 1px solid var(--rand); padding: .3rem .8rem; font-size: .86rem; color: var(--kopf-text); min-height: 2rem; }
 .finder-pfad { flex: 1; min-width: 0; line-height: 1.35; }
+.finder-pfad.rat { color: var(--bondi); font-weight: 600; }
 .finder-pfad span:last-child { font-weight: 650; }
 .finder-auf { display: none; }
 
