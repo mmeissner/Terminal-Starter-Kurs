@@ -8,8 +8,11 @@ on:
         description: 'Veröffentlichte Seite prüfen (leer = Datei aus dem Repository)'
         default: ''
       browser:
-        description: nur einen Browser prüfen (safari, chrome oder iphone), leer = safari und chrome
+        description: nur einen Browser prüfen (safari, chrome oder iphone), leer = alle
         required: false
+concurrency: # derselbe Stand auf zwei Zweigen soll die knappen Macs nicht doppelt belegen
+  group: tests-${{ github.sha }}-${{ inputs.adresse }}-${{ inputs.browser }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -25,8 +28,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26, xcode-27]
-        browser: ${{ fromJSON(inputs.browser && format('["{0}"]', inputs.browser) || '["safari","chrome"]') }}
+        mac: [macos-15, macos-26, xcode-27]
+        browser: ${{ fromJSON(inputs.browser && format('["{0}"]', inputs.browser) || '["safari","chrome","iphone"]') }}
+        exclude: # Der iPhone-Simulator überlastet xcode-27, macos-15 dient nur ihm
+          - { mac: xcode-27, browser: iphone }
+          - { mac: macos-15, browser: safari }
+          - { mac: macos-15, browser: chrome }
     steps:
       - uses: actions/checkout@v4
       - if: matrix.browser != 'chrome'
@@ -35,10 +42,14 @@ jobs:
         run: |
           id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
           xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
-          xcrun simctl openurl "$id" about:blank || true; sleep 15 # Safari einmal starten, sonst findet der Test es nicht rechtzeitig
+          echo "IPHONE=$id" >> "$GITHUB_ENV"
       - run: |
           python3 -m http.server 8123 --directory docs >/dev/null 2>&1 &
           sleep 1
+          if [ -n "$IPHONE" ]; then # Safari einmal starten und warten, bis der Simulator zur Ruhe kommt
+            xcrun simctl openurl "$IPHONE" http://127.0.0.1:8123/index.html || true
+            for i in $(seq 1 36); do [ "$(sysctl -n vm.loadavg | awk '{print int($2)}')" -lt 12 ] && break; sleep 5; done
+          fi
           node test/browser/webdriver.mjs ${{ matrix.browser }} "${ADRESSE:-http://127.0.0.1:8123/index.html}" bilder
         env:
           ADRESSE: ${{ inputs.adresse }}

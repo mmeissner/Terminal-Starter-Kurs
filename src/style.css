@@ -250,7 +250,7 @@ details p { margin: .6rem 0; }
   .terminal-offen .pult { display: flex; position: fixed; z-index: 20; inset: 0 0 auto; height: 100dvh; gap: .5rem; padding: calc(.5rem + env(safe-area-inset-top)) .5rem calc(.4rem + env(safe-area-inset-bottom)); border: 0; }
   .tastatur .pult { padding-bottom: .3rem; } .tastatur .pult-fuss { display: none; }
   .pult-zu { flex: none; border: 1px solid var(--linie); border-radius: .6rem; background: var(--papier); color: var(--bondi); font-weight: 600; padding: .6rem .8rem; }
-  .streifen { min-height: 0; max-height: 26dvh; padding: .55rem .8rem; font-size: 1rem; }
+  .streifen { min-height: 0; max-height: 36dvh; padding: .55rem .8rem; font-size: 1rem; }
   .tastatur .streifen { max-height: 7.2rem; }
   .pult .finder { flex: 0 0 auto; min-height: 0; box-shadow: none; }
   .pult .finder .fenster-kopf, .pult .finder .finder-flaeche { display: none; }

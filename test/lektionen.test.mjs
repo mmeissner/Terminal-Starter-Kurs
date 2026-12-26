@@ -1,5 +1,5 @@
 // Jede Lektion muss sich mit ihren Musterlösungen lösen lassen, Aufgabe für Aufgabe.
-import test from 'node:test'; import assert from 'node:assert/strict'; import { createRequire } from 'node:module';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs';
 const K = createRequire(import.meta.url)('./lade.cjs');
 export function starte(id, fertig = []) {
   const l = K.LEKTIONEN.find((x) => x.id === id); let lauf; const log = [];
@@ -29,3 +29,8 @@ for (const l of K.LEKTIONEN) {
     });
   });
 }
+
+test('keine Zeichen, die das iPhone als buntes Emoji zeichnet', () => {
+  const seite = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8');
+  assert.deepEqual([...new Set(seite.match(/\p{Extended_Pictographic}/gu) || [])], []); // Im echten Claude stehen ⏺, ⏸ und ✔, hier gleich aussehende Zeichen ohne Emoji-Form
+});

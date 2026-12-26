@@ -178,7 +178,7 @@
       this.prompt.classList.remove('invers');
       this.log.replaceChildren(...this.zeichne(k.ausgabe));
       this.unten.replaceChildren();
-      if (art === 'claude') this.claude(); else { this.unten.className = 't-unten'; this.prompt.textContent = k.sh.prompt(); this.haengendes(); }
+      if (art === 'claude') this.claude(); else { this.unten.className = 't-unten'; this.zeile.classList.remove('c-eingabe', 'c-aus'); this.prompt.textContent = k.sh.prompt(); this.haengendes(); }
       f.setAttribute('aria-label', art === 'passwort' ? 'Passwort eingeben. Beim Tippen siehst du nichts.' : art === 'claude' ? 'Nachricht an Claude' : 'Befehl eingeben');
       this.zeile.hidden = !!k.sh.beendet;
       if (k.sh.beendet) this.nach.replaceChildren(el('button', { type: 'button', class: 't-knopf', onclick: () => { this.o.neustart(); this.fokus(); } }, 'Neues Terminal öffnen'));
@@ -219,8 +219,8 @@
       const kopf = el('div', { class: 'c-kopf' }, el('span', { class: 'c-logo', 'aria-hidden': 'true' }, ' ▐▛███▜▌\n▝▜█████▛▘\n  ▘▘ ▝▝'), el('span', {}, el('b', {}, 'Claude Code'), ` v${K.CLAUDE_VERSION}`, el('br'), K.CLAUDE_MODELLE[c.modell], el('br'), this.k.sh.kurz(c.ordner)));
       const zeilen = c.zeilen.map((z) => z.art === 'ich' ? el('p', { class: 'c-ich' }, '❯ ' + z.text)
         : z.art === 'kurs' ? el('p', { class: 't-kurs' }, el('b', {}, 'Hinweis vom Kurs: '), z.text)
-          : z.art === 'werkzeug' ? el('p', { class: 'c-werkzeug' }, '⏺ ', el('b', {}, z.text), z.rest ? el('span', {}, '\n  ⎿  ' + z.rest) : null)
-            : el('p', { class: 'c-text' }, (z.art === 'claude' ? '⏺ ' : '') + z.text));
+          : z.art === 'werkzeug' ? el('p', { class: 'c-werkzeug' }, '● ', el('b', {}, z.text), z.rest ? el('span', {}, '\n  ⎿  ' + z.rest) : null)
+            : el('p', { class: 'c-text' }, (z.art === 'claude' ? '● ' : '') + z.text));
       const teile = [d && d.art === 'vertrauen' ? null : kopf, d && d.art === 'vertrauen' ? null : el('p', { class: 'c-probe' }, 'Nachgestellt für den Kurs, mit festen Antworten'), ...zeilen];
       if (d) {
         teile.push(el('div', { class: 'c-dialog', role: 'group', 'aria-label': d.titel }, el('b', { class: 'c-titel' }, d.titel), ...(d.text || []).map((t) => el('p', {}, t)),

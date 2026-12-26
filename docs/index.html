@@ -262,7 +262,7 @@ details p { margin: .6rem 0; }
   .terminal-offen .pult { display: flex; position: fixed; z-index: 20; inset: 0 0 auto; height: 100dvh; gap: .5rem; padding: calc(.5rem + env(safe-area-inset-top)) .5rem calc(.4rem + env(safe-area-inset-bottom)); border: 0; }
   .tastatur .pult { padding-bottom: .3rem; } .tastatur .pult-fuss { display: none; }
   .pult-zu { flex: none; border: 1px solid var(--linie); border-radius: .6rem; background: var(--papier); color: var(--bondi); font-weight: 600; padding: .6rem .8rem; }
-  .streifen { min-height: 0; max-height: 26dvh; padding: .55rem .8rem; font-size: 1rem; }
+  .streifen { min-height: 0; max-height: 36dvh; padding: .55rem .8rem; font-size: 1rem; }
   .tastatur .streifen { max-height: 7.2rem; }
   .pult .finder { flex: 0 0 auto; min-height: 0; box-shadow: none; }
   .pult .finder .fenster-kopf, .pult .finder .finder-flaeche { display: none; }
@@ -1550,9 +1550,9 @@ K.HILFE_SUDO = "usage: sudo -h | -K | -k | -V\nusage: sudo -v [-ABkNnS] [-g grou
   K.CLAUDE_VERSION = '2.1.358';
   const MODI = {
     auto: { zeile: '⏵⏵ auto mode on (shift+tab to cycle)', art: 'auto' },
-    default: { zeile: '⏸ manual mode on · ? for shortcuts', art: 'manuell' },
+    default: { zeile: '❚❚ manual mode on · ? for shortcuts', art: 'manuell' },
     acceptEdits: { zeile: '⏵⏵ accept edits on (shift+tab to cycle)', art: 'edits' },
-    plan: { zeile: '⏸ plan mode on (shift+tab to cycle)', art: 'plan' },
+    plan: { zeile: '❚❚ plan mode on (shift+tab to cycle)', art: 'plan' },
   };
   const REIHE = ['auto', 'default', 'acceptEdits', 'plan'];
   const MODELLE = { opus: 'Opus 5.6', fable: 'Fable 5.2', sonnet: 'Sonnet 5.6', haiku: 'Haiku 5.5' };
@@ -1645,7 +1645,7 @@ K.HILFE_SUDO = "usage: sudo -h | -K | -k | -V\nusage: sudo -v [-ABkNnS] [-g grou
         const n = Object.keys(MODELLE);
         this.dialog = {
           art: 'modell', titel: 'Select model', text: [], nummern: true,
-          wahl: n.map((x) => MODELLE[x] + (x === this.modell ? ' ✔' : '')), i: n.indexOf(this.modell), fuss: 'enter to save · esc to cancel',
+          wahl: n.map((x) => MODELLE[x] + (x === this.modell ? ' ✓' : '')), i: n.indexOf(this.modell), fuss: 'enter to save · esc to cancel',
           nimm: (i) => { this.dialog = null; this.modell = n[i]; this.melde('modell'); }, esc: () => { this.dialog = null; },
         }; return;
       }
@@ -2716,7 +2716,7 @@ Options:
       this.prompt.classList.remove('invers');
       this.log.replaceChildren(...this.zeichne(k.ausgabe));
       this.unten.replaceChildren();
-      if (art === 'claude') this.claude(); else { this.unten.className = 't-unten'; this.prompt.textContent = k.sh.prompt(); this.haengendes(); }
+      if (art === 'claude') this.claude(); else { this.unten.className = 't-unten'; this.zeile.classList.remove('c-eingabe', 'c-aus'); this.prompt.textContent = k.sh.prompt(); this.haengendes(); }
       f.setAttribute('aria-label', art === 'passwort' ? 'Passwort eingeben. Beim Tippen siehst du nichts.' : art === 'claude' ? 'Nachricht an Claude' : 'Befehl eingeben');
       this.zeile.hidden = !!k.sh.beendet;
       if (k.sh.beendet) this.nach.replaceChildren(el('button', { type: 'button', class: 't-knopf', onclick: () => { this.o.neustart(); this.fokus(); } }, 'Neues Terminal öffnen'));
@@ -2757,8 +2757,8 @@ Options:
       const kopf = el('div', { class: 'c-kopf' }, el('span', { class: 'c-logo', 'aria-hidden': 'true' }, ' ▐▛███▜▌\n▝▜█████▛▘\n  ▘▘ ▝▝'), el('span', {}, el('b', {}, 'Claude Code'), ` v${K.CLAUDE_VERSION}`, el('br'), K.CLAUDE_MODELLE[c.modell], el('br'), this.k.sh.kurz(c.ordner)));
       const zeilen = c.zeilen.map((z) => z.art === 'ich' ? el('p', { class: 'c-ich' }, '❯ ' + z.text)
         : z.art === 'kurs' ? el('p', { class: 't-kurs' }, el('b', {}, 'Hinweis vom Kurs: '), z.text)
-          : z.art === 'werkzeug' ? el('p', { class: 'c-werkzeug' }, '⏺ ', el('b', {}, z.text), z.rest ? el('span', {}, '\n  ⎿  ' + z.rest) : null)
-            : el('p', { class: 'c-text' }, (z.art === 'claude' ? '⏺ ' : '') + z.text));
+          : z.art === 'werkzeug' ? el('p', { class: 'c-werkzeug' }, '● ', el('b', {}, z.text), z.rest ? el('span', {}, '\n  ⎿  ' + z.rest) : null)
+            : el('p', { class: 'c-text' }, (z.art === 'claude' ? '● ' : '') + z.text));
       const teile = [d && d.art === 'vertrauen' ? null : kopf, d && d.art === 'vertrauen' ? null : el('p', { class: 'c-probe' }, 'Nachgestellt für den Kurs, mit festen Antworten'), ...zeilen];
       if (d) {
         teile.push(el('div', { class: 'c-dialog', role: 'group', 'aria-label': d.titel }, el('b', { class: 'c-titel' }, d.titel), ...(d.text || []).map((t) => el('p', {}, t)),

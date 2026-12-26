@@ -5,9 +5,9 @@
   K.CLAUDE_VERSION = '2.1.358';
   const MODI = {
     auto: { zeile: '⏵⏵ auto mode on (shift+tab to cycle)', art: 'auto' },
-    default: { zeile: '⏸ manual mode on · ? for shortcuts', art: 'manuell' },
+    default: { zeile: '❚❚ manual mode on · ? for shortcuts', art: 'manuell' },
     acceptEdits: { zeile: '⏵⏵ accept edits on (shift+tab to cycle)', art: 'edits' },
-    plan: { zeile: '⏸ plan mode on (shift+tab to cycle)', art: 'plan' },
+    plan: { zeile: '❚❚ plan mode on (shift+tab to cycle)', art: 'plan' },
   };
   const REIHE = ['auto', 'default', 'acceptEdits', 'plan'];
   const MODELLE = { opus: 'Opus 5.6', fable: 'Fable 5.2', sonnet: 'Sonnet 5.6', haiku: 'Haiku 5.5' };
@@ -100,7 +100,7 @@
         const n = Object.keys(MODELLE);
         this.dialog = {
           art: 'modell', titel: 'Select model', text: [], nummern: true,
-          wahl: n.map((x) => MODELLE[x] + (x === this.modell ? ' ✔' : '')), i: n.indexOf(this.modell), fuss: 'enter to save · esc to cancel',
+          wahl: n.map((x) => MODELLE[x] + (x === this.modell ? ' ✓' : '')), i: n.indexOf(this.modell), fuss: 'enter to save · esc to cancel',
           nimm: (i) => { this.dialog = null; this.modell = n[i]; this.melde('modell'); }, esc: () => { this.dialog = null; },
         }; return;
       }
