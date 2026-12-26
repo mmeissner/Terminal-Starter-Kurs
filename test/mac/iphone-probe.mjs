@@ -35,9 +35,21 @@ const doppelt = async (css) => {
 };
 const tasten = (t) => ruf('POST', S + '/actions', { actions: [{ type: 'key', id: 'k', actions: [...t].flatMap((value) => [{ type: 'keyDown', value }, { type: 'keyUp', value }]) }] });
 const fertig = () => js(() => [...Kurs.P.fertig].join(' ') + ' | ' + Kurs.jetzt.term.k.ausgabe.map((x) => x.text).join('').slice(-200));
+const wo = () => js(() => { const r = window.__w; window.__w = []; return r.join(' ') || 'nichts'; });
 try {
-  await lade(url.replace('index.html', 'kontrolle.html')); await schritt('Kontrolle: Feld antippen', () => doppelt('textarea'));
-  await schritt('Kontrolle: Tasten', () => tasten('abc')); sag('leeres Textfeld enthält', JSON.stringify(await js(() => document.querySelector('textarea').value)));
-  await schritt('Kontrolle: Wert', async () => ruf('POST', `${S}/element/${await el('textarea')}/value`, { text: 'def' })); sag('leeres Textfeld enthält', JSON.stringify(await js(() => document.querySelector('textarea').value))); await bild('textfeld');
+  for (const rollen of [0, 700]) {
+    await ruf('POST', S + '/url', { url: url.replace('index.html', 'kontrolle.html') }); await schlaf(2500);
+    const k = await js((y) => {
+      document.body.innerHTML = '<div style="height:3000px;position:relative"><button style="position:absolute;top:' + (y + 200) + 'px;left:80px;padding:30px">Druck mich</button></div>'; scrollTo(0, y);
+      window.__w = []; for (const a of ['touchstart', 'click']) document.addEventListener(a, (e) => { const q = e.touches ? e.touches[0] : e; window.__w.push(a + ':' + e.target.nodeName + '@' + Math.round(q.clientX) + ',' + Math.round(q.clientY)); }, { capture: true, passive: true });
+      return y;
+    }, rollen); await schlaf(1500);
+    const [x, y] = await mitte('button'), e = await el('button');
+    sag('Kontrolle gerollt', rollen, 'Ziel', x, y, 'scrollY', await js(() => scrollY));
+    const rand = (d = 0) => folge(punkt(2, 300 + d));
+    await folge(punkt(x, y)); await rand(); await schlaf(900); sag('  Fenster:', await wo());
+    await folge([{ type: 'pointerMove', duration: 0, x: 0, y: 0, origin: { [ID]: e } }, ...punkt(0, 0).slice(1)]).catch((f) => sag(f.message)); await rand(); await schlaf(900); sag('  Element:', await wo());
+    await folge(punkt(x, y + rollen)).catch((f) => sag(f.message)); await rand(rollen); await schlaf(900); sag('  Seite:', await wo());
+  }
 } catch (e) { sag('Abbruch', e.message); }
 await ruf('DELETE', S).catch(() => {}); dienst.kill(); process.exit(0);

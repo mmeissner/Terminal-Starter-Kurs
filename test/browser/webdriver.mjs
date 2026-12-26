@@ -25,16 +25,16 @@ const LEISTE = { 'ctrl+c': 'Control C', 'shift+tab': 'Umschalttaste und Tab', es
 const elem = async (css) => (await ruf('POST', S + '/element', { using: 'css selector', value: css }))[ID];
 const tasten = (folge) => ruf('POST', S + '/actions', { actions: [{ type: 'key', id: 'k', actions: folge }] });
 // Im Simulator hebt der Treiber den Finger erst bei der nächsten Berührung ab, sonst wird aus jedem Tippen ein langer Druck. Darum folgt sofort eine zweite am Rand.
-const finger = (x, y) => ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions: [{ type: 'pointerMove', duration: 0, x, y }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 50 }, { type: 'pointerUp', button: 0 }] }] });
+const finger = (x, y, origin = 'viewport') => ruf('POST', S + '/actions', { actions: [{ type: 'pointer', id: 'f', parameters: { pointerType: 'touch' }, actions: [{ type: 'pointerMove', duration: 0, x, y, origin }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 50 }, { type: 'pointerUp', button: 0 }] }] });
 const js = (f, ...w) => ruf('POST', S + '/execute/sync', { script: `return (${f}).apply(null, arguments)`, args: w });
-let nochmal = 0;
+let nochmal = 0, weg = 0; const WEGE = ['fenster', 'element', 'seite']; // Ziel im Fenster, am Element oder auf der ganzen Seite angeben
 const tipp = async (css) => {
   // Der wartende zweite Finger darf keinen Text markieren, sonst hebt das nächste Tippen nur die Markierung auf
-  await js(() => { if (!document.getElementById('test-stil')) { const s = document.createElement('style'); s.id = 'test-stil'; s.textContent = '*:not(textarea):not(input) { -webkit-user-select: none !important; }'; document.head.append(s); } });
-  for (let i = 1; i <= 4; i++) { if (await einmal(css)) return; nochmal++; }
-  throw new Error(`${css}: vier Mal getippt, kein Klick`);
+  await js(() => { if (!document.getElementById('test-stil')) { const s = document.createElement('style'); s.id = 'test-stil'; window.__treffer = []; for (const a of ['touchstart', 'click']) document.addEventListener(a, (e) => { const q = e.touches ? e.touches[0] : e; window.__treffer.push(`${a}:${e.target.className || e.target.nodeName}@${Math.round(q.clientX)},${Math.round(q.clientY)}`); }, { capture: true, passive: true }); s.textContent = '*:not(textarea):not(input) { -webkit-user-select: none !important; }'; document.head.append(s); } });
+  for (let i = 0; i < 6; i++) { if (await einmal(css, WEGE[(weg + i) % 3])) { weg = (weg + i) % 3; return; } nochmal++; console.log(`   Tippen ging daneben: ${css}, ${WEGE[(weg + i) % 3]}, gerollt ${await js(() => Math.round(scrollY))}, getroffen: ${await js(() => (window.__treffer || []).splice(0).join(' ') || 'nichts')}`); }
+  throw new Error(`${css}: sechs Mal getippt, kein Klick`);
 };
-const einmal = async (css) => {
+const einmal = async (css, wie) => {
   const p = await js((c) => {
     const e = document.querySelector(c); if (!e) return 'fehlt'; let r = e.getBoundingClientRect();
     if (r.top < 60 || r.bottom > innerHeight - 60) { e.scrollIntoView({ block: 'center', behavior: 'instant' }); r = e.getBoundingClientRect(); }
@@ -43,7 +43,9 @@ const einmal = async (css) => {
     return da && (e === da || e.contains(da)) ? [x, y] : 'verdeckt von ' + (da ? da.className || da.nodeName : 'nichts');
   }, css);
   if (typeof p === 'string') throw new Error(`${css}: ${p}`);
-  await finger(...p); await finger(2, 300);
+  const y0 = await js(() => Math.round(scrollY));
+  if (wie === 'element') await finger(0, 0, { [ID]: await elem(css) }); else await finger(p[0], p[1] + (wie === 'seite' ? y0 : 0));
+  await finger(2, 300 + (wie === 'seite' ? y0 : 0));
   for (let i = 0; i < 8; i++) { await schlaf(120); if (await js(() => window.__geklickt)) { await schlaf(150); return true; } }
   return false;
 };
